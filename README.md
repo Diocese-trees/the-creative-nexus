@@ -228,8 +228,8 @@ Built on one belief: **talented people don't lack talent — they lack visibilit
 **Channels:** [Instagram](https://www.instagram.com/tcncreativenexus/) ·
 [LinkedIn](https://www.linkedin.com/showcase/tcnthecreativenexus/)
 
-Approved copy, mission and bio variants live in
-[`documentation/community/about.md`](documentation/community/about.md).
+Approved copy, mission and bio variants live in the separate `documentation`
+repository (brand kit, logo files and community copy).
 
 ## 9. Credits & licence
 
