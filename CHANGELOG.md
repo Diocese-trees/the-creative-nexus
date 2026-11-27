@@ -3,6 +3,45 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-11-27 — Docs, screenshots & playbook implementation
+
+Rewrote the README as a product-quality document, added real screenshots, and
+turned the two team playbooks into working project documentation.
+
+### Added
+
+- `assets/screens/` — seven images captured from the running site at desktop
+  (1280px) and phone (780px / 390px CSS): home hero, Synapse, Elite, About,
+  governance, the plate roster and the mobile home page. Embedded in the README.
+- `docs/README.md` — index and the two non-negotiable rules.
+- `docs/design-system.md` — palette (with derived AA inks), type stacks, layout,
+  the plate system, copy rules and the verified accessibility state.
+- `docs/content-playbook.md` — the Advegen Method adapted to TCN: the 12-stage
+  IDEA → LEARN pipeline, idea-card fields, classification, objective, research
+  lenses with the evidence gate, angle/hook/story, format decision, brief,
+  design, review, publish and learn.
+- `docs/copy-standards.md` — the Advegen Copywriting Playbook adapted to TCN:
+  search vs social frameworks, the evidence rule, lengths, the weighted 100-point
+  rubric and bands, the pre-launch checklist, and observation → diagnosis.
+- `docs/release-process.md` — the actual release loop: back up, check (no
+  shadows/gradients, no stray `TBD`, local server), widths 320–1920, axe, docs,
+  commit conventions, Pages, live-hash verification, plate replacement, rollback.
+
+### Changed
+
+- `README.md` — rebuilt end to end: the one-line pitch, live/docs links, hero
+  image, a Contents list, what the site is, a screenshot gallery (desktop pair +
+  phone), the page table, local run steps, a repository map, the design system,
+  the art-directed plates, the documentation index, accessibility and
+  performance, search/sharing/installability, publishing, an explicit
+  "placeholders, not fabricated" section, About TCN and credits.
+- `signal.css` — the hero positioning statement is unclamped at ≤560px; it is
+  not card body copy, and the two-line clamp was hiding the tagline on phones.
+
+Verified: every README image and doc path resolves; axe-core reports 0
+violations on all six documents at 1440 and 390; no horizontal overflow from
+320–1920px.
+
 ## 2026-11-27 — Placeholder plate & graphic audit
 
 Treated the generative plates and the surrounding hero graphics as drawings and

@@ -479,6 +479,13 @@
       width: 100%;
     }
     .railbar__actions .btn { width: 100%; }
+    /* The hero positioning statement is not card body copy: on a phone the
+       first clause alone fills two lines, so clamping at two hid the tagline. */
+    .hero .railbar__text.clamp-2 {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
   }
 
   .page-hero__figure { width: min(84%, 1040px); margin-inline: auto; }
