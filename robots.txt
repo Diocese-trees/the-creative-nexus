@@ -1,0 +1,5 @@
+# The Creative Nexus — https://diocese-trees.github.io/the-creative-nexus/
+User-agent: *
+Allow: /
+
+Sitemap: https://diocese-trees.github.io/the-creative-nexus/sitemap.xml

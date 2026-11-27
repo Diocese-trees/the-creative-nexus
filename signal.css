@@ -1,0 +1,546 @@
+/* ==========================================================================
+   THE CREATIVE NEXUS — SIGNAL LAYER (2026)
+   Modern platform layer that sits on top of styles.css.
+
+   Everything here is progressive enhancement:
+   - Cascade layers keep the legacy sheet intact as the base.
+   - Container queries, :has(), color-mix() and scroll-driven animation
+     are used only where a graceful fallback already exists.
+   - Still zero gradients, zero box-shadows, zero new palette colours.
+   ========================================================================== */
+
+@property --signal-draw {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) { animation: vt-out 180ms ease both; }
+::view-transition-new(root) { animation: vt-in 280ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Metric-matched fallback for Michroma (≈1.44× Arial advance width), so the
+   web font swap does not reflow the big display type. Arial/Helvetica ship on
+   practically every desktop OS; if neither is present the face is ignored and
+   the normal sans-serif fallback applies. */
+@font-face {
+  font-family: "Michroma Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 145%;
+  ascent-override: 116%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+
+@layer signal {
+
+  /* ------------------------------------------------------------------------
+     1. Tokens — derived inks only, no new brand colours
+     ------------------------------------------------------------------------ */
+
+  :root {
+    color-scheme: light;
+    --font-display: "Bank Gothic", "BankGothic Md BT", "Michroma", "Michroma Fallback", sans-serif;
+
+    /* #C59636 fails AA as small text on any light surface (2.49–2.70).
+       --gold-ink is the same hue darkened until it passes (5.30 on white). */
+    --gold-ink: #8A6520;
+    --gold-line: color-mix(in oklab, var(--gold) 38%, transparent);
+    --ink-strong: rgba(34, 43, 53, 0.92);
+    --ink-faint: rgba(19, 41, 75, 0.74);
+    --on-dark: rgba(255, 255, 255, 0.86);
+    --on-dark-soft: rgba(255, 255, 255, 0.64);
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    :root { interpolate-size: allow-keywords; }
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Contrast repair — every failing pair from the axe audit
+     ------------------------------------------------------------------------ */
+
+  .eyebrow,
+  .page-hero__kicker,
+  .tier dt,
+  .philo__num,
+  .player__pos,
+  .phase__tag,
+  .legal summary::after,
+  .tbd {
+    color: var(--gold-ink);
+  }
+
+  .tbd { border-color: var(--gold-ink); }
+
+  .section--dark .eyebrow,
+  .page-hero--dark .page-hero__kicker,
+  .glass--dark .tbd,
+  .section--dark .tbd,
+  .page-hero--dark .tbd {
+    color: var(--gold);
+  }
+  .section--dark .tbd,
+  .page-hero--dark .tbd,
+  .glass--dark .tbd { border-color: var(--gold); }
+
+  .glass__path { color: var(--ink-faint); }
+  .glass--dark .glass__path { color: rgba(255, 255, 255, 0.68); }
+
+  .tab { color: rgba(19, 41, 75, 0.76); }
+  .chip { color: rgba(19, 41, 75, 0.78); }
+  .resource span { color: rgba(19, 41, 75, 0.74); }
+  .partner { color: rgba(19, 41, 75, 0.74); }
+  .imgslot { color: rgba(19, 41, 75, 0.76); }
+  .player__photo { color: rgba(19, 41, 75, 0.76); }
+
+  .section--dark .imgslot,
+  .page-hero--dark .imgslot,
+  .glass--dark .imgslot { color: rgba(255, 255, 255, 0.82); }
+
+  .hero__scroll { color: rgba(255, 255, 255, 0.66); }
+  .sitefoot__base { color: rgba(255, 255, 255, 0.58); }
+  .menubar__meta { color: rgba(255, 255, 255, 0.66); }
+  .menubar__link { color: rgba(255, 255, 255, 0.84); }
+  .sitefoot { color: rgba(255, 255, 255, 0.8); }
+
+  /* Gold button hover used to put #C59636 on white (2.70). */
+  .btn--gold:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+
+  /* Layers outrank specificity, so restate every legacy state that used a
+     more specific selector than the contrast repair above. */
+  .chip:hover,
+  .chip[aria-pressed="true"] { color: var(--white); }
+  .chip:hover { background: var(--navy); border-color: var(--navy); }
+  .tab:hover,
+  .tab[aria-selected="true"] { color: var(--navy); }
+  .menubar__link:hover,
+  .menubar__link[aria-current="page"] { color: var(--white); }
+  .imgslot.has-media { padding: 0; border: 0; background: none; }
+  .symbiosis .imgslot--plate { border: 1px solid var(--gold-line); background: var(--navy); }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --ink-body: rgba(34, 43, 53, 0.96);
+      --ink-muted: rgba(34, 43, 53, 0.92);
+      --gold-ink: #6F4F14;
+      --on-dark: #FFFFFF;
+      --on-dark-soft: rgba(255, 255, 255, 0.88);
+    }
+    .glass { border-color: rgba(19, 41, 75, 0.42); }
+    .chip, .tab { border-color: rgba(19, 41, 75, 0.42); }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Focus — visible, high-contrast, never a shadow
+     ------------------------------------------------------------------------ */
+
+  :where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .menubar :where(a, button):focus-visible,
+  .sitefoot :where(a, button):focus-visible,
+  .section--dark :where(a, button, summary):focus-visible,
+  .page-hero--dark :where(a, button, summary):focus-visible,
+  .glass--dark :where(a, button, summary):focus-visible {
+    outline-color: var(--gold);
+  }
+
+  .skip-link:focus-visible { outline-color: var(--navy); outline-offset: 0; }
+
+  /* ------------------------------------------------------------------------
+     4. Typography + navigation detail
+     ------------------------------------------------------------------------ */
+
+  :where(h1, h2, h3, h4) { text-wrap: balance; }
+  :where(p, li, dd) { text-wrap: pretty; }
+
+  @supports (text-box-trim: trim-both) {
+    .section__title,
+    .page-hero__title,
+    .hero__bgtext span { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 26px;
+    height: 1px;
+    margin-right: 10px;
+    vertical-align: middle;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  :where(section, main, [id]) { scroll-margin-top: calc(var(--menu-h) + 18px); }
+
+  /* Scroll progress: pure CSS, no listeners. */
+  .menubar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--white);
+    opacity: 0.55;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .menubar::after {
+      animation: signal-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @keyframes signal-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Abstract plate system — art-directed slots that never fake a photo
+     ------------------------------------------------------------------------ */
+
+  .imgslot--plate {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 1px solid var(--gold-line);
+    background: var(--navy);
+    color: var(--on-dark-soft);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .imgslot--plate::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .imgslot__art,
+  .partner__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .imgslot__cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-dark-soft);
+    background: rgba(19, 41, 75, 0.82);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .imgslot__cap span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .imgslot__cap span:last-child { color: var(--gold); flex: 0 0 auto; }
+
+  /* A real photo, once supplied, simply takes over the slot. */
+  .imgslot:has(> img) {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .imgslot:has(> img)::before { display: none; }
+  .imgslot:has(> img) .imgslot__cap { display: none; }
+
+  /* Hero portrait plate */
+  .hero__figure--plate {
+    display: block;
+    padding: 0;
+    border: 1px solid var(--gold-line);
+    background: var(--navy);
+    overflow: hidden;
+    color: var(--on-dark-soft);
+  }
+  .hero__figure--plate figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(19, 41, 75, 0.82);
+  }
+  .hero__figure--plate figcaption span:last-child { color: var(--gold); }
+
+  /* Player portrait plates */
+  .player__photo--plate {
+    position: relative;
+    display: block;
+    padding: 0;
+    background: var(--navy);
+    color: var(--on-dark-soft);
+    overflow: hidden;
+  }
+  .player__photo--plate .imgslot__cap {
+    font-size: 0.5rem;
+    padding: 5px 8px;
+    letter-spacing: 0.08em;
+  }
+  .player__photo--plate .imgslot__cap span:last-child { display: none; }
+
+  /* Partner mark slots */
+  .partner--slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: 0;
+    padding: 0;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .partner__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .partner__cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 5px 8px;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--gold-ink);
+    border-top: 1px solid var(--rule);
+    background: var(--white);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Motion — three primitives, all reduced-motion gated, zero layout shift
+     ------------------------------------------------------------------------ */
+
+  @keyframes reveal-up {
+    from { opacity: 0; translate: 0 20px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      :where(.glass, .player, .imgslot--plate, .hero__figure--plate, .resource, .partner--slot, .tier, .quote-bar, .phase) {
+        animation: reveal-up linear both;
+        animation-timeline: view();
+        animation-range: entry 6% entry 58%;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menubar__nav.is-open { animation: nav-drop 180ms var(--ease-out) both; }
+    }
+  }
+
+  @keyframes nav-drop {
+    from { opacity: 0; translate: 0 -6px; }
+  }
+
+  /* Hero ghost type: line one filled, line two drawn as an outline. */
+  .hero__bgtext { font-size: clamp(2rem, 8.2vw, 6rem); }
+  .hero__bgtext span:last-child {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+  }
+
+  /* Small screens: the plate used to sit on top of the ghost headline, leaving
+     stray letter fragments at the edges. Reflow the hero so the statement
+     reads as a real block between the plate and the join card. */
+  @media (max-width: 700px) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 20px;
+      padding: calc(var(--menu-h) + 14px) var(--gutter) 22px;
+      min-height: 100svh;
+    }
+    .hero__rail { position: static; }
+    .hero__rail .wrap { padding-inline: 0; max-width: none; }
+    .hero__figure { order: 1; margin-inline: auto; width: min(380px, 78vw); }
+    .hero__bgtext {
+      position: static;
+      inset: auto;
+      order: 2;
+      font-size: clamp(1.6rem, 8.4vw, 2.8rem);
+      line-height: 1;
+      gap: 0;
+      padding: 0;
+      color: rgba(255, 255, 255, 0.38);
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .hero__bgtext span { display: block; }
+    /* The tagline becomes a small mono rule under the brand statement. */
+    .hero__bgtext span:last-child {
+      -webkit-text-stroke: 0;
+      color: rgba(255, 255, 255, 0.56);
+      font-family: var(--font-mono);
+      font-size: 0.34em;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+      margin-top: 1.1em;
+    }
+    .hero__rail--top { order: 0; }
+    .hero__rail--bottom { order: 3; }
+    .hero__scroll { display: none; }
+  }
+
+  /* Tablet / small-laptop band: keep the ghost lines inside the viewport so
+     they read as art direction rather than clipped text. */
+  @media (min-width: 701px) and (max-width: 1100px) {
+    .hero__bgtext { font-size: clamp(2.4rem, 7vw, 5rem); }
+  }
+
+  @media (max-width: 560px) {
+    .page-hero__title {
+      font-size: clamp(1.35rem, 6vw, 1.9rem);
+      letter-spacing: 0.02em;
+    }
+    /* A hero lede is not card copy: let the full sentence read on phones. */
+    .page-hero__lede.clamp-2 {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+  }
+
+  .page-hero__figure { width: min(84%, 1040px); margin-inline: auto; }
+
+  /* ------------------------------------------------------------------------
+     7. Container queries — components adapt to their box, not the viewport
+     ------------------------------------------------------------------------ */
+
+  .pitch {
+    container-type: inline-size;
+    container-name: pitch;
+  }
+
+  @container pitch (max-width: 780px) {
+    .pitch__line--defense { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pitch__line--bench { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @container pitch (max-width: 520px) {
+    .pitch__line--forward,
+    .pitch__line--midfield,
+    .pitch__line--defense,
+    .pitch__line--bench {
+      grid-template-columns: 1fr;
+      width: 100%;
+    }
+    .pitch__line--gk { grid-template-columns: minmax(0, 1fr); }
+    /* One card per row: a wide portrait crop keeps the wall from becoming
+       an eleven-screen scroll on a phone. */
+    .player__photo--plate { aspect-ratio: 16 / 10; }
+  }
+
+  .philo-layout { container-type: inline-size; container-name: philo; }
+  @container philo (max-width: 620px) {
+    .sticky-visual { position: static; }
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Small repairs that the audit surfaced
+     ------------------------------------------------------------------------ */
+
+  /* Footer headings were h4 after an h2 — a skipped level. Now h3. */
+  .sitefoot h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  html { scrollbar-gutter: stable; }
+
+  @media (forced-colors: active) {
+    .imgslot--plate,
+    .partner--slot,
+    .hero__figure--plate { border: 1px solid ButtonText; }
+    .imgslot__cap { border-top: 1px solid ButtonText; }
+    /* The white logo mark is invisible on a forced Canvas: swap in a text
+       wordmark so the brand stays identifiable in high-contrast mode. */
+    .menubar__logo svg,
+    .railbar__logo,
+    .sitefoot__grid > div > svg { display: none !important; }
+    .menubar__logo::after {
+      content: "TCN";
+      display: inline-block;
+      padding: 4px 8px;
+      border: 1px solid CanvasText;
+      color: CanvasText;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+    }
+    .sitefoot__grid > div:first-child::before {
+      content: "THE CREATIVE NEXUS";
+      display: block;
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      color: CanvasText;
+    }
+  }
+
+  @media print {
+    .menubar, .skip-link, .hero__scroll, .imgslot__cap { display: none !important; }
+    .imgslot--plate, .player__photo--plate, .hero__figure--plate, .partner--slot {
+      border: 1px solid #999 !important;
+      background: #fff !important;
+      aspect-ratio: auto !important;
+      min-height: 40mm;
+    }
+    .imgslot__art, .imgslot--plate svg { display: none !important; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.75em; }
+    /* Scroll-driven reveals must not leave printed pages blank. */
+    :where(.glass, .player, .imgslot--plate, .hero__figure--plate, .resource,
+           .partner--slot, .tier, .quote-bar, .phase, .hero__bgtext) {
+      animation: none !important;
+      opacity: 1 !important;
+      translate: none !important;
+    }
+  }
+}

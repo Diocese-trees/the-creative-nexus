@@ -3,9 +3,9 @@
 The public website for **The Creative Nexus (TCN)** — a creative, branding and
 networking ecosystem in Karachi, Pakistan.
 
-This is a plain, hand-written website: four pages, one shared stylesheet and one small
-script. There is **nothing to install and nothing to build**. If you can open a file in
-a browser, you can view and edit this site.
+This is a plain, hand-written website: four pages, one shared stylesheet, one modern
+enhancement layer and one small script. There is **nothing to install and nothing to
+build**. If you can open a file in a browser, you can view and edit this site.
 
 > Create together. Build identity. Connect people.
 
@@ -37,6 +37,7 @@ python3 -m http.server 8080
 | `elite.html` | **Elite** | "Elite by TCN — transmorphing minds into self": four windows into the track and the partner wall. |
 | `about.html` | **About** | Mission & vision, the 4-3-3 core lineup with filters, the escalation protocol, the roadmap and compliance summaries. |
 | `governance/index.html` | **Governance** | The original 9-page Policy & Governance document, preserved in full. |
+| `404.html` | **Not found** | Branded error page. GitHub Pages serves it automatically for bad URLs. |
 
 ---
 
@@ -48,10 +49,17 @@ the-creative-nexus/
 ├── synapse.html        ← Synapse page
 ├── elite.html          ← Elite page
 ├── about.html          ← About page
-├── styles.css          ← One stylesheet shared by every page
+├── 404.html            ← Branded "page not found"
+├── styles.css          ← Base stylesheet shared by every page (wrapped in @layer legacy)
+├── signal.css          ← 2026 enhancement layer (@layer signal): scroll, motion, contrast, plates
 ├── app.js              ← Small script: mobile menu, tabs, filters, footer year
+├── assets/             ← Favicons, app icons, social share image
 ├── governance/
 │   └── index.html      ← The full Policy & Governance document
+├── robots.txt          ← Crawler instructions
+├── sitemap.xml         ← Page list for search engines
+├── site.webmanifest    ← Installable app name, icons, colours
+├── .nojekyll           ← Tells GitHub Pages to serve files as-is (no Jekyll build)
 ├── documentation/      ← SEPARATE git repo: brand kit, logos, approved about copy
 ├── .backups/           ← Timestamped snapshots before big edits (not pushed)
 ├── .shadow/            ← A verified mirror used before publishing (not pushed)
@@ -93,27 +101,45 @@ There are two kinds:
    real value. If you remove it, delete the whole `<span class="tbd">…</span>`.
 2. **Image placeholders** like `[HEADSHOT — TBD]` inside a dashed box. See below.
 
-### Adding a real image
+### Art-directed plates (image placeholders)
 
-Every dashed box is a placeholder waiting for a picture. To fill one:
+Every image spot is now a **generative plate** — a navy tile with a gold halftone
+pattern, crop marks and a reference code — instead of a grey dashed box. It is real
+design, not a missing asset, and it keeps the site honest until a photo exists. Each
+plate carries a caption naming the intended subject, e.g. `BUILD CLINIC · Awaiting
+photo`, so the slot is self-documenting.
 
-1. Put your image (`.jpg` or `.png`) in a new `images/` folder next to `index.html`.
-2. Find the box, e.g.:
+To place a real photograph, put the file in an `images/` folder next to `index.html`
+and replace the plate's artwork with a plain `<img>` inside the same wrapper. The
+wrapper already reserves the correct aspect ratio:
 
-   ```html
-   <div class="imgslot ratio-16-9">[WIDE IMAGE: … — TBD]</div>
-   ```
+```html
+<!-- before: generative plate -->
+<div class="imgslot imgslot--plate">
+  <svg class="imgslot__art" role="img" aria-label="…"> … </svg>
+  <span class="imgslot__cap">BUILD CLINIC · Awaiting photo</span>
+</div>
 
-3. Add the class `has-media`, delete the bracketed text and drop an `<img>` inside:
+<!-- after: real photo -->
+<div class="imgslot imgslot--plate has-media">
+  <img src="images/build-clinic.jpg" alt="The TCN core team at a build clinic" />
+</div>
+```
 
-   ```html
-   <div class="imgslot ratio-16-9 has-media">
-     <img src="images/team-photo.jpg" alt="The TCN core team at a build clinic" />
-   </div>
-   ```
+`.imgslot:has(> img)` removes the plate border automatically, so no extra class is
+needed beyond `has-media` for older browsers. Always write a short `alt` description —
+it helps screen readers and search engines.
 
-The box keeps its shape and the image fills it neatly. Always write a short `alt`
-description — it helps screen readers and search engines.
+The same rule applies to member portraits (`.player__photo--plate`), partners
+(`.partner--slot`) and the home hero figure (`.hero__figure--plate`).
+
+### Regenerating the icons and share image
+
+All icons live in `assets/`. They were derived from `assets/favicon.svg` (the vector
+master) and `assets/og-image.png` (the 1200×630 social card). To change the mark, edit
+the SVG, then re-export the PNG set (512, 192, 180 and the `.ico`) with any image tool.
+Keep the share image at exactly **1200×630** so link previews on X, LinkedIn and
+WhatsApp crop correctly.
 
 ### Changing a colour
 
@@ -128,6 +154,32 @@ All colours are named once at the top of `styles.css`:
 ```
 
 Change a value there and every page updates. Please keep to the brand palette below.
+
+### The 2026 enhancement layer (`signal.css`)
+
+The original design is preserved untouched inside `styles.css`; that entire file is
+wrapped in a CSS cascade layer called `legacy`. Additional 2026-era behaviour lives in
+`signal.css`, wrapped in a second layer called `signal`. Because **cascade layers
+outrank selector specificity**, anything in `signal` overrides the base file regardless
+of how specific the original selector is. If a state (hover, `[aria-selected]`,
+`[aria-current]`) ever looks wrong, restate that state inside `signal.css` — do not
+fight it in `styles.css`.
+
+`signal.css` adds, all with graceful fallbacks:
+
+- **Scroll-driven reveals** via `animation-timeline: view()` inside `@supports`.
+- **Cross-document view transitions** (`@view-transition { navigation: auto }`) in
+  browsers that support them.
+- **Container queries** for the pitch and philosophy grids (they reflow by their own
+  width, not the viewport).
+- **Colour repair**: the literal gold `#C59636` fails WCAG AA as small text on light
+  surfaces, so a darker `--gold-ink: #8A6520` is used for eyebrow labels, tags and
+  captions. Small "TBD" and legal-disclosure text were lifted to `--ink-faint`.
+- **Motion, contrast and print respect**: `prefers-reduced-motion`, `prefers-contrast`,
+  `forced-colors`, and a print stylesheet that strips decoration.
+- **Plates** and the scroll-progress bar under the menu.
+
+Keep new decorative effects here, never as an unapproved shadow or gradient.
 
 ---
 
@@ -174,7 +226,7 @@ cp *.html *.css *.js ".backups/$STAMP"/
 
 ```bash
 # Look for leftover problems before publishing
-grep -rn "box-shadow\|linear-gradient\|radial-gradient" styles.css || echo "clean: no shadows/gradients"
+grep -rn "box-shadow\|linear-gradient\|radial-gradient" styles.css signal.css || echo "clean: no shadows/gradients"
 grep -rn "TBD" --include="*.html" .        # placeholders still to fill (expected)
 ```
 
@@ -183,14 +235,19 @@ grep -rn "TBD" --include="*.html" .        # placeholders still to fill (expecte
 ```bash
 rm -rf .shadow/latest
 mkdir -p .shadow/latest
-cp -R index.html synapse.html elite.html about.html styles.css app.js governance .shadow/latest/
+cp -R index.html synapse.html elite.html about.html 404.html \
+      styles.css signal.css app.js assets \
+      governance robots.txt sitemap.xml site.webmanifest .nojekyll .shadow/latest/
 ```
 
 **Step 4 — Publish:**
 
 ```bash
-git add index.html synapse.html elite.html about.html styles.css app.js governance README.md
-git commit -m "feat(site): build the four-page TCN website"
+git add index.html synapse.html elite.html about.html 404.html \
+        styles.css signal.css app.js assets \
+        governance robots.txt sitemap.xml site.webmanifest .nojekyll \
+        README.md CHANGELOG.md
+git commit -m "feat(site): 2026 modernisation — signal layer, plates, share assets"
 git push origin main
 ```
 
@@ -208,7 +265,30 @@ The site is static, so any host works. For **GitHub Pages**:
 4. Save. The site appears at `https://<account>.github.io/the-creative-nexus/`.
 
 Because pages are linked with relative paths (`styles.css`, `synapse.html`,
-`governance/`), the site works the same locally and on Pages.
+`governance/`), the site works the same locally and on Pages. The `.nojekyll` file stops
+GitHub Pages from running a Jekyll build, so every file is served exactly as committed.
+
+### Search, sharing and installability
+
+Every page now carries the same head block, so links look correct wherever they are
+pasted:
+
+- `canonical` — the one true URL for the page.
+- Open Graph + Twitter tags — title, description and the **1200×630** `og-image.png`.
+- Favicon set (`.ico`, `.svg`, `apple-touch-icon`) and an installable `webmanifest`.
+- Inline **JSON-LD** (`Organization`, `WebSite`, `WebPage`, `BreadcrumbList`) so search
+  engines understand who TCN is. The governance page carries its own breadcrumb.
+
+`robots.txt` and `sitemap.xml` point crawlers at all five public URLs. If you add a new
+page, add it to the sitemap with a `lastmod` date and a canonical/OG block copied from a
+sibling.
+
+### Still pending (not fabricated)
+
+There is **no contact form** yet. The site has no form provider or inbox to post to, so
+rather than ship a form that silently does nothing, the join call-to-action links to the
+public Instagram and LinkedIn channels. When a form endpoint is chosen, add it and wire
+the submit handler in `app.js`.
 
 ---
 

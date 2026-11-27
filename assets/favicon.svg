@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="The Creative Nexus">
+  <rect width="512" height="512" fill="#13294B"/>
+  <g transform="translate(34 206) scale(.765)" fill="#FFFFFF">
+    <path d="M 10,12 H 218 L 194,38 H 126 V 118 H 84 V 38 H 10 Z"/>
+    <path d="M 229,12 H 374 V 38 H 254 C 228,38 228,92 254,92 H 374 V 118 H 250 C 176,118 176,34 229,12 Z"/>
+    <path d="M 386,12 H 434 L 588,118 H 538 L 410,38 H 386 Z"/>
+    <path d="M 386,47 H 410 L 427,58 V 118 H 386 Z"/>
+    <path d="M 547,12 H 588 V 105 L 547,76 Z"/>
+  </g>
+  <circle cx="277" cy="256" r="16" fill="#C59636"/>
+  <g stroke="#C59636" stroke-width="2" opacity=".55">
+    <path d="M 40 40 h 28 M 40 40 v 28"/>
+    <path d="M 472 40 h -28 M 472 40 v 28"/>
+    <path d="M 40 472 h 28 M 40 472 v -28"/>
+    <path d="M 472 472 h -28 M 472 472 v -28"/>
+  </g>
+</svg>

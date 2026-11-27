@@ -1,69 +1,87 @@
 /* ==========================================================================
-   THE CREATIVE NEXUS — SHARED SITE SCRIPT
-   Vanilla ES6, no dependencies. Progressive enhancement only.
+   THE CREATIVE NEXUS — SHARED SITE SCRIPT (2026)
+   Vanilla ES2020, no dependencies, no build step. Progressive enhancement only:
+   the site is fully readable and navigable with this file removed.
    ========================================================================== */
 
-(function () {
+(() => {
   'use strict';
 
-  /* ---------------------------------------------------------------------
-     1. Highlight the current page in the menu bar
-     --------------------------------------------------------------------- */
-  var path = window.location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
-  if (path === '' ) path = '/';
-  if (path.length > 1 && path.charAt(path.length - 1) === '/') path = path.slice(0, -1);
+  document.documentElement.classList.add('js');
 
-  document.querySelectorAll('.menubar__link').forEach(function (link) {
-    var target = link.getAttribute('href') || '';
-    var normalised = target.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
-    if (normalised.length > 1 && normalised.charAt(normalised.length - 1) === '/') {
-      normalised = normalised.slice(0, -1);
-    }
-    if (normalised === path || (path === '/' && (normalised === '' || normalised === 'index' || normalised === '/'))) {
+  /* ---------------------------------------------------------------------
+     1. Mark the current page in the menu bar
+     --------------------------------------------------------------------- */
+  const normalise = (value) =>
+    value
+      .replace(/\/index\.html$/, '/')
+      .replace(/\.html$/, '')
+      .replace(/\/+$/, '') || '/';
+
+  const here = normalise(window.location.pathname);
+
+  for (const link of document.querySelectorAll('.menubar__link')) {
+    const target = normalise(link.getAttribute('href') || '');
+    const isHome = here === '/' || here.endsWith('/the-creative-nexus');
+    if (target === here || (isHome && target === '')) {
       link.setAttribute('aria-current', 'page');
     }
-  });
+  }
 
   /* ---------------------------------------------------------------------
-     2. Mobile menu
+     2. Mobile menu — Escape closes, outside click closes, focus returns
      --------------------------------------------------------------------- */
-  var toggle = document.querySelector('.menubar__toggle');
-  var nav = document.getElementById('site-nav');
+  const toggle = document.querySelector('.menubar__toggle');
+  const nav = document.getElementById('site-nav');
+
   if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const setOpen = (open) => {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
     });
-    nav.addEventListener('click', function (event) {
-      if (event.target.closest('a')) {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
+
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
       }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!nav.classList.contains('is-open')) return;
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
     });
   }
 
   /* ---------------------------------------------------------------------
-     3. Generic tab groups: [data-tabs] > [role="tab"] + [role="tabpanel"]
-     Used by membership tiers and the compliance drawer.
+     3. Tab groups: [data-tabs] > [role="tab"] + [role="tabpanel"]
      --------------------------------------------------------------------- */
-  document.querySelectorAll('[data-tabs]').forEach(function (group) {
-    var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
+  for (const group of document.querySelectorAll('[data-tabs]')) {
+    const tabs = [...group.querySelectorAll('[role="tab"]')];
 
-    function select(tab) {
-      tabs.forEach(function (t) {
-        var selected = t === tab;
-        t.setAttribute('aria-selected', selected ? 'true' : 'false');
-        t.setAttribute('tabindex', selected ? '0' : '-1');
-        var panel = document.getElementById(t.getAttribute('aria-controls'));
+    const select = (tab) => {
+      for (const item of tabs) {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(item.getAttribute('aria-controls'));
         if (panel) panel.hidden = !selected;
-      });
-    }
+      }
+    };
 
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () { select(tab); });
-      tab.addEventListener('keydown', function (event) {
-        var index = tabs.indexOf(tab);
-        var next = null;
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (event) => {
+        const index = tabs.indexOf(tab);
+        let next = null;
         if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
         if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
         if (event.key === 'Home') next = tabs[0];
@@ -74,51 +92,61 @@
           select(next);
         }
       });
-    });
+    }
 
-    var initial = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    const initial = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0];
     if (initial) select(initial);
-  });
+  }
 
   /* ---------------------------------------------------------------------
-     4. Filter chips: [data-filter-group] with buttons[data-filter]
-        filtering [data-filter-target] children by data-line.
+     4. Filter chips: [data-filter-group] buttons filtering [data-line] items
+        "All XI" means the starting eleven — the bench stays separate.
      --------------------------------------------------------------------- */
-  document.querySelectorAll('[data-filter-group]').forEach(function (group) {
-    var buttons = Array.prototype.slice.call(group.querySelectorAll('[data-filter]'));
-    var list = document.querySelector(group.getAttribute('data-filter-group'));
-    if (!list) return;
-    var items = Array.prototype.slice.call(list.querySelectorAll('[data-line]'));
+  const motions = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
-    function apply(filter) {
-      items.forEach(function (item) {
-        var line = item.getAttribute('data-line');
-        /* "All XI" means the starting eleven, not the bench. */
-        var show = filter === 'all' ? line !== 'bench' : line === filter;
-        item.hidden = !show;
+  for (const group of document.querySelectorAll('[data-filter-group]')) {
+    const buttons = [...group.querySelectorAll('[data-filter]')];
+    const list = document.querySelector(group.getAttribute('data-filter-group'));
+    if (!list) continue;
+
+    const items = [...list.querySelectorAll('[data-line]')];
+
+    // A polite live region tells screen readers what the filter did.
+    const status = document.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('aria-live', 'polite');
+    group.appendChild(status);
+
+    const apply = (filter, announce = false) => {
+      let shown = 0;
+      for (const item of items) {
+        const line = item.getAttribute('data-line');
+        const visible = filter === 'all' ? line !== 'bench' : line === filter;
+        item.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      if (announce) status.textContent = `Showing ${shown} of ${items.length} positions.`;
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const other of buttons) {
+          other.setAttribute('aria-pressed', String(other === button));
+        }
+        const filter = button.getAttribute('data-filter');
+        apply(filter, true);
+        if (motions.matches) button.scrollIntoView({ block: 'nearest' });
       });
     }
 
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        var filter = button.getAttribute('data-filter');
-        buttons.forEach(function (b) {
-          b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
-        });
-        apply(filter);
-      });
-    });
-
-    var initial = buttons.filter(function (b) {
-      return b.getAttribute('aria-pressed') === 'true';
-    })[0] || buttons[0];
+    const initial = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') || buttons[0];
     if (initial) apply(initial.getAttribute('data-filter'));
-  });
+  }
 
   /* ---------------------------------------------------------------------
      5. Footer year
      --------------------------------------------------------------------- */
-  document.querySelectorAll('[data-year]').forEach(function (el) {
+  for (const el of document.querySelectorAll('[data-year]')) {
     el.textContent = String(new Date().getFullYear());
-  });
+  }
 })();
