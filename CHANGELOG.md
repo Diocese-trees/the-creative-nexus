@@ -3,6 +3,43 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-11-27 — Placeholder plate & graphic audit
+
+Treated the generative plates and the surrounding hero graphics as drawings and
+audited them at every aspect ratio they are cropped into (21:9, 16:9, 4:5, 1:1,
+3:4). Each defect was reproduced, cured and re-rendered.
+
+### Fixed
+
+- **Double registration marks on the 404 plate.** The CSS frame draws corner
+  brackets on every plate; `plate-lost` also carried its own in-SVG ticks, so two
+  bracket sets appeared. Removed the in-SVG pair.
+- **Dead headroom in the Elite "Build Room" plate.** The concentric arcs were
+  centred below the frame, leaving a fifth of the plate empty above them, and the
+  scale markers floated with nothing to anchor them. Raised the arc centre, added
+  faint vertical survey rules that run from each marker to the top edge, dropped
+  the near-parallel dashed rule that doubled the gold baseline, and seated the gold
+  focal dot on that baseline.
+- **Portrait plates sat high with a dead lower third** at 1:1 (phone) and 4:5
+  (roster). Recentred the focus rings, enlarged them so they hold the frame,
+  replaced the floating crosshair with a ground rule + ticks, a plumb axis and a
+  gold datum bar, and removed two 45° guide lines that read as scratches at large
+  sizes.
+- **Dangling line end in the network plate.** One branch terminated at a bare
+  coordinate with no node; added the missing node at (700,95).
+- **404 ghost headline read as "N8".** Both ghost lines were the same word, so the
+  stacked "O"s fused into an 8. The second line is now "ERROR 404".
+- **404 actions broke mid-label** ("RETURN / HOME") on phones. The action row now
+  stacks and stretches full-width at ≤560px.
+- **Page-hero ghost text clipped at the viewport edge** on narrow screens, leaving
+  letter fragments ("TR…M", "G…F"). Ghost type now scales with `vw` so the longest
+  line always fits inside the viewport.
+- **Governance scroll tables had no keyboard access** (WCAG 2.1.1). Added
+  `tabindex="0"` to all ten `.tcn-table-wrap` regions.
+
+Verified: axe-core reports 0 violations on all six documents at 1440 and 390, and
+there is no horizontal overflow from 320–1920px.
+
 ## 2026-11-27 — 2026 modernisation
 
 Brought the site up to current web-platform standards and closed the gaps identified in

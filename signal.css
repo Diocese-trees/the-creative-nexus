@@ -232,14 +232,41 @@
     isolation: isolate;
   }
 
-  .imgslot--plate::before {
+  /* Registration marks live in CSS, not in the SVG: `slice` cropping used to
+     cut them off (or the caption bar covered them). Bracket ticks now sit at
+     the top corners of every plate, whatever its aspect ratio. */
+  :is(.imgslot--plate, .hero__figure--plate, .player__photo--plate, .partner--slot) {
+    outline: 1px solid rgba(255, 255, 255, 0.08);
+    outline-offset: -9px;
+  }
+
+  :is(.imgslot--plate, .hero__figure--plate, .player__photo--plate, .partner--slot)::before,
+  :is(.imgslot--plate, .hero__figure--plate, .player__photo--plate, .partner--slot)::after {
     content: "";
     position: absolute;
-    inset: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    top: 9px;
+    width: 12px;
+    height: 12px;
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
+    border-top: 1px solid var(--gold);
+    border-color: var(--gold);
   }
+
+  :is(.imgslot--plate, .hero__figure--plate, .player__photo--plate, .partner--slot)::before {
+    left: 9px;
+    border-left: 1px solid var(--gold);
+  }
+
+  :is(.imgslot--plate, .hero__figure--plate, .player__photo--plate, .partner--slot)::after {
+    right: 9px;
+    border-right: 1px solid var(--gold);
+  }
+
+  /* Partner tiles are light: hairline and ticks switch to navy. */
+  .partner--slot { outline-color: rgba(19, 41, 75, 0.14); }
+  .partner--slot::before,
+  .partner--slot::after { border-color: rgba(19, 41, 75, 0.42); }
 
   .imgslot__art,
   .partner__art {
@@ -277,7 +304,8 @@
     border: 0;
     background: none;
   }
-  .imgslot:has(> img)::before { display: none; }
+  .imgslot:has(> img)::before,
+  .imgslot:has(> img)::after { display: none; }
   .imgslot:has(> img) .imgslot__cap { display: none; }
 
   /* Hero portrait plate */
@@ -310,6 +338,7 @@
     position: relative;
     display: block;
     padding: 0;
+    border: 1px solid var(--gold-line);
     background: var(--navy);
     color: var(--on-dark-soft);
     overflow: hidden;
@@ -426,6 +455,7 @@
 
   /* Tablet / small-laptop band: keep the ghost lines inside the viewport so
      they read as art direction rather than clipped text. */
+  .page-hero__bgtext { font-size: clamp(0.95rem, 4.4vw, 4.4rem); }
   @media (min-width: 701px) and (max-width: 1100px) {
     .hero__bgtext { font-size: clamp(2.4rem, 7vw, 5rem); }
   }
@@ -441,6 +471,14 @@
       -webkit-line-clamp: unset;
       overflow: visible;
     }
+    /* Two side-by-side actions squeeze labels until they break mid-phrase
+       ("RETURN / HOME"). Stack them full-width on phones instead. */
+    .railbar__actions {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+    .railbar__actions .btn { width: 100%; }
   }
 
   .page-hero__figure { width: min(84%, 1040px); margin-inline: auto; }
@@ -470,7 +508,7 @@
     .pitch__line--gk { grid-template-columns: minmax(0, 1fr); }
     /* One card per row: a wide portrait crop keeps the wall from becoming
        an eleven-screen scroll on a phone. */
-    .player__photo--plate { aspect-ratio: 16 / 10; }
+    .player__photo--plate { aspect-ratio: 1 / 1; }
   }
 
   .philo-layout { container-type: inline-size; container-name: philo; }
