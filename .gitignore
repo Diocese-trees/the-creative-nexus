@@ -2,6 +2,10 @@
 # Keep it out of this repo's history; publish it separately (or convert to a submodule).
 /documentation/
 
+# Local backups and verification mirrors (never push raw snapshots)
+/.backups/
+/.shadow/
+
 # OS / editor noise
 .DS_Store
 Thumbs.db
