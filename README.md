@@ -7,6 +7,29 @@ This repository contains the TCN Policy & Governance site: a single, self-contai
 HTML document that presents the ecosystem's vision, mission, the WH questions framework, lineup,
 mascots, the nine philosophies, rules and law, roadmap, tiers, hubs, and partners.
 
+## About TCN
+
+The Synapse is activated at Creative Nexus.
+
+Where others say, "Pay us for promos and ads," we say: *you don't need to pay us a single cent of
+your hard-earned money. Just give us your brand.*
+
+Built on one belief: **talented people don't lack talent — they lack visibility.** The right
+platform, the right people, and the right mentors.
+
+- **Mission:** help talent get the recognition they need to become self-sufficient professionals.
+- **Vision:** support budding startups, SMEs and other verticals to become self-independent.
+- **For you:** become a personal brand, build your rapport, start meaningful conversations, find
+  your social tribe.
+- **Motto:** Say goodbye to gatekeepers. Stay connected to be promoted.
+
+Full copy, plus short bio variants: [`documentation/community/about.md`](documentation/community/about.md).
+
+| Platform | Link |
+| --- | --- |
+| Instagram | https://www.instagram.com/tcncreativenexus/ |
+| LinkedIn | https://www.linkedin.com/showcase/tcnthecreativenexus/ |
+
 ```
 the-creative-nexus/
 ├── index.html          # The Governance & Policy site (self-contained)

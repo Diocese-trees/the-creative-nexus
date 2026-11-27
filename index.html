@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Creative Nexus (TCN) — Policy & Governance Document</title>
+  <meta name="description" content="The Creative Nexus (TCN) is a creative, branding and networking ecosystem in Karachi, Pakistan. Talented people don't lack talent — they lack visibility. Say goodbye to gatekeepers." />
+  <meta name="theme-color" content="#13294B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Creative Nexus (TCN)" />
+  <meta property="og:title" content="The Creative Nexus (TCN) — Policy & Governance" />
+  <meta property="og:description" content="Creative, branding and networking ecosystem. Say goodbye to gatekeepers — stay connected to be promoted." />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -568,16 +575,136 @@
     .tcn-footer {
       max-width: 1160px;
       margin: 0 auto 40px auto;
-      padding: 0 24px;
+      padding: 24px 24px 0 24px;
       font-size: 9pt;
       color: var(--tcn-slate-charcoal);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
+      border-top: 1px solid var(--tcn-border-rule);
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 28px;
+      align-items: start;
     }
 
+    .tcn-footer strong {
+      font-family: var(--font-display);
+      letter-spacing: 0.08em;
+      color: var(--tcn-midnight-navy);
+    }
+
+    .tcn-footer-bio {
+      margin: 8px 0 0;
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+
+    .tcn-footer-tag {
+      margin: 8px 0 0;
+      font-family: var(--font-display);
+      font-size: 8.5pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tcn-nexus-gold);
+    }
+
+    .tcn-footer-col h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 8.5pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tcn-midnight-navy);
+    }
+
+    .tcn-footer-meta {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Topbar social actions */
+    .tcn-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tcn-social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: var(--tcn-pure-white);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tcn-social-btn:hover,
+    .tcn-social-btn:focus-visible {
+      background-color: var(--tcn-nexus-gold);
+      border-color: var(--tcn-nexus-gold);
+      color: var(--tcn-midnight-navy);
+    }
+
+    .tcn-social-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .tcn-social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 10px;
+    }
+
+    .tcn-social-row a {
+      color: var(--tcn-midnight-navy);
+      text-decoration: none;
+      border-bottom: 1px solid var(--tcn-border-rule);
+      padding-bottom: 1px;
+    }
+
+    .tcn-social-row a:hover {
+      border-bottom-color: var(--tcn-nexus-gold);
+      color: var(--tcn-nexus-gold);
+    }
+
+    /* The Synapse positioning panel */
+    .synapse-panel {
+      margin: 20px 0;
+      padding: 18px 20px;
+      background-color: var(--tcn-warm-gold-tint);
+      border-left: 4px solid var(--tcn-nexus-gold);
+    }
+
+    .cover-surface .synapse-panel {
+      background-color: rgba(197, 150, 54, 0.14);
+      color: var(--tcn-pure-white);
+    }
+
+    .synapse-kicker {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 9pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tcn-nexus-gold);
+    }
+
+    .synapse-panel p:last-child { margin-bottom: 0; }
+
+    .tcn-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    .tcn-list li { margin-bottom: 6px; }
+
     @media (max-width: 720px) {
+      .tcn-footer {
+        grid-template-columns: 1fr;
+      }
       .tcn-page {
         padding: 24px 18px;
       }
@@ -653,6 +780,14 @@
       <div class="tcn-doc-meta">
         <p class="tcn-doc-kicker">Policy &amp; Governance Document • Version 1.0</p>
         <p class="tcn-doc-sub">Creative, Branding, and Networking Ecosystem • Pakistan (Karachi Hub &amp; National Reach)</p>
+      </div>
+      <div class="tcn-topbar-actions">
+        <a class="tcn-social-btn" href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer" aria-label="The Creative Nexus on Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.8.1-1.1.1-1.5.2-1.9.3-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.1.4-.3.8-.3 1.9-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.5.3 1.9.2.5.4.8.7 1.1.3.3.6.5 1.1.7.4.1.8.3 1.9.3 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.5-.2 1.9-.3.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.4.3-.8.3-1.9.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.5-.3-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.4-.1-.8-.3-1.9-.3-1.3-.1-1.7-.1-4.8-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm5.1-2.9a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg>
+        </a>
+        <a class="tcn-social-btn" href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer" aria-label="The Creative Nexus on LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
       </div>
     </div>
   </header>
@@ -740,6 +875,27 @@
       <blockquote class="tcn-quote">
         “Create together. Build identity. Connect people.”
         <span class="tcn-quote-author">— The Creative Nexus Core Philosophy</span>
+      </blockquote>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">03</span>The Synapse</h2>
+      <div class="synapse-panel">
+        <p class="synapse-kicker">The Synapse is activated at Creative Nexus.</p>
+        <p>Where others say, “Pay us for promos and ads,” we say: <strong>you don’t need to pay us a single cent of your hard-earned money. Just give us your brand.</strong></p>
+        <p>We are giving affiliate marketing and brand strategy a new life. That’s TCN — The Creative Nexus.</p>
+        <p>Built on one belief: talented people don’t lack talent — they lack visibility. The right platform, the right people, and the right mentors.</p>
+      </div>
+
+      <h2 class="tcn-headline">What TCN Is For You</h2>
+      <ul class="tcn-list">
+        <li>Become a personal brand.</li>
+        <li>Build your rapport in the industry.</li>
+        <li>Start meaningful conversations.</li>
+        <li>Find your social tribe.</li>
+      </ul>
+
+      <blockquote class="tcn-quote">
+        “Say goodbye to gatekeepers. Stay connected to be promoted.”
+        <span class="tcn-quote-author">— TCN Positioning</span>
       </blockquote>
 
       <div class="page-pager">
@@ -1542,8 +1698,19 @@
 
   <!-- DOCUMENT FOOTER -->
   <footer class="tcn-footer">
-    <span><strong>THE CREATIVE NEXUS (TCN)</strong> — Creative, Branding, and Networking Ecosystem</span>
-    <span>Governance Charter v1.0 • Karachi, Pakistan • Unconfirmed Items Marked <code>TBD</code></span>
+    <div class="tcn-footer-col">
+      <strong>THE CREATIVE NEXUS (TCN)</strong>
+      <p class="tcn-footer-bio">A creative, branding and networking ecosystem in Karachi, Pakistan, built on one belief: talented people don’t lack talent — they lack visibility. TCN gives talent the platform, the people and the mentors it deserves, without gatekeepers.</p>
+      <p class="tcn-footer-tag">Say goodbye to gatekeepers.</p>
+    </div>
+    <div class="tcn-footer-col">
+      <h4>Follow</h4>
+      <div class="tcn-social-row">
+        <a href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <p class="tcn-footer-meta" style="margin-top: 18px;">Governance Charter v1.0<br />Karachi, Pakistan<br />Unconfirmed items marked <code>TBD</code></p>
+    </div>
   </footer>
 
   <!-- LIGHTWEIGHT STATIC TAB & NAVIGATION SCRIPT -->
