@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Creative Nexus (TCN) — Policy & Governance Document</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       TCN BRAND KIT TOKENS — SAMPLED FROM OFFICIAL LOGO ASSETS
+       Zero drop shadows, zero unapproved gradients, strict surface contrast.
+       ========================================================================== */
+    :root {
+      --tcn-midnight-navy: #13294B;   /* Sampled from TCN Primary & Secondary Logos */
+      --tcn-nexus-gold: #C59636;      /* Sampled from TCN Focal Dot */
+      --tcn-pure-white: #FFFFFF;      /* Dominant Canvas */
+      --tcn-soft-slate-tint: #F4F6F9; /* Light Surface Tint */
+      --tcn-warm-gold-tint: #FAF6EC;  /* Accent Surface Tint */
+      --tcn-slate-charcoal: #222B35;  /* Reading Ink */
+      --tcn-border-rule: #D6DCE5;
+
+      --font-display: "Bank Gothic", "BankGothic Md BT", "Michroma", sans-serif;
+      --font-body: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--tcn-soft-slate-tint);
+      color: var(--tcn-slate-charcoal);
+      font-family: var(--font-body);
+      font-size: 11pt;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       TOP SHELL HEADER & OFFICIAL TCN SVG LOGO LOCKUP (WITH CLEAR SPACE X)
+       ========================================================================== */
+    .tcn-topbar {
+      background-color: var(--tcn-midnight-navy);
+      color: var(--tcn-pure-white);
+      border-bottom: 2px solid var(--tcn-nexus-gold);
+    }
+
+    .tcn-topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Clear Space X: Unobstructed padding equal to the cap height of the TCN letters */
+    .tcn-logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      user-select: none;
+    }
+
+    .tcn-logo-lockup.on-navy {
+      background-color: var(--tcn-midnight-navy);
+    }
+
+    .tcn-logo-lockup.on-white {
+      background-color: var(--tcn-pure-white);
+      border: 1px solid var(--tcn-border-rule);
+    }
+
+    .tcn-logo-lockup.on-slate {
+      background-color: var(--tcn-soft-slate-tint);
+    }
+
+    .tcn-logo-svg {
+      display: block;
+      width: 176px;
+      height: auto;
+    }
+
+    .tcn-logo-svg.cover-hero {
+      width: 240px;
+    }
+
+    .tcn-doc-meta {
+      text-align: right;
+    }
+
+    .tcn-doc-kicker {
+      font-family: var(--font-display);
+      font-size: 9.5pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tcn-nexus-gold);
+      margin: 0 0 4px 0;
+    }
+
+    .tcn-doc-sub {
+      font-size: 9.5pt;
+      color: var(--tcn-pure-white);
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       9-PAGE TAB NAVIGATION BAR
+       ========================================================================== */
+    .tcn-nav-wrap {
+      background-color: var(--tcn-pure-white);
+      border-bottom: 1px solid var(--tcn-border-rule);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .tcn-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tcn-tablist {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      gap: 2px;
+      padding: 8px 0;
+    }
+
+    .tcn-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 3px solid transparent;
+      color: var(--tcn-slate-charcoal);
+      font-family: var(--font-display);
+      font-size: 8.5pt;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tcn-tab:hover {
+      background-color: var(--tcn-soft-slate-tint);
+      color: var(--tcn-midnight-navy);
+    }
+
+    .tcn-tab[aria-selected="true"] {
+      background-color: var(--tcn-soft-slate-tint);
+      color: var(--tcn-midnight-navy);
+      border-bottom-color: var(--tcn-nexus-gold);
+      font-weight: 700;
+    }
+
+    .tcn-tab-num {
+      color: var(--tcn-nexus-gold);
+      margin-right: 4px;
+    }
+
+    .tcn-view-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tcn-btn {
+      appearance: none;
+      background-color: var(--tcn-pure-white);
+      border: 1px solid var(--tcn-midnight-navy);
+      color: var(--tcn-midnight-navy);
+      font-family: var(--font-display);
+      font-size: 8pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .tcn-btn:hover {
+      background-color: var(--tcn-midnight-navy);
+      color: var(--tcn-pure-white);
+    }
+
+    .tcn-btn.active {
+      background-color: var(--tcn-midnight-navy);
+      color: var(--tcn-nexus-gold);
+    }
+
+    /* ==========================================================================
+       MAIN PAGE CONTAINER & BRAND KIT TYPOGRAPHY HIERARCHY
+       ========================================================================== */
+    .tcn-main {
+      max-width: 1160px;
+      margin: 28px auto 48px auto;
+      padding: 0 24px;
+    }
+
+    .tcn-page {
+      display: none;
+      background-color: var(--tcn-pure-white);
+      border: 1px solid var(--tcn-border-rule);
+      padding: 40px 44px;
+    }
+
+    .tcn-page.is-active,
+    body.view-all .tcn-page {
+      display: block;
+    }
+
+    body.view-all .tcn-page {
+      margin-bottom: 32px;
+    }
+
+    /* Cover Page Navy Reverse Ground */
+    .tcn-page.cover-surface {
+      background-color: var(--tcn-midnight-navy);
+      color: var(--tcn-pure-white);
+      border: 2px solid var(--tcn-midnight-navy);
+    }
+
+    .page-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--tcn-border-rule);
+    }
+
+    .cover-surface .page-header-bar {
+      border-bottom-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .page-indicator {
+      font-family: var(--font-display);
+      font-size: 9.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tcn-nexus-gold);
+    }
+
+    /* DISPLAY: Bank Gothic Uppercase 20pt */
+    h1.tcn-display {
+      font-family: var(--font-display);
+      font-size: 20pt;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 12px 0;
+      color: var(--tcn-midnight-navy);
+    }
+
+    .cover-surface h1.tcn-display {
+      color: var(--tcn-pure-white);
+    }
+
+    /* HEADLINE: Bank Gothic Uppercase 13.5pt with Gold Horizontal Divider Rule */
+    h2.tcn-headline {
+      font-family: var(--font-display);
+      font-size: 13.5pt;
+      line-height: 1.35;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tcn-midnight-navy);
+      margin: 32px 0 14px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--tcn-nexus-gold);
+    }
+
+    .cover-surface h2.tcn-headline {
+      color: var(--tcn-pure-white);
+    }
+
+    .tcn-sec-num {
+      color: var(--tcn-nexus-gold);
+      margin-right: 8px;
+    }
+
+    /* LABEL: Bank Gothic Uppercase 9.5pt */
+    .tcn-label {
+      font-family: var(--font-display);
+      font-size: 9.5pt;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tcn-midnight-navy);
+    }
+
+    /* MONOSPACE: Code, file paths, reference IDs, TBD placeholders */
+    code, .tcn-mono, .tbd-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5pt;
+      background-color: var(--tcn-warm-gold-tint);
+      color: var(--tcn-midnight-navy);
+      border: 1px solid var(--tcn-nexus-gold);
+      padding: 1px 6px;
+    }
+
+    .cover-surface code, .cover-surface .tbd-tag {
+      background-color: rgba(197, 150, 54, 0.16);
+      color: var(--tcn-nexus-gold);
+      border-color: var(--tcn-nexus-gold);
+    }
+
+    /* Surface Spec Box */
+    .surface-spec-box {
+      background-color: var(--tcn-soft-slate-tint);
+      border-left: 3px solid var(--tcn-midnight-navy);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 10pt;
+    }
+
+    .cover-surface .surface-spec-box {
+      background-color: rgba(255, 255, 255, 0.06);
+      border-left-color: var(--tcn-nexus-gold);
+      color: var(--tcn-pure-white);
+    }
+
+    .surface-spec-box ul {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+    }
+
+    /* Quote Block */
+    blockquote.tcn-quote {
+      margin: 22px 0;
+      padding: 16px 20px;
+      background-color: var(--tcn-warm-gold-tint);
+      border-left: 4px solid var(--tcn-nexus-gold);
+      color: var(--tcn-slate-charcoal);
+      font-style: normal;
+    }
+
+    .cover-surface blockquote.tcn-quote {
+      background-color: rgba(197, 150, 54, 0.14);
+      color: var(--tcn-pure-white);
+    }
+
+    .tcn-quote-author {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: 8.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tcn-midnight-navy);
+    }
+
+    .cover-surface .tcn-quote-author {
+      color: var(--tcn-nexus-gold);
+    }
+
+    /* Tables */
+    .tcn-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 24px 0;
+    }
+
+    table.tcn-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+    }
+
+    table.tcn-table th {
+      background-color: var(--tcn-midnight-navy);
+      color: var(--tcn-pure-white);
+      font-family: var(--font-display);
+      font-size: 9pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--tcn-midnight-navy);
+    }
+
+    table.tcn-table td {
+      padding: 12px 14px;
+      border: 1px solid var(--tcn-border-rule);
+      vertical-align: top;
+      color: var(--tcn-slate-charcoal);
+    }
+
+    .cover-surface table.tcn-table td {
+      background-color: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--tcn-pure-white);
+    }
+
+    table.tcn-table tbody tr:nth-child(even) {
+      background-color: var(--tcn-soft-slate-tint);
+    }
+
+    .cover-surface table.tcn-table tbody tr:nth-child(even) td {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Visual / Icon / Headshot / Logo Slot Badges */
+    .slot-box {
+      display: block;
+      background-color: var(--tcn-pure-white);
+      border: 1px dashed var(--tcn-midnight-navy);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 8.8pt;
+      color: var(--tcn-midnight-navy);
+    }
+
+    .headshot-frame {
+      border: 2px solid var(--tcn-midnight-navy);
+      border-top: 4px solid var(--tcn-nexus-gold);
+      background-color: var(--tcn-pure-white);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 8.8pt;
+      color: var(--tcn-midnight-navy);
+    }
+
+    .icon-spec-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .icon-square {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      background-color: var(--tcn-soft-slate-tint);
+      border: 1px solid var(--tcn-midnight-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .icon-square::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--tcn-nexus-gold);
+    }
+
+    /* Grids for Page 9 */
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin: 18px 0 28px 0;
+    }
+
+    .symbiosis-card {
+      border: 1px solid var(--tcn-midnight-navy);
+      background-color: var(--tcn-pure-white);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .symbiosis-card-head {
+      background-color: var(--tcn-midnight-navy);
+      color: var(--tcn-pure-white);
+      font-family: var(--font-display);
+      font-size: 9pt;
+      letter-spacing: 0.08em;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .symbiosis-card-head span {
+      color: var(--tcn-nexus-gold);
+    }
+
+    .symbiosis-img-slot {
+      background-color: var(--tcn-soft-slate-tint);
+      border-bottom: 1px solid var(--tcn-border-rule);
+      padding: 28px 14px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 8.8pt;
+      color: var(--tcn-midnight-navy);
+    }
+
+    .symbiosis-card-body {
+      padding: 14px;
+      font-size: 10pt;
+    }
+
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 18px 0 28px 0;
+    }
+
+    .partner-tile {
+      background-color: var(--tcn-soft-slate-tint);
+      border: 1px solid var(--tcn-border-rule);
+      padding: 22px 14px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 8.8pt;
+      color: var(--tcn-midnight-navy);
+    }
+
+    /* Closing Navy Banner on Page 8 */
+    .closing-banner {
+      background-color: var(--tcn-midnight-navy);
+      color: var(--tcn-pure-white);
+      border-top: 3px solid var(--tcn-nexus-gold);
+      padding: 22px 24px;
+      margin-top: 24px;
+    }
+
+    .closing-banner strong {
+      color: var(--tcn-nexus-gold);
+    }
+
+    /* Page Footer Navigation */
+    .page-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--tcn-border-rule);
+    }
+
+    .cover-surface .page-pager {
+      border-top-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .cover-surface .tcn-btn {
+      background-color: transparent;
+      border-color: var(--tcn-nexus-gold);
+      color: var(--tcn-pure-white);
+    }
+
+    .cover-surface .tcn-btn:hover {
+      background-color: var(--tcn-nexus-gold);
+      color: var(--tcn-midnight-navy);
+    }
+
+    /* Global Footer */
+    .tcn-footer {
+      max-width: 1160px;
+      margin: 0 auto 40px auto;
+      padding: 0 24px;
+      font-size: 9pt;
+      color: var(--tcn-slate-charcoal);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .tcn-page {
+        padding: 24px 18px;
+      }
+      h1.tcn-display {
+        font-size: 16pt;
+      }
+      .tcn-doc-meta {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      .tcn-nav-wrap, .page-pager {
+        display: none !important;
+      }
+      .tcn-page {
+        display: block !important;
+        page-break-after: always;
+        border: none;
+        padding: 20px 0;
+      }
+      body {
+        background: #FFFFFF;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HIDDEN OFFICIAL TCN VECTOR SYMBOLS (EXACT GEOMETRY FROM UPLOADED LOGOS) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <!-- Secondary Logo: White Wordmark + Nexus Gold Focal Dot (For Midnight Navy Ground) -->
+    <symbol id="tcn-logo-secondary" viewBox="0 0 600 185">
+      <!-- T: Top bar with 45-deg right bevel + vertical stem -->
+      <path fill="#FFFFFF" d="M 10,12 H 218 L 194,38 H 126 V 118 H 84 V 38 H 10 Z" />
+      <!-- C: Diagonal top-left cut matching T + rounded outer C + flat top/bottom bars -->
+      <path fill="#FFFFFF" d="M 229,12 H 374 V 38 H 254 C 228,38 228,92 254,92 H 374 V 118 H 250 C 176,118 176,34 229,12 Z" />
+      <!-- Gold Focal Dot centered inside C -->
+      <circle cx="318" cy="65" r="21" fill="#C59636" />
+      <!-- N: Upper-left L-shoulder + diagonal stroke + lower-right L-shoulder -->
+      <path fill="#FFFFFF" d="M 386,12 H 434 L 588,118 H 538 L 410,38 H 386 Z" />
+      <path fill="#FFFFFF" d="M 386,47 H 410 L 427,58 V 118 H 386 Z" />
+      <path fill="#FFFFFF" d="M 547,12 H 588 V 105 L 547,76 Z" />
+      <!-- Tagline: THE CREATIVE NEXUS -->
+      <text x="299" y="164" fill="#FFFFFF" font-family="'Bank Gothic', 'Michroma', sans-serif" font-size="22.5" font-weight="700" letter-spacing="11.2" text-anchor="middle">THE CREATIVE NEXUS</text>
+    </symbol>
+
+    <!-- Primary / Transparent Logo: Midnight Navy Wordmark + Nexus Gold Focal Dot (For White / Light Ground) -->
+    <symbol id="tcn-logo-primary" viewBox="0 0 600 185">
+      <!-- T: Top bar with 45-deg right bevel + vertical stem -->
+      <path fill="#13294B" d="M 10,12 H 218 L 194,38 H 126 V 118 H 84 V 38 H 10 Z" />
+      <!-- C: Diagonal top-left cut matching T + rounded outer C + flat top/bottom bars -->
+      <path fill="#13294B" d="M 229,12 H 374 V 38 H 254 C 228,38 228,92 254,92 H 374 V 118 H 250 C 176,118 176,34 229,12 Z" />
+      <!-- Gold Focal Dot centered inside C -->
+      <circle cx="318" cy="65" r="21" fill="#C59636" />
+      <!-- N: Upper-left L-shoulder + diagonal stroke + lower-right L-shoulder -->
+      <path fill="#13294B" d="M 386,12 H 434 L 588,118 H 538 L 410,38 H 386 Z" />
+      <path fill="#13294B" d="M 386,47 H 410 L 427,58 V 118 H 386 Z" />
+      <path fill="#13294B" d="M 547,12 H 588 V 105 L 547,76 Z" />
+      <!-- Tagline: THE CREATIVE NEXUS -->
+      <text x="299" y="164" fill="#13294B" font-family="'Bank Gothic', 'Michroma', sans-serif" font-size="22.5" font-weight="700" letter-spacing="11.2" text-anchor="middle">THE CREATIVE NEXUS</text>
+    </symbol>
+  </svg>
+
+  <!-- TOP BRAND HEADER -->
+  <header class="tcn-topbar">
+    <div class="tcn-topbar-inner">
+      <div class="tcn-logo-lockup on-navy" aria-label="The Creative Nexus Secondary Logo">
+        <svg class="tcn-logo-svg" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus">
+          <use href="#tcn-logo-secondary" />
+        </svg>
+      </div>
+      <div class="tcn-doc-meta">
+        <p class="tcn-doc-kicker">Policy &amp; Governance Document • Version 1.0</p>
+        <p class="tcn-doc-sub">Creative, Branding, and Networking Ecosystem • Pakistan (Karachi Hub &amp; National Reach)</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY 9-PAGE TAB NAVIGATION -->
+  <nav class="tcn-nav-wrap" aria-label="Document Pages">
+    <div class="tcn-nav-inner">
+      <div class="tcn-tablist" role="tablist">
+        <button class="tcn-tab" role="tab" aria-selected="true" aria-controls="page-1" id="tab-1" data-page="1"><span class="tcn-tab-num">01</span>Cover &amp; Mission</button>
+        <button class="tcn-tab" role="tab" aria-selected="false" aria-controls="page-2" id="tab-2" data-page="2"><span class="tcn-tab-num">02</span>WH Framework</button>
+        <button class="tcn-tab" role="tab" aria-selected="false" aria-controls="page-3" id="tab-3" data-page="3"><span class="tcn-tab-num">03</span>Lineup Pt. 1</button>
+        <button class="tcn-tab" role="tab" aria-selected="false" aria-controls="page-4" id="tab-4" data-page="4"><span class="tcn-tab-num">04</span>Lineup Pt. 2</button>
+        <button class="tcn-tab" role="tab" aria-selected="false" aria-controls="page-5" id="tab-5" data-page="5"><span class="tcn-tab-num">05</span>Mascots &amp; Pillars</button>
+        <button class="tcn-tab" role="tab" aria-selected="false" aria-controls="page-6" id="tab-6" data-page="6"><span class="tcn-tab-num">06</span>9 Philosophies</button>
+        <button class="tcn-tab" role="tab" aria-selected="false" aria-controls="page-7" id="tab-7" data-page="7"><span class="tcn-tab-num">07</span>Rules, Law &amp; Meta</button>
+        <button class="tcn-tab" role="tab" aria-selected="false" aria-controls="page-8" id="tab-8" data-page="8"><span class="tcn-tab-num">08</span>Roadmap &amp; Tiers</button>
+        <button class="tcn-tab" role="tab" aria-selected="false" aria-controls="page-9" id="tab-9" data-page="9"><span class="tcn-tab-num">09</span>Hub &amp; Partners</button>
+      </div>
+      <div class="tcn-view-actions">
+        <button class="tcn-btn" id="toggleAllBtn" type="button" title="Toggle between single-tab view and full 9-page scroll view">View All 9 Pages</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN 9-PAGE CONTENT -->
+  <main class="tcn-main">
+
+    <!-- ======================================================================
+         PAGE 1 — COVER, VISION & MISSION
+         ====================================================================== -->
+    <section class="tcn-page cover-surface is-active" id="page-1" role="tabpanel" aria-labelledby="tab-1">
+      <div class="page-header-bar">
+        <div class="tcn-logo-lockup on-navy">
+          <svg class="tcn-logo-svg cover-hero" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus Secondary Logo">
+            <use href="#tcn-logo-secondary" />
+          </svg>
+        </div>
+        <span class="page-indicator">Page 1 of 9 • Cover, Vision &amp; Mission</span>
+      </div>
+
+      <div class="surface-spec-box">
+        <span class="tcn-label" style="color: var(--tcn-nexus-gold);">Visual &amp; Surface Specification (Page 1 — Cover)</span>
+        <ul>
+          <li><strong>Surface Ground:</strong> Solid <strong>TCN Midnight Navy</strong> reverse cover (<code>#13294B</code> sampled from official logo) paired with <strong>Pure White</strong> display typography and <strong>TCN Nexus Gold</strong> structural accents (<code>#C59636</code> sampled from focal dot).</li>
+          <li><strong>Logo Lockup:</strong> Official <code>TCN - Secondary Logo</code> — Pure White geometric interlocking "TCN" wordmark + "THE CREATIVE NEXUS" tagline with centered TCN Nexus Gold focal dot inside the "C".</li>
+          <li><strong>Clear Space &amp; Framing:</strong> Unobstructed clear space <em>X</em> on all four sides equal to the cap height of the "TCN" letters; title block anchored beneath a thin horizontal <strong>TCN Nexus Gold</strong> divider rule.</li>
+          <li><strong>Typography Spec:</strong> Bank Gothic Uppercase 20 pt Cover Title; Bank Gothic Uppercase 9.5 pt Section Kicker; Geometric Sans-Serif 11 pt / 1.5 body &amp; metadata.</li>
+        </ul>
+      </div>
+
+      <h1 class="tcn-display">The Creative Nexus — Policy &amp; Governance Document</h1>
+      <p><strong>Subtitle:</strong> Creative, Branding, and Networking Ecosystem — Governance, Community Standards &amp; Operational Charter</p>
+
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th>Document Field</th>
+              <th>Governance Specification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Geographic Scope</strong></td>
+              <td>Pakistan (Karachi Hub &amp; National Reach)</td>
+            </tr>
+            <tr>
+              <td><strong>Document Version</strong></td>
+              <td>Version 1.0 (Release Date &amp; Ratification Code: <span class="tbd-tag">TBD</span>)</td>
+            </tr>
+            <tr>
+              <td><strong>Governance Custodian</strong></td>
+              <td><span class="tbd-tag">TBD</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">01</span>Vision</h2>
+      <p>To establish Pakistan's most trusted, purpose-driven creative, branding, and networking ecosystem where student builders, emerging creators, and early-stage founders transform raw talent into disciplined identity, ethical enterprise, and enduring community capital across Karachi and beyond.</p>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">02</span>Mission</h2>
+      <p>To connect creators, strategists, and builders through structured collaboration, transparent governance, practical brand architecture, and high-integrity peer accountability—replacing fleeting hype with measurable craft, shared ownership, and civic responsibility.</p>
+
+      <blockquote class="tcn-quote">
+        “Create together. Build identity. Connect people.”
+        <span class="tcn-quote-author">— The Creative Nexus Core Philosophy</span>
+      </blockquote>
+
+      <div class="page-pager">
+        <span></span>
+        <button class="tcn-btn" type="button" data-goto="2">Next: Page 2 (WH Framework) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2 — WH QUESTIONS (WHAT, WHO, WHEN, WHERE, WHY, HOW)
+         ====================================================================== -->
+    <section class="tcn-page" id="page-2" role="tabpanel" aria-labelledby="tab-2">
+      <div class="page-header-bar">
+        <div class="tcn-logo-lockup on-white">
+          <svg class="tcn-logo-svg" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus Primary Logo">
+            <use href="#tcn-logo-primary" />
+          </svg>
+        </div>
+        <span class="page-indicator">Page 2 of 9 • WH Questions Framework</span>
+      </div>
+
+      <div class="surface-spec-box">
+        <span class="tcn-label">Visual &amp; Surface Specification (Page 2)</span>
+        <ul>
+          <li><strong>Surface Ground:</strong> <strong>Pure White</strong> dominant canvas with <strong>Soft Slate Tint</strong> alternating rows and <strong>Warm Gold Tint</strong> callout strips.</li>
+          <li><strong>Header Lockup:</strong> Official <code>TCN - Primary Logo</code> — Midnight Navy interlocking wordmark &amp; Nexus Gold focal dot on Pure White, top-left with Clear Space <em>X</em>.</li>
+          <li><strong>Typography:</strong> Bank Gothic Uppercase 13.5 pt headlines in <strong>TCN Midnight Navy</strong> over thin <strong>TCN Nexus Gold</strong> divider rules; Geometric Sans-Serif 11 pt / 1.5 body copy in <strong>Slate Charcoal</strong>.</li>
+        </ul>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">03</span>The Six Operational WH Dimensions</h2>
+
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th style="width: 14%;">WH Dimension</th>
+              <th style="width: 48%;">Core Governance Answer</th>
+              <th style="width: 38%;">Icon &amp; Visual Callout Spec</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tcn-label">WHAT</span></td>
+              <td><strong>The Creative Nexus (TCN)</strong> is a structured creative, branding, and networking community ecosystem built around purposeful collaboration, brand discipline, and peer-led execution. It is neither an informal group chat nor a commercial agency; it is a governed builder network.</td>
+              <td>
+                <div class="icon-spec-tile">
+                  <span class="icon-square" aria-hidden="true"></span>
+                  <span class="slot-box">[ICON: Minimal geometric node-and-grid mark in TCN Midnight Navy with single TCN Nexus Gold focal dot; housed in a 32x32px Soft Slate Tint square]</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tcn-label">WHO</span></td>
+              <td>TCN serves <strong>creators, brand strategists, designers, developers, student builders, and early-stage startup operators</strong> who value craft, accountability, and collaborative execution over clickbait or vanity metrics.</td>
+              <td>
+                <div class="icon-spec-tile">
+                  <span class="icon-square" aria-hidden="true"></span>
+                  <span class="slot-box">[ICON: Minimal geometric three-person network emblem in TCN Midnight Navy with Nexus Gold center anchor; 32x32px Soft Slate Tint square]</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tcn-label">WHEN</span></td>
+              <td>TCN operates on recurring seasonal cohorts, sprint cycles, critique labs, and showcase milestones throughout the academic and startup calendar. (Exact Cohort Intake Months &amp; Weekly Cadence: <span class="tbd-tag">TBD</span>)</td>
+              <td>
+                <div class="icon-spec-tile">
+                  <span class="icon-square" aria-hidden="true"></span>
+                  <span class="slot-box">[ICON: Clean geometric calendar/cycle ring in TCN Midnight Navy with Nexus Gold milestone tick; 32x32px Soft Slate Tint square]</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tcn-label">WHERE</span></td>
+              <td>Anchored in <strong>Karachi, Sindh, Pakistan</strong> for in-person studio sessions, build nights, and ecosystem meetups, with digital-first infrastructure connecting contributors across <strong>all provinces of Pakistan</strong> and diaspora mentors. (Primary Karachi Venue &amp; Digital Platform Links: <span class="tbd-tag">TBD</span>)</td>
+              <td>
+                <div class="icon-spec-tile">
+                  <span class="icon-square" aria-hidden="true"></span>
+                  <span class="slot-box">[ICON: Minimalist map-pin &amp; meridian grid icon in TCN Midnight Navy with Nexus Gold hub dot; 32x32px Soft Slate Tint square]</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tcn-label">WHY</span></td>
+              <td>Talented Pakistani builders and creatives frequently work in isolation without structured brand systems, clear attribution norms, or safe peer review. TCN exists to bridge that gap through intentional connection and shared standards.</td>
+              <td>
+                <div class="icon-spec-tile">
+                  <span class="icon-square" aria-hidden="true"></span>
+                  <span class="slot-box">[ICON: Geometric compass/north-star vector in TCN Midnight Navy with Nexus Gold center; 32x32px Soft Slate Tint square]</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="tcn-label">HOW</span></td>
+              <td>Members join defined membership tiers, contribute to peer-reviewed brand and product sprints, follow TCN's 9 Core Philosophies, and build verified proof-of-work portfolios under transparent attribution and safety rules.</td>
+              <td>
+                <div class="icon-spec-tile">
+                  <span class="icon-square" aria-hidden="true"></span>
+                  <span class="slot-box">[ICON: Interlocking geometric blueprint blocks in TCN Midnight Navy with Nexus Gold connector; 32x32px Soft Slate Tint square]</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-pager">
+        <button class="tcn-btn" type="button" data-goto="1">&larr; Prev: Page 1 (Cover)</button>
+        <button class="tcn-btn" type="button" data-goto="3">Next: Page 3 (Lineup Pt. 1) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3 — PEOPLE BEHIND TCN (PART 1: FOOTBALL LINEUP HIERARCHY & HEADSHOTS)
+         ====================================================================== -->
+    <section class="tcn-page" id="page-3" role="tabpanel" aria-labelledby="tab-3">
+      <div class="page-header-bar">
+        <div class="tcn-logo-lockup on-white">
+          <svg class="tcn-logo-svg" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus Primary Logo">
+            <use href="#tcn-logo-primary" />
+          </svg>
+        </div>
+        <span class="page-indicator">Page 3 of 9 • People Behind TCN (Part 1)</span>
+      </div>
+
+      <div class="surface-spec-box">
+        <span class="tcn-label">Visual &amp; Surface Specification (Page 3)</span>
+        <ul>
+          <li><strong>Surface Ground:</strong> <strong>Pure White</strong> canvas with a structured <strong>Soft Slate Tint</strong> tactical pitch grid (<code>1px</code> <strong>TCN Midnight Navy</strong> border rules, <strong>TCN Nexus Gold</strong> zone markers).</li>
+          <li><strong>Headshot Frame Rule:</strong> Square or clean 4:5 portrait crops framed with a <code>2px</code> <strong>TCN Midnight Navy</strong> border and a <code>4px</code> <strong>TCN Nexus Gold</strong> top accent bar. Zero drop shadows, unapproved gradients, or cluttered overlays.</li>
+        </ul>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">04</span>Tactical Formation: 4-3-3 Governance &amp; Execution System (Core XI — Part 1)</h2>
+      <p>TCN organizes leadership as a disciplined football formation rather than a rigid corporate pyramid: every line has distinct positional duties, clear handoffs, and mutual accountability.</p>
+
+      <h3 class="tcn-label" style="margin-top: 24px;">Line 1: Attack / Frontline (External Growth, Brand Narrative &amp; Partnerships)</h3>
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Formation Position</th>
+              <th style="width: 38%;">Headshot Slot</th>
+              <th style="width: 40%;">Role Title &amp; Core Governance Mandate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LW — Left Wing</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Community &amp; Campus Outreach Lead — Left Wing (LW)]</div></td>
+              <td>Leads student builder onboarding, Karachi campus alliances, and grassroots creator discovery.</td>
+            </tr>
+            <tr>
+              <td><strong>ST — Striker</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Founder / Ecosystem Lead — Striker (ST)]</div></td>
+              <td>Sets overarching strategic vision, leads flagship partnerships, and represents TCN publicly.</td>
+            </tr>
+            <tr>
+              <td><strong>RW — Right Wing</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Brand &amp; Creative Direction Lead — Right Wing (RW)]</div></td>
+              <td>Enforces TCN Brand Kit compliance, visual quality control, and campaign storytelling.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="tcn-label" style="margin-top: 24px;">Line 2: Midfield (Operations, Programs &amp; Member Experience)</h3>
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Formation Position</th>
+              <th style="width: 38%;">Headshot Slot</th>
+              <th style="width: 40%;">Role Title &amp; Core Governance Mandate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LCM — Left Center Mid</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Programs &amp; Sprint Coordinator — Left Center Mid (LCM)]</div></td>
+              <td>Designs build sprints, workshops, critique clinics, and milestone tracking.</td>
+            </tr>
+            <tr>
+              <td><strong>CAM — Central Attacking Mid</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Collaborations &amp; Venture Bridge Lead — Central Attacking Mid (CAM)]</div></td>
+              <td>Connects member creators with startups, live briefs, and cross-disciplinary teams.</td>
+            </tr>
+            <tr>
+              <td><strong>RCM — Right Center Mid</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Content, Editorial &amp; Archive Lead — Right Center Mid (RCM)]</div></td>
+              <td>Curates documentation, playbooks, member spotlights, and knowledge repositories.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-pager">
+        <button class="tcn-btn" type="button" data-goto="2">&larr; Prev: Page 2 (WH Framework)</button>
+        <button class="tcn-btn" type="button" data-goto="4">Next: Page 4 (Lineup Pt. 2) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 4 — PEOPLE BEHIND TCN (PART 2: EXTENDED LINEUP, SUB-LEADS & ACCOUNTABILITY)
+         ====================================================================== -->
+    <section class="tcn-page" id="page-4" role="tabpanel" aria-labelledby="tab-4">
+      <div class="page-header-bar">
+        <div class="tcn-logo-lockup on-white">
+          <svg class="tcn-logo-svg" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus Primary Logo">
+            <use href="#tcn-logo-primary" />
+          </svg>
+        </div>
+        <span class="page-indicator">Page 4 of 9 • People Behind TCN (Part 2)</span>
+      </div>
+
+      <div class="surface-spec-box">
+        <span class="tcn-label">Visual &amp; Surface Specification (Page 4)</span>
+        <ul>
+          <li><strong>Surface Ground:</strong> <strong>Pure White</strong> canvas with <strong>Soft Slate Tint</strong> roster tables and a <strong>Warm Gold Tint</strong> accountability callout box.</li>
+          <li><strong>Headshot Frame Rule:</strong> Consistent <code>2px</code> <strong>TCN Midnight Navy</strong> border with <strong>TCN Nexus Gold</strong> positional accent in Bank Gothic Uppercase 9.5 pt.</li>
+        </ul>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">05</span>Line 3: Defense &amp; Goalkeeper (Governance, Safety, Legal Hygiene &amp; Core Anchor)</h2>
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Formation Position</th>
+              <th style="width: 38%;">Headshot Slot</th>
+              <th style="width: 40%;">Role Title &amp; Core Governance Mandate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LB — Left Back</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Member Welfare &amp; Inclusion Steward — Left Back (LB)]</div></td>
+              <td>Protects psychological safety, anti-harassment enforcement, and equitable access across cohorts.</td>
+            </tr>
+            <tr>
+              <td><strong>LCB — Left Center Back</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Policy, IP &amp; Attribution Steward — Left Center Back (LCB)]</div></td>
+              <td>Oversees credit verification, portfolio ownership rules, and dispute mediation.</td>
+            </tr>
+            <tr>
+              <td><strong>RCB — Right Center Back</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Digital Compliance &amp; Platform Safety Lead — Right Center Back (RCB)]</div></td>
+              <td>Monitors PECA hygiene, Meta platform compliance, consent records, and data protection.</td>
+            </tr>
+            <tr>
+              <td><strong>RB — Right Back</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Operations, Logistics &amp; Venue Lead — Right Back (RB)]</div></td>
+              <td>Manages Karachi physical event safety, vendor checks, and resource allocation.</td>
+            </tr>
+            <tr>
+              <td><strong>GK — Goalkeeper</strong></td>
+              <td><div class="headshot-frame">[HEADSHOT SLOT: TBD — Core Anchor / Governance Custodian — Goalkeeper (GK)]</div></td>
+              <td>Final constitutional guardian of TCN standards, emergency escalation, and institutional continuity.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">06</span>Extended Bench: Sub-Community Stewards &amp; Advisory Circle</h2>
+      <ul>
+        <li><strong>Sub-Community Stewards (Design, Dev, Strategy, Content):</strong> <code>[HEADSHOT SLOT: TBD — Sub-Community Stewards — Tactical Substitutes]</code> — Facilitate discipline-specific critique pods and peer mentorship.</li>
+        <li><strong>External Advisors &amp; Legal/Industry Mentors:</strong> <code>[HEADSHOT SLOT: TBD — Advisory Panel — Technical Staff]</code> — Provide non-binding industry, legal, and civic guidance upon formal request.</li>
+      </ul>
+
+      <div style="background-color: var(--tcn-warm-gold-tint); border-left: 4px solid var(--tcn-nexus-gold); padding: 16px 20px; margin-top: 20px;">
+        <span class="tcn-label">Handoff &amp; Escalation Protocol</span>
+        <ol style="margin: 10px 0 0 0; padding-left: 20px;">
+          <li><strong>Tier A (Peer &amp; Pod Resolution — 48 Hours):</strong> Creative disagreements or missed sprint handoffs are resolved inside the active project pod with the relevant Midfield Lead (LCM/CAM).</li>
+          <li><strong>Tier B (Governance &amp; Safety Review — 72 Hours):</strong> Attribution disputes, code-of-conduct flags, or consent issues escalate directly to Defense (LCB/RCB/LB) with written evidence.</li>
+          <li><strong>Tier C (Constitutional Escalation — Immediate):</strong> Severe breaches involving PECA risks, harassment, fraud, or brand misuse escalate immediately to the Goalkeeper (GK) and Striker (ST) for suspension or removal review.</li>
+        </ol>
+      </div>
+
+      <div class="page-pager">
+        <button class="tcn-btn" type="button" data-goto="3">&larr; Prev: Page 3 (Lineup Pt. 1)</button>
+        <button class="tcn-btn" type="button" data-goto="5">Next: Page 5 (Mascots &amp; Pillars) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 5 — MASCOTS & PILLARS
+         ====================================================================== -->
+    <section class="tcn-page" id="page-5" role="tabpanel" aria-labelledby="tab-5">
+      <div class="page-header-bar">
+        <div class="tcn-logo-lockup on-white">
+          <svg class="tcn-logo-svg" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus Primary Logo">
+            <use href="#tcn-logo-primary" />
+          </svg>
+        </div>
+        <span class="page-indicator">Page 5 of 9 • Mascots &amp; Pillars</span>
+      </div>
+
+      <div class="surface-spec-box">
+        <span class="tcn-label">Visual &amp; Surface Specification (Page 5)</span>
+        <ul>
+          <li><strong>Surface Ground:</strong> <strong>Pure White</strong> canvas; Mascot cards framed in <strong>TCN Midnight Navy</strong> (<code>1.5px</code> rule) with <strong>Warm Gold Tint</strong> spec footers; Pillar rows set in alternating <strong>Pure White</strong> and <strong>Soft Slate Tint</strong>.</li>
+          <li><strong>Illustration Rule:</strong> Mascots must strictly use the TCN palette (<strong>TCN Midnight Navy</strong>, <strong>TCN Nexus Gold</strong>, <strong>Pure White</strong>, <strong>Soft Slate Tint</strong>, <strong>Slate Charcoal</strong>) with clean geometric vector geometry—no unapproved gradients, unapproved colors, or drop shadows.</li>
+        </ul>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">07</span>Official TCN Mascots</h2>
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">Mascot Card</th>
+              <th style="width: 34%;">Visual Image Slot</th>
+              <th style="width: 24%;">Character Role &amp; Brand Alignment</th>
+              <th style="width: 24%;">Usage &amp; Governance Rules</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Primary Mascot</strong></td>
+              <td><div class="slot-box">[MASCOT / CHARACTER IMAGE SLOT: TBD — Mascot Name | Visual Form: Geometric navy-and-gold emblem/character aligned with TCN wordmark | Role: Builder &amp; Connector Guide]</div></td>
+              <td>Embodies TCN's approachable, sharp, and structured personality; guides onboarding decks, handbooks, and event signage.</td>
+              <td>Must maintain clear space around the character; never replace the primary TCN wordmark on official legal or governance headers.</td>
+            </tr>
+            <tr>
+              <td><strong>Secondary / Companion Mascot</strong></td>
+              <td><div class="slot-box">[MASCOT / CHARACTER IMAGE SLOT: TBD — Companion Name | Visual Form: TBD | Role: Craft, Critique &amp; Safety Companion]</div></td>
+              <td>Highlights quality checks, attribution reminders, and sprint milestones across member toolkits.</td>
+              <td>Restricted to approved TCN palette; no unauthorized merchandise, memes, or third-party AI remixing without written approval.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">08</span>Core TCN Pillars</h2>
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th style="width: 6%;">#</th>
+              <th style="width: 20%;">Core Pillar</th>
+              <th style="width: 24%;">Icon Spec</th>
+              <th style="width: 25%;">Concise Definition</th>
+              <th style="width: 25%;">Practical Operational Standard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color: var(--tcn-nexus-gold);">01</strong></td>
+              <td><strong>Purposeful Creation</strong></td>
+              <td><div class="slot-box">[ICON: Geometric pen-nib &amp; compass in Midnight Navy + Nexus Gold dot]</div></td>
+              <td>Every project, design, or campaign built inside TCN solves a real problem with clear intent rather than chasing empty trends.</td>
+              <td>Every sprint brief must state its problem, target audience, and deliverable standard before execution begins.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--tcn-nexus-gold);">02</strong></td>
+              <td><strong>Disciplined Brand Identity</strong></td>
+              <td><div class="slot-box">[ICON: Precision grid &amp; focal-dot square in Midnight Navy + Nexus Gold dot]</div></td>
+              <td>Strong ideas require cohesive visual, verbal, and structural identity to earn trust in local and global markets.</td>
+              <td>All TCN outputs adhere strictly to Brand Kit typography, color proportions, and clear-space rules.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--tcn-nexus-gold);">03</strong></td>
+              <td><strong>High-Trust Networking</strong></td>
+              <td><div class="slot-box">[ICON: Tri-node bridge in Midnight Navy + Nexus Gold center node]</div></td>
+              <td>Meaningful human connections are earned through reliability, generosity, and shared work—not transactional cold-pitching.</td>
+              <td>Introductions and collaborations inside TCN require clear context, mutual consent, and follow-through.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--tcn-nexus-gold);">04</strong></td>
+              <td><strong>Transparent Attribution &amp; Craft</strong></td>
+              <td><div class="slot-box">[ICON: Verified seal &amp; ledger lines in Midnight Navy + Nexus Gold dot]</div></td>
+              <td>Credit belongs visibly to the minds and hands that created the work.</td>
+              <td>Co-creators, tools, and references must be accurately credited on every showcase, case study, and repository.</td>
+            </tr>
+            <tr>
+              <td><strong style="color: var(--tcn-nexus-gold);">05</strong></td>
+              <td><strong>Civic &amp; Digital Integrity</strong></td>
+              <td><div class="slot-box">[ICON: Shield with geometric pillar in Midnight Navy + Nexus Gold dot]</div></td>
+              <td>Creators and builders in Pakistan carry a duty to uphold constitutional dignity, digital safety, and lawful online conduct.</td>
+              <td>Zero tolerance for doxxing, non-consensual media, plagiarism, or deceptive digital practices.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-pager">
+        <button class="tcn-btn" type="button" data-goto="4">&larr; Prev: Page 4 (Lineup Pt. 2)</button>
+        <button class="tcn-btn" type="button" data-goto="6">Next: Page 6 (9 Philosophies) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 6 — PHILOSOPHIES (9 POINTS) & PHILOSOPHER QUOTATIONS
+         ====================================================================== -->
+    <section class="tcn-page" id="page-6" role="tabpanel" aria-labelledby="tab-6">
+      <div class="page-header-bar">
+        <div class="tcn-logo-lockup on-white">
+          <svg class="tcn-logo-svg" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus Primary Logo">
+            <use href="#tcn-logo-primary" />
+          </svg>
+        </div>
+        <span class="page-indicator">Page 6 of 9 • 9 Philosophies &amp; Quotations</span>
+      </div>
+
+      <div class="surface-spec-box">
+        <span class="tcn-label">Visual &amp; Surface Specification (Page 6)</span>
+        <ul>
+          <li><strong>Surface Ground:</strong> <strong>Pure White</strong> canvas with numbered <strong>TCN Nexus Gold</strong> index markers (<code>01</code>–<code>09</code>) in Bank Gothic Uppercase 13.5 pt and <strong>Warm Gold Tint</strong> quotation blocks with a <code>3px</code>–<code>4px</code> left border in <strong>TCN Nexus Gold</strong>.</li>
+        </ul>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">09</span>The 9 Core Philosophies of The Creative Nexus</h2>
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th style="width: 8%;">No.</th>
+              <th style="width: 28%;">Philosophy Principle</th>
+              <th style="width: 64%;">Actionable Governance Standard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="font-family: var(--font-display); color: var(--tcn-nexus-gold);">01</strong></td>
+              <td><strong>Purpose Precedes Polish</strong></td>
+              <td>Clarity of intent comes before decoration; if a piece does not serve a clear purpose, aesthetics cannot rescue it.</td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-display); color: var(--tcn-nexus-gold);">02</strong></td>
+              <td><strong>Create Together, Credit Honestly</strong></td>
+              <td>Collaboration multiplies capability, provided every contributor's role and intellectual ownership are documented upfront.</td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-display); color: var(--tcn-nexus-gold);">03</strong></td>
+              <td><strong>Structure Liberates Creativity</strong></td>
+              <td>Clear grids, deadlines, and brand rules remove friction so creators can focus on original thinking.</td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-display); color: var(--tcn-nexus-gold);">04</strong></td>
+              <td><strong>Substance Over Hype</strong></td>
+              <td>TCN rejects clickbait, inflated metrics, and vague promises in favor of verifiable work and plain language.</td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-display); color: var(--tcn-nexus-gold);">05</strong></td>
+              <td><strong>Identity Is Built, Not Borrowed</strong></td>
+              <td>Authentic brands and builders earn distinction through consistent principles rather than copying competitors.</td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-display); color: var(--tcn-nexus-gold);">06</strong></td>
+              <td><strong>Critique the Work, Respect the Builder</strong></td>
+              <td>Feedback inside TCN is direct, evidence-based, and constructive—never personal or condescending.</td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-display); color: var(--tcn-nexus-gold);">07</strong></td>
+              <td><strong>Consent Is Non-Negotiable</strong></td>
+              <td>No image, voice, data point, or draft is shared or published without explicit permission from its owner.</td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-display); color: var(--tcn-nexus-gold);">08</strong></td>
+              <td><strong>Local Roots, Global Standards</strong></td>
+              <td>Grounded in Karachi and Pakistan's civic reality, our craft and governance meet international benchmarks.</td>
+            </tr>
+            <tr>
+              <td><strong style="font-family: var(--font-display); color: var(--tcn-nexus-gold);">09</strong></td>
+              <td><strong>Leave the Ecosystem Stronger</strong></td>
+              <td>Every member is expected to pass knowledge, templates, or mentorship forward to the next cohort.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">10</span>Paired Philosopher &amp; Thinker Quotations</h2>
+
+      <blockquote class="tcn-quote">
+        “We are what we repeatedly do. Excellence, then, is not an act, but a habit.”
+        <span class="tcn-quote-author">— Will Durant, <em>The Story of Philosophy</em> (1926, summarizing Aristotle's <em>Nicomachean Ethics</em>) • Paired to Philosophies 03 &amp; 04</span>
+      </blockquote>
+
+      <blockquote class="tcn-quote">
+        “Simplicity is about subtracting the obvious and adding the meaningful.”
+        <span class="tcn-quote-author">— John Maeda, <em>The Laws of Simplicity</em> (2006) • Paired to Philosophies 01 &amp; 05</span>
+      </blockquote>
+
+      <blockquote class="tcn-quote">
+        “The details are not the details. They make the design.”
+        <span class="tcn-quote-author">— Charles Eames • Paired to Philosophies 02 &amp; 08</span>
+      </blockquote>
+
+      <blockquote class="tcn-quote">
+        “If I have seen further it is by standing on the shoulders of Giants.”
+        <span class="tcn-quote-author">— Isaac Newton (Letter to Robert Hooke, February 5, 1675/1676) • Paired to Philosophies 07 &amp; 09</span>
+      </blockquote>
+
+      <div class="page-pager">
+        <button class="tcn-btn" type="button" data-goto="5">&larr; Prev: Page 5 (Mascots &amp; Pillars)</button>
+        <button class="tcn-btn" type="button" data-goto="7">Next: Page 7 (Rules, Law &amp; Meta) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 7 — RULES, CONSTITUTION OF PAKISTAN, PECA TL;DR & META POLICIES
+         ====================================================================== -->
+    <section class="tcn-page" id="page-7" role="tabpanel" aria-labelledby="tab-7">
+      <div class="page-header-bar">
+        <div class="tcn-logo-lockup on-white">
+          <svg class="tcn-logo-svg" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus Primary Logo">
+            <use href="#tcn-logo-primary" />
+          </svg>
+        </div>
+        <span class="page-indicator">Page 7 of 9 • Rules, Civic Law &amp; Platform Compliance</span>
+      </div>
+
+      <div class="surface-spec-box">
+        <span class="tcn-label">Visual &amp; Surface Specification (Page 7)</span>
+        <ul>
+          <li><strong>Surface Ground:</strong> <strong>Pure White</strong> canvas with structured <strong>TCN Midnight Navy</strong> section headers, <strong>Soft Slate Tint</strong> compliance tables, and a <strong>Warm Gold Tint</strong> plain-language governance notice banner.</li>
+        </ul>
+      </div>
+
+      <blockquote class="tcn-quote">
+        <strong>Governance Notice:</strong> The summaries below translate foundational legal and platform standards into plain-language operational guidance for TCN members. They constitute internal community policy—not formal legal advice.
+      </blockquote>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">11</span>TCN Rules &amp; Regulations</h2>
+      <ul>
+        <li><strong>Code of Conduct:</strong> Treat all members, guests, and partners with dignity across physical venues in Karachi and digital spaces. Harassment, hate speech, intimidation, or discriminatory gatekeeping results in immediate suspension.</li>
+        <li><strong>Participation &amp; Reliability:</strong> Accepting a role on a TCN sprint or project team commits you to agreed milestones. Uncommunicated absences or repeated abandonment trigger tier review.</li>
+        <li><strong>Intellectual Property &amp; Credit:</strong> Creators retain moral attribution for their original work. Shared TCN sprint deliverables must define licensing (portfolio showcase rights vs. commercial client transfer) in writing before kickoff.</li>
+        <li><strong>Anti-Spam &amp; Solicitation:</strong> Unsolicited cold DMs, pyramid schemes, deceptive lead generation, or unauthorized scraping of member directories are strictly prohibited.</li>
+        <li><strong>Enforcement Ladder:</strong> (1) Documented written warning &rarr; (2) Temporary privilege/sprint freeze &rarr; (3) Permanent revocation of TCN membership and partner access.</li>
+      </ul>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">12</span>Constitution of Pakistan — Non-Negotiable Principles</h2>
+      <p>Every TCN gathering, publication, and digital channel operates within the constitutional framework of the Islamic Republic of Pakistan:</p>
+      <ul>
+        <li><strong>Inviolability of Human Dignity (Article 14):</strong> Every individual's dignity and privacy of home and personal life are inviolable; humiliation, stalking, or invasive exposure of members is strictly forbidden.</li>
+        <li><strong>Equality of Citizens &amp; Non-Discrimination (Articles 25 &amp; 26):</strong> All citizens are equal before law and entitled to equal protection without discrimination on the basis of sex, race, religion, caste, or residence in public access; TCN actively protects safe participation for women and underrepresented builders.</li>
+        <li><strong>Freedom of Speech with Civic Responsibility (Article 19):</strong> Creative expression and constructive critique are protected, subject to reasonable legal restrictions prohibiting defamation, incitement to an offense, or public disorder.</li>
+        <li><strong>Freedom of Association &amp; Lawful Enterprise (Articles 17 &amp; 18):</strong> Members have the right to associate peacefully and pursue lawful creative, trade, or professional ventures with integrity.</li>
+        <li><strong>Obedience to Constitution &amp; Law (Article 5):</strong> Loyalty to the State and obedience to the Constitution and law are inviolable obligations of every citizen and participant.</li>
+      </ul>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">13</span>Prevention of Electronic Crimes Act (PECA) — Plain-Language TL;DR</h2>
+      <p>Pakistan's <strong>Prevention of Electronic Crimes Act, 2016</strong> (and applicable statutory amendments) governs digital conduct across devices, networks, and social platforms:</p>
+      <ul>
+        <li><strong>Unauthorized Access &amp; Data Interference (Sections 3–5):</strong> Never access, copy, transmit, modify, or delete someone else's account, drive, code repository, or information system without explicit authorization.</li>
+        <li><strong>Electronic Forgery, Fraud &amp; Identity Theft (Sections 13, 14 &amp; 16):</strong> Impersonating TCN, a partner brand, or another individual—or forging digital credentials, invoices, or portfolios—is a criminal offense.</li>
+        <li><strong>Online Harassment, Stalking &amp; Modesty Offenses (Sections 21 &amp; 24):</strong> Repeated unwanted contact, non-consensual sharing or display of personal photos/videos, blackmail, or cyberstalking carries severe criminal penalties.</li>
+        <li><strong>Defamation &amp; Dignity of a Natural Person (Section 20):</strong> Publishing knowingly false information or manipulated media designed to harm a person's reputation or dignity is unlawful; verify all claims before publishing.</li>
+        <li><strong>Spamming &amp; Spoofing (Sections 25–26):</strong> Sending unsolicited bulk messages or falsifying sender identities violates PECA and triggers immediate expulsion from TCN.</li>
+      </ul>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">14</span>Meta Platform Policies — Community Operational Guide</h2>
+      <p>Because TCN and its members frequently publish on Instagram, Facebook, WhatsApp, and Threads, all official and member-tagged campaigns must follow Meta's core rules:</p>
+      <ul>
+        <li><strong>Community Standards &amp; Safety:</strong> Zero hate speech, graphic violence, bullying, coordinated harassment, or self-harm content.</li>
+        <li><strong>Originality &amp; Anti-Spam:</strong> Publish original creative work; avoid engagement bait ("comment X to win" spam loops), deceptive clickbait, or repetitive bulk posting.</li>
+        <li><strong>Consent, Likeness &amp; Minors:</strong> Obtain documented permission before posting recognizable photos, videos, or testimonials of members, speakers, or event attendees—especially student minors.</li>
+        <li><strong>Branded Content &amp; Promotional Transparency:</strong> Clearly disclose paid sponsorships, affiliate links, or partner collaborations using Meta's official Paid Partnership tools rather than covert ads.</li>
+        <li><strong>Account &amp; IP Hygiene:</strong> Use licensed fonts, stock assets, and audio tracks; enable two-factor authentication (2FA) on all TCN-affiliated pages and groups.</li>
+      </ul>
+
+      <div class="page-pager">
+        <button class="tcn-btn" type="button" data-goto="6">&larr; Prev: Page 6 (9 Philosophies)</button>
+        <button class="tcn-btn" type="button" data-goto="8">Next: Page 8 (Roadmap &amp; Tiers) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 8 — FUTURE PLANS, MEMBERSHIP TIERS (TIER 1, TIER 2, TIER 3) & CLOSING
+         ====================================================================== -->
+    <section class="tcn-page" id="page-8" role="tabpanel" aria-labelledby="tab-8">
+      <div class="page-header-bar">
+        <div class="tcn-logo-lockup on-white">
+          <svg class="tcn-logo-svg" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus Primary Logo">
+            <use href="#tcn-logo-primary" />
+          </svg>
+        </div>
+        <span class="page-indicator">Page 8 of 9 • Roadmap, Membership Tiers &amp; Closing</span>
+      </div>
+
+      <div class="surface-spec-box">
+        <span class="tcn-label">Visual &amp; Surface Specification (Page 8)</span>
+        <ul>
+          <li><strong>Surface Ground:</strong> <strong>Pure White</strong> canvas with a <strong>TCN Midnight Navy</strong> 3-column tier comparison matrix, <strong>TCN Nexus Gold</strong> tier accents, and a full-width <strong>TCN Midnight Navy</strong> closing banner.</li>
+        </ul>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">15</span>TCN Strategic Roadmap</h2>
+      <ul>
+        <li><strong>Phase 1 — Foundation &amp; Karachi Hub Consolidation (Near-Term: Quarters 1–2):</strong>
+          <ul>
+            <li>Finalize ratification of this Governance Charter and launch standardized member onboarding.</li>
+            <li>Host recurring Karachi design, branding, and startup build clinics with documented case studies.</li>
+            <li>Publish the open TCN Playbook and Brand Kit implementation templates.</li>
+          </ul>
+        </li>
+        <li><strong>Phase 2 — National Network &amp; Venture Bridge (Mid-Term: Quarters 3–4):</strong>
+          <ul>
+            <li>Expand remote critique pods and chapter leads to Lahore, Islamabad/Rawalpindi, Peshawar, and Quetta.</li>
+            <li>Launch the TCN Venture &amp; Brand Clinic connecting vetted student creators with real startup briefs.</li>
+          </ul>
+        </li>
+        <li><strong>Phase 3 — Institutional Ecosystem &amp; Fellowships (Long-Term: Year 2+):</strong>
+          <ul>
+            <li>Establish annual TCN Creative &amp; Civic Builder Fellowships and cross-border diaspora mentorship exchanges.</li>
+            <li>Specific Year-2 Numerical Targets, Grants &amp; Institutional Milestones: <span class="tbd-tag">TBD</span></li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">16</span>Membership Tiers Architecture</h2>
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th style="width: 19%;">Dimension</th>
+              <th style="width: 27%;">Tier 1 — Explorer / Community Member</th>
+              <th style="width: 27%;">Tier 2 — Builder / Active Contributor</th>
+              <th style="width: 27%;">Tier 3 — Core Steward / Fellow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Target Member</strong></td>
+              <td>Students, emerging creatives, and aspiring builders entering the ecosystem.</td>
+              <td>Vetted designers, developers, strategists, and founders actively shipping work.</td>
+              <td>Proven ecosystem leaders, pod leads, mentors, and governance stewards.</td>
+            </tr>
+            <tr>
+              <td><strong>Core Benefits</strong></td>
+              <td>Access to open community channels, public talks, resource library, and general critiques.</td>
+              <td>Entry into closed build sprints, startup briefs, portfolio verification, and partner introductions.</td>
+              <td>Voting input on governance updates, leadership eligibility, keynote/showcase priority, and advisory access.</td>
+            </tr>
+            <tr>
+              <td><strong>Expectations &amp; Duties</strong></td>
+              <td>Uphold TCN Rules, PECA/Meta hygiene, and respectful peer engagement.</td>
+              <td>Ship minimum required verified sprint deliverables per cycle (<span class="tbd-tag">TBD</span>) and uphold attribution standards.</td>
+              <td>Mentor Tier 1/2 builders, enforce Brand Kit &amp; safety standards, and co-lead sprints or pods.</td>
+            </tr>
+            <tr>
+              <td><strong>Upgrade / Review Path</strong></td>
+              <td>Open intake via application; eligible for Tier 2 review after completing onboarding and 1 community challenge.</td>
+              <td>Peer &amp; Midfield Lead review every scheduled cycle (<span class="tbd-tag">TBD</span>) based on reliability and craft.</td>
+              <td>Nominated by Core Lineup (Pages 3–4) and ratified by the Governance Custodian (GK).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="closing-banner">
+        <p style="margin: 0; font-size: 11.5pt; line-height: 1.6;">
+          <strong>The Creative Nexus was built on a simple conviction: Pakistan does not lack talent—it lacks trusted architecture to connect it.</strong> When creators, strategists, and builders hold themselves to clear visual standards, honest attribution, and civic integrity, every project becomes proof of what our generation can build together. Protect the craft, respect the people beside you, and build what lasts.
+        </p>
+      </div>
+
+      <div class="page-pager">
+        <button class="tcn-btn" type="button" data-goto="7">&larr; Prev: Page 7 (Rules, Law &amp; Meta)</button>
+        <button class="tcn-btn" type="button" data-goto="9">Next: Page 9 (Hub &amp; Partners) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 9 — RESOURCES HUB, HONORABLE WALL OF SYMBIOSIS & WALL OF PARTNERSHIPS
+         ====================================================================== -->
+    <section class="tcn-page" id="page-9" role="tabpanel" aria-labelledby="tab-9">
+      <div class="page-header-bar">
+        <div class="tcn-logo-lockup on-white">
+          <svg class="tcn-logo-svg" viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus Primary Logo">
+            <use href="#tcn-logo-primary" />
+          </svg>
+        </div>
+        <span class="page-indicator">Page 9 of 9 • Resources Hub, Wall of Symbiosis &amp; Partnerships</span>
+      </div>
+
+      <div class="surface-spec-box">
+        <span class="tcn-label">Visual &amp; Surface Specification (Page 9)</span>
+        <ul>
+          <li><strong>Surface Ground:</strong> <strong>Pure White</strong> canvas with <strong>TCN Midnight Navy</strong> section rules, <strong>Soft Slate Tint</strong> resource cards, a structured 6-tile feature grid, and monochrome/brand-locked partner logo tiles.</li>
+          <li><strong>Link &amp; Asset Discipline:</strong> All unavailable destinations and assets are marked <span class="tbd-tag">TBD</span>—never guessed or fabricated.</li>
+        </ul>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">17</span>TCN Hyperlinked Resources Hub</h2>
+      <div class="tcn-table-wrap">
+        <table class="tcn-table">
+          <thead>
+            <tr>
+              <th style="width: 26%;">Resource Category</th>
+              <th style="width: 34%;">Official Link / Access Slot</th>
+              <th style="width: 40%;">Purpose &amp; Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TCN Community Guidebook</strong></td>
+              <td><code>[LINK: TCN Community Guidebook (URL: TBD)]</code></td>
+              <td>Onboarding manual, etiquette, Karachi venue protocols, and tier progression guide.</td>
+            </tr>
+            <tr>
+              <td><strong>TCN Brand &amp; Craft Playbook</strong></td>
+              <td><code>[LINK: TCN Brand &amp; Craft Playbook (URL: TBD)]</code></td>
+              <td>Practical templates for brand strategy, sprint execution, critique rubrics, and case studies.</td>
+            </tr>
+            <tr>
+              <td><strong>Key Governance &amp; Legal Resources</strong></td>
+              <td><code>[LINK: TCN Governance &amp; Safety Kit (URL: TBD)]</code></td>
+              <td>Official TCN Brand Kit PDF, attribution agreement templates, and PECA/Meta safety checklists.</td>
+            </tr>
+            <tr>
+              <td><strong>Ongoing Projects Supported By TCN</strong></td>
+              <td><code>[LINK: TCN Active Projects Directory (URL: TBD)]</code></td>
+              <td>Live tracker of incubated student ventures, civic design builds, and collaborative sprints.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">18</span>Honorable Wall of Symbiosis (Wall of Fame — 6-Grid)</h2>
+      <p>Each spotlight honors a standout builder, collaborator, or project that exemplified mutual value creation inside TCN.</p>
+
+      <div class="grid-6">
+        <article class="symbiosis-card">
+          <div class="symbiosis-card-head">SYMBIOSIS <span>01</span></div>
+          <div class="symbiosis-img-slot">[LARGE FEATURE IMAGE SLOT — 6-GRID: Honoree / Project 01 — TBD]</div>
+          <div class="symbiosis-card-body">
+            <p style="margin: 0 0 8px 0;"><em>“Turning raw student concepts into market-ready brand systems.”</em></p>
+            <p style="margin: 0; font-size: 9.5pt;"><strong>Best Partnership Angle:</strong> Co-branded design sprints &amp; early-stage startup identity labs.</p>
+          </div>
+        </article>
+
+        <article class="symbiosis-card">
+          <div class="symbiosis-card-head">SYMBIOSIS <span>02</span></div>
+          <div class="symbiosis-img-slot">[LARGE FEATURE IMAGE SLOT — 6-GRID: Honoree / Project 02 — TBD]</div>
+          <div class="symbiosis-card-body">
+            <p style="margin: 0 0 8px 0;"><em>“Bridging Karachi campus builders with real-world product briefs.”</em></p>
+            <p style="margin: 0; font-size: 9.5pt;"><strong>Best Partnership Angle:</strong> Campus ambassador pipelines &amp; technical mentorship fellowships.</p>
+          </div>
+        </article>
+
+        <article class="symbiosis-card">
+          <div class="symbiosis-card-head">SYMBIOSIS <span>03</span></div>
+          <div class="symbiosis-img-slot">[LARGE FEATURE IMAGE SLOT — 6-GRID: Honoree / Project 03 — TBD]</div>
+          <div class="symbiosis-card-body">
+            <p style="margin: 0 0 8px 0;"><em>“Design discipline meets civic storytelling across Pakistan.”</em></p>
+            <p style="margin: 0; font-size: 9.5pt;"><strong>Best Partnership Angle:</strong> Public-interest communication campaigns &amp; community workshops.</p>
+          </div>
+        </article>
+
+        <article class="symbiosis-card">
+          <div class="symbiosis-card-head">SYMBIOSIS <span>04</span></div>
+          <div class="symbiosis-img-slot">[LARGE FEATURE IMAGE SLOT — 6-GRID: Honoree / Project 04 — TBD]</div>
+          <div class="symbiosis-card-body">
+            <p style="margin: 0 0 8px 0;"><em>“Open playbooks that elevate every cohort that follows.”</em></p>
+            <p style="margin: 0; font-size: 9.5pt;"><strong>Best Partnership Angle:</strong> Educational content licensing &amp; creator toolkit sponsorships.</p>
+          </div>
+        </article>
+
+        <article class="symbiosis-card">
+          <div class="symbiosis-card-head">SYMBIOSIS <span>05</span></div>
+          <div class="symbiosis-img-slot">[LARGE FEATURE IMAGE SLOT — 6-GRID: Honoree / Project 05 — TBD]</div>
+          <div class="symbiosis-card-body">
+            <p style="margin: 0 0 8px 0;"><em>“Cross-disciplinary teams shipping under high-trust governance.”</em></p>
+            <p style="margin: 0; font-size: 9.5pt;"><strong>Best Partnership Angle:</strong> Venture studio pilot partnerships &amp; rapid MVP prototyping.</p>
+          </div>
+        </article>
+
+        <article class="symbiosis-card">
+          <div class="symbiosis-card-head">SYMBIOSIS <span>06</span></div>
+          <div class="symbiosis-img-slot">[LARGE FEATURE IMAGE SLOT — 6-GRID: Honoree / Project 06 — TBD]</div>
+          <div class="symbiosis-card-body">
+            <p style="margin: 0 0 8px 0;"><em>“Connecting local creative craft with global diaspora networks.”</em></p>
+            <p style="margin: 0; font-size: 9.5pt;"><strong>Best Partnership Angle:</strong> International portfolio showcases &amp; cross-border advisory clinics.</p>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="tcn-headline"><span class="tcn-sec-num">19</span>Wall of Partnerships</h2>
+      <p>All partner logos must be rendered strictly on <strong>Pure White</strong> or <strong>Soft Slate Tint</strong> tiles using single-color <strong>TCN Midnight Navy</strong> lockups (or approved monochrome equivalents) with unobstructed clear space—zero clashing backgrounds or drop shadows.</p>
+
+      <div class="partner-grid">
+        <div class="partner-tile">[PARTNER LOGO SLOT — TCN BRAND KIT STYLE: Partner 01 — TBD]</div>
+        <div class="partner-tile">[PARTNER LOGO SLOT — TCN BRAND KIT STYLE: Partner 02 — TBD]</div>
+        <div class="partner-tile">[PARTNER LOGO SLOT — TCN BRAND KIT STYLE: Partner 03 — TBD]</div>
+        <div class="partner-tile">[PARTNER LOGO SLOT — TCN BRAND KIT STYLE: Partner 04 — TBD]</div>
+        <div class="partner-tile">[PARTNER LOGO SLOT — TCN BRAND KIT STYLE: Partner 05 — TBD]</div>
+        <div class="partner-tile">[PARTNER LOGO SLOT — TCN BRAND KIT STYLE: Partner 06 — TBD]</div>
+        <div class="partner-tile">[PARTNER LOGO SLOT — TCN BRAND KIT STYLE: Partner 07 — TBD]</div>
+        <div class="partner-tile">[PARTNER LOGO SLOT — TCN BRAND KIT STYLE: Partner 08 — TBD]</div>
+      </div>
+
+      <div class="page-pager">
+        <button class="tcn-btn" type="button" data-goto="8">&larr; Prev: Page 8 (Roadmap &amp; Tiers)</button>
+        <button class="tcn-btn" type="button" data-goto="1">Return to Page 1 (Cover) &uarr;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DOCUMENT FOOTER -->
+  <footer class="tcn-footer">
+    <span><strong>THE CREATIVE NEXUS (TCN)</strong> — Creative, Branding, and Networking Ecosystem</span>
+    <span>Governance Charter v1.0 • Karachi, Pakistan • Unconfirmed Items Marked <code>TBD</code></span>
+  </footer>
+
+  <!-- LIGHTWEIGHT STATIC TAB & NAVIGATION SCRIPT -->
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('.tcn-tab'));
+      const pages = Array.from(document.querySelectorAll('.tcn-page'));
+      const gotoButtons = Array.from(document.querySelectorAll('[data-goto]'));
+      const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+      function activatePage(pageNum, updateHash = true) {
+        document.body.classList.remove('view-all');
+        toggleAllBtn.classList.remove('active');
+        toggleAllBtn.textContent = 'View All 9 Pages';
+
+        tabs.forEach((tab) => {
+          const isMatch = tab.dataset.page === String(pageNum);
+          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+
+        pages.forEach((page) => {
+          const isMatch = page.id === 'page-' + pageNum;
+          page.classList.toggle('is-active', isMatch);
+        });
+
+        if (updateHash) {
+          history.replaceState(null, '', '#page-' + pageNum);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => activatePage(tab.dataset.page));
+        tab.addEventListener('keydown', (e) => {
+          const idx = tabs.indexOf(tab);
+          if (e.key === 'ArrowRight') {
+            const next = tabs[(idx + 1) % tabs.length];
+            next.focus();
+            activatePage(next.dataset.page);
+          } else if (e.key === 'ArrowLeft') {
+            const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+            prev.focus();
+            activatePage(prev.dataset.page);
+          }
+        });
+      });
+
+      gotoButtons.forEach((btn) => {
+        btn.addEventListener('click', () => activatePage(btn.dataset.goto));
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        const isAll = document.body.classList.toggle('view-all');
+        toggleAllBtn.classList.toggle('active', isAll);
+        toggleAllBtn.textContent = isAll ? 'Single Tab View' : 'View All 9 Pages';
+        tabs.forEach((t) => t.setAttribute('aria-selected', isAll ? 'false' : (t.dataset.page === '1' ? 'true' : 'false')));
+        if (!isAll) {
+          activatePage('1');
+        }
+      });
+
+      // Support direct URL hash (#page-1 through #page-9)
+      const hashMatch = window.location.hash.match(/^#page-([1-9])$/);
+      if (hashMatch) {
+        activatePage(hashMatch[1], false);
+      }
+    })();
+  </script>
+</body>
+</html>
