@@ -3,9 +3,10 @@
 The public website for **The Creative Nexus (TCN)** — a creative, branding and networking
 ecosystem in Karachi, Pakistan.
 
-A hand-written static site: five public pages, one preserved governance charter, one
-shared design system and no build step. **Nothing to install, nothing to compile** — if
-you can open a file in a browser, you can view and edit this site.
+A hand-written static site: eight public pages, a branded 404, one preserved
+governance charter, a light and a dark theme, one shared design system and no build
+step. **Nothing to install, nothing to compile** — if you can open a file in a
+browser, you can view and edit this site.
 
 **Live:** https://diocese-trees.github.io/the-creative-nexus/
 **Docs:** [docs/](docs/README.md) · **Changes:** [CHANGELOG.md](CHANGELOG.md)
@@ -24,6 +25,8 @@ you can open a file in a browser, you can view and edit this site.
 - [Run it locally](#run-it-locally)
 - [Repository map](#repository-map)
 - [Design system](#design-system)
+- [Themes](#themes)
+- [The ELITE sub-brand](#the-elite-sub-brand)
 - [Art-directed plates](#art-directed-plates)
 - [Documentation](#documentation)
 - [Accessibility and performance](#accessibility-and-performance)
@@ -57,8 +60,16 @@ layer wins on purpose, so the base design stays intact and reversible.
 | Synapse | Elite |
 | --- | --- |
 | ![Synapse](assets/screens/synapse-hero.png) | ![Elite](assets/screens/elite-hero.png) |
+| **Events** | **Partners** |
+| ![Events](assets/screens/events.png) | ![Partners](assets/screens/partners.png) |
+| **Members** | **Contact** |
+| ![Members](assets/screens/members.png) | ![Contact](assets/screens/contact.png) |
 | **About** | **Governance** |
 | ![About](assets/screens/about-hero.png) | ![Governance](assets/screens/governance.png) |
+
+**Dark theme** — the same pages with the palette re-pointed, not inverted:
+
+![Home in dark mode](assets/screens/home-dark.png)
 
 **Phone layout** — the hero reflows to rail card → plate → statement → action:
 
@@ -71,8 +82,12 @@ layer wins on purpose, so the base design stays intact and reversible.
 | File | Page | What it shows |
 | --- | --- | --- |
 | `index.html` | **Home** | Hero, the operational matrix (what / who / where-when), membership tiers, resources, join call-to-action. |
-| `synapse.html` | **Synapse** | The Wall of Symbiosis (six spotlights), the Nine Philosophies with a sticky portrait, and “why community”. |
-| `elite.html` | **Elite** | “Transmorphing minds into self”: four windows into the track and the partner wall. |
+| `synapse.html` | **Synapse** | The Wall of Symbiosis (six spotlights), a Social Impact section with audited-only counters, the Nine Philosophies with a sticky portrait, and “why community”. |
+| `elite.html` | **Elite** | Built on the ELITE brand kit: the E monogram, the five letters, mission and vision, seven virtues, four track windows, the apply band. |
+| `events.html` | **Events** | Four programme formats, a calendar that stays empty until dates are locked, and the “host a room” terms. |
+| `partners.html` | **Partners** | Eight confirmed-partner slots (all pending signature), five future-partner categories, and what a partnership does and does not buy. |
+| `members.html` | **Members** | “Made possible by” — a consent-first wall of 24 numbered portrait seats, empty until a photo and a consent line arrive. |
+| `contact.html` | **Contact** | One form for joining, partnering, hosting, press and governance. It validates, keeps a local draft, and hands the message to a real channel. |
 | `about.html` | **About** | Mission and vision, the 4-3-3 core lineup with filters, the escalation protocol, roadmap and compliance summaries. |
 | `governance/index.html` | **Governance** | The original nine-page Policy & Governance document, preserved in full. |
 | `404.html` | **Not found** | Branded error page, served by GitHub Pages for bad URLs. |
@@ -100,13 +115,18 @@ There is no dependency install, no bundler and no environment file.
 ```
 the-creative-nexus/
 ├── index.html            Home
-├── synapse.html          Synapse
-├── elite.html            Elite
+├── synapse.html          Synapse — symbiosis + social impact
+├── elite.html            Elite — on the ELITE brand kit
+├── events.html           Events — formats and an honest empty calendar
+├── partners.html         Partners and future partners
+├── members.html          “Made possible by” — consented member wall
+├── contact.html          Contact form with local draft and handoff
 ├── about.html            About
 ├── 404.html              Branded “page not found”
 ├── styles.css            Base design system, wrapped in @layer legacy
-├── signal.css            2026 enhancement layer, wrapped in @layer signal
-├── app.js                Menu, tabs, filters, footer year
+├── signal.css            2026 layer: tokens, dark theme, components
+├── elite.css             ELITE sub-brand, scoped to body.elite
+├── app.js                Menu, tabs, filters, theme, form, back-to-top
 ├── assets/
 │   ├── screens/          README screenshots
 │   └── …                 Favicons, app icons, 1200×630 share image
@@ -114,7 +134,7 @@ the-creative-nexus/
 ├── governance/
 │   └── index.html        The full Policy & Governance document
 ├── robots.txt            Crawler instructions
-├── sitemap.xml           Five public URLs
+├── sitemap.xml           Nine public URLs
 ├── site.webmanifest      Installable app name, icons, colours
 ├── .nojekyll             Serve files as-is on GitHub Pages
 ├── CHANGELOG.md          What changed, and why
@@ -154,6 +174,37 @@ Full detail: [docs/design-system.md](docs/design-system.md).
 
 ---
 
+## Themes
+
+Light is the default and dark is a deliberate second palette, not an inversion filter.
+`data-theme="light|dark"` sits on `<html>` and is written before first paint by a small
+inline script, so there is no flash. The choice is stored in `localStorage`
+(`tcn-theme`); with no stored choice the page follows `prefers-color-scheme`. The menu
+bar carries a 40×36px toggle with sun/moon icons, an `aria-pressed` state and a label
+that names the action. Both `theme-color` metas swap so the phone status bar matches.
+Because every legacy rule was tokenised first, dark mode is a re-pointing of
+`--white`, `--navy`, `--charcoal` and the glass surfaces — the ~seven places that used
+navy as a *background* are explicitly re-mapped to `--surface-deep`.
+
+The state is re-checked with axe in both themes, not just in light.
+
+---
+
+## The ELITE sub-brand
+
+`elite.html` is the one page that does not use the TCN palette. It follows the
+**ELITE brand kit**: Teal Tether `#1E4E5F`, Sovereign Gold `#C89B3C`, Alabaster
+`#F6F4EF`, Obsidian `#111318`, Slate Resolve `#4A5568`, plus Cormorant Garamond for
+display and Plus Jakarta Sans for body (the kit's Option F1 pairing). All of it lives
+in `elite.css`, scoped to `body.elite`, so no other page inherits the sub-brand.
+
+Gold stays under 5% of the surface and never sets small text on a light ground: on
+alabaster the page uses the derived `--elite-gold-ink` (`#7A5E22`), and the teal band
+uses alabaster ink. The kit's silhouetted wordmark is not redrawn — the cover uses a
+typographic E monogram and a Cormorant wordmark, and says so in the caption.
+
+---
+
 ## Art-directed plates
 
 Every missing photograph is a **plate**: a navy tile with a gold halftone field, crop
@@ -182,6 +233,7 @@ The `docs/` folder is the process counterpart to the code.
 | [docs/content-playbook.md](docs/content-playbook.md) | Idea → classify → research → angle → hook → story → format → review → learn. |
 | [docs/copy-standards.md](docs/copy-standards.md) | Decision-first copy, the evidence rule, page and social frameworks, scoring rubric. |
 | [docs/release-process.md](docs/release-process.md) | Back up → check → publish → verify the live site. |
+| [docs/plan-2026-expansion.md](docs/plan-2026-expansion.md) | The approved scope for themes, new pages, the form and the walls — plan first, then execution. |
 
 **How the team playbooks are applied.** The Advegen *Method* and *Advertising
 Copywriting* playbooks were written for paid social and search. Their transferable parts
@@ -200,14 +252,17 @@ are implemented here as process, not pasted in:
 
 ## Accessibility and performance
 
-- Built to **WCAG 2.1 AA**. axe-core reports **0 violations** on all six documents at
-  1440px and 390px.
+- Built to **WCAG 2.1 AA**. axe-core reports **0 violations** on all nine documents at
+  1440px and 390px, **in both light and dark**. The governance charter is audited in
+  light, its own styling untouched.
 - No horizontal overflow from **320px to 1920px**.
 - Fonts use a metric-matched fallback (`size-adjust`, `ascent-override`,
   `descent-override`) so the swap does not shift layout.
 - `prefers-reduced-motion`, `prefers-contrast`, `forced-colors` and print are all handled.
 - Keyboard focus is visible; the mobile menu closes on Escape and returns focus; the
   position filter announces results in a live region.
+- The contact form marks errors with `aria-invalid` and `aria-describedby`, moves focus
+  to the first invalid field and announces the result in a live region.
 - No trackers, no cookies, no third-party scripts beyond the web-font stylesheet.
 
 ---
@@ -222,7 +277,7 @@ Every page carries the same head block:
 - Favicon set (`.ico`, `.svg`, `apple-touch-icon`) and an installable `webmanifest`.
 - Inline **JSON-LD** (`Organization`, `WebSite`, `WebPage`, `BreadcrumbList`).
 
-`robots.txt` and `sitemap.xml` point crawlers at all five public URLs. When adding a page,
+`robots.txt` and `sitemap.xml` point crawlers at all nine public URLs. When adding a page,
 add it to the sitemap with a `lastmod` date and copy the canonical/OG block from a
 sibling.
 
@@ -255,10 +310,19 @@ Unknown names, photographs, partners and metrics are deliberately `TBD`. To find
 grep -rn "TBD" --include="*.html" .
 ```
 
-There is **no contact form** yet. No form provider or inbox has been supplied, so rather
-than ship a form that silently does nothing, the join call-to-action links to the public
-Instagram and LinkedIn channels. When an endpoint exists, add the form and wire its
-submit handler in `app.js`.
+There is **no inbox wired to the contact form** yet. No form provider or email address has
+been supplied, so the form never claims to send. It validates, keeps a draft in the
+visitor's browser, composes the message, copies it to the clipboard and offers the
+public Instagram and LinkedIn channels for the actual send. To turn on delivery, set one
+value — no code change:
+
+```html
+<script>window.TCN_CONTACT = { endpoint: "https://…", email: "optional@…" };</script>
+```
+
+With `endpoint` set, the same form POSTs as `FormData` and shows a sent state; with
+`email` set, an additional mailto button appears. Until then, the button honestly reads
+*Prepare message*, not *Send*.
 
 ---
 

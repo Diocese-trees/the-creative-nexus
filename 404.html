@@ -6,8 +6,20 @@
   <title>404 — Signal lost · The Creative Nexus</title>
   <meta name="description" content="This page is not part of the network. Return to The Creative Nexus." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#13294B" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#13294B" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B1622" media="(prefers-color-scheme: dark)" />
+  <script>
+    /* Set the colour theme before first paint. With no stored choice, follow the OS. */
+    (() => {
+      try {
+        const stored = localStorage.getItem('tcn-theme');
+        const dark = stored ? stored === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (error) { /* storage blocked: light is the safe default */ }
+    })();
+  </script>
   <link rel="icon" href="/the-creative-nexus/assets/favicon.ico" sizes="any" />
   <link rel="icon" href="/the-creative-nexus/assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/the-creative-nexus/assets/apple-touch-icon.png" />
@@ -17,7 +29,7 @@
   <link rel="stylesheet" href="/the-creative-nexus/styles.css" />
   <link rel="stylesheet" href="/the-creative-nexus/signal.css" />
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
@@ -46,13 +58,27 @@
       <a class="menubar__logo" href="/the-creative-nexus/" aria-label="The Creative Nexus — home">
         <svg viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus"><use href="#tcn-logo-secondary" /></svg>
       </a>
-      <nav class="menubar__nav" aria-label="Primary">
-        <a class="menubar__link" href="/the-creative-nexus/">Home</a>
+      <button class="menubar__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">&#x2630;</button>
+      <nav class="menubar__nav" id="site-nav" aria-label="Primary">
+        <a class="menubar__link" href="/the-creative-nexus/index.html">Home</a>
         <a class="menubar__link" href="/the-creative-nexus/synapse.html">Synapse</a>
         <a class="menubar__link" href="/the-creative-nexus/elite.html">Elite</a>
+        <a class="menubar__link" href="/the-creative-nexus/events.html">Events</a>
+        <a class="menubar__link" href="/the-creative-nexus/partners.html">Partners</a>
+        <a class="menubar__link" href="/the-creative-nexus/members.html">Members</a>
         <a class="menubar__link" href="/the-creative-nexus/about.html">About</a>
+        <a class="menubar__link" href="/the-creative-nexus/contact.html">Contact</a>
         <a class="menubar__link" href="/the-creative-nexus/governance/">Governance</a>
       </nav>
+      <button class="themetoggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="themetoggle__icon themetoggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" />
+        </svg>
+        <svg class="themetoggle__icon themetoggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" />
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -70,7 +96,7 @@
         <div class="wrap">
           <div class="railbar glass glass--strong" style="flex-direction:column;align-items:flex-start;gap:14px;">
             <h1 id="e404" class="section__title" style="margin:0;font-size:clamp(1.4rem,4vw,2rem);">This route is not part of the network</h1>
-            <p style="margin:0;color:var(--ink-body);max-width:56ch;">The page may have moved, or the link was never governed. Everything that exists is one of five doors.</p>
+            <p style="margin:0;color:var(--ink-body);max-width:56ch;">The page may have moved, or the link was never governed. Everything that exists is one of eight doors.</p>
             <div class="railbar__actions">
               <a class="btn btn--gold" href="/the-creative-nexus/">Return home</a>
               <a class="btn" href="/the-creative-nexus/governance/">Read the charter</a>
@@ -83,13 +109,49 @@
 
   <footer class="sitefoot">
     <div class="wrap">
-      <div class="sitefoot__base" style="border:0;padding-top:0;">
+      <div class="sitefoot__grid">
+        <div class="sitefoot__brand">
+          <svg viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus"><use href="#tcn-logo-secondary" /></svg>
+          <p>A creative, branding and networking ecosystem in Karachi, built on one belief: talented people don't lack talent — they lack visibility.</p>
+          <p class="sitefoot__theme">Colour theme follows your system until you choose otherwise.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="/the-creative-nexus/index.html">Home</a></li>
+            <li><a href="/the-creative-nexus/synapse.html">Synapse</a></li>
+            <li><a href="/the-creative-nexus/elite.html">Elite</a></li>
+            <li><a href="/the-creative-nexus/events.html">Events</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Network</h3>
+          <ul>
+            <li><a href="/the-creative-nexus/members.html">Members</a></li>
+            <li><a href="/the-creative-nexus/partners.html">Partners</a></li>
+            <li><a href="/the-creative-nexus/about.html">About us</a></li>
+            <li><a href="/the-creative-nexus/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="/the-creative-nexus/governance/">Governance charter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sitefoot__base">
         <span>© <span data-year>2026</span> The Creative Nexus — Karachi, Pakistan</span>
-        <span>Error 404 · tcn://no-signal</span>
+        <span>Create together · Build identity · Connect people</span>
       </div>
     </div>
   </footer>
 
   <script src="/the-creative-nexus/app.js" defer></script>
+  <a class="totop" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
+  </a>
 </body>
 </html>

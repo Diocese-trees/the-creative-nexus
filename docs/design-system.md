@@ -1,8 +1,10 @@
 # Design system
 
-The site is one design system applied to five pages plus a preserved governance
-document. Tokens are declared once in `styles.css` under `:root`; everything else reads
-from them. This page documents the rules so new work stays inside them.
+The site is one design system applied to eight public pages, a branded 404 and a
+preserved governance document — in light and dark. Tokens are declared once in
+`styles.css` under `:root`; `signal.css` re-points them for dark mode and adds the 2026
+components. Everything else reads from the tokens. This page documents the rules so new
+work stays inside them.
 
 ## Palette
 
@@ -26,6 +28,35 @@ Derived, for text contrast only:
 
 Do not introduce a new colour. If a colour is needed, derive it from these tokens and
 check contrast before use.
+
+## Themes
+
+`data-theme="light|dark"` on `<html>`, written before first paint by an inline script.
+No stored value means `prefers-color-scheme` decides. The choice persists under
+`localStorage['tcn-theme']`.
+
+Dark mode re-points tokens rather than tinting the page:
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--white` (main surface) | `#FFFFFF` | `#0B1622` |
+| `--slate-tint` | `#F4F6F9` | `#111F2F` |
+| `--charcoal` (body ink) | `#222B35` | `#E7EDF6` |
+| `--navy` (ink **and** surface) | `#13294B` | `#EAF0F8` (ink only) |
+| `--rule` | `#D6DCE5` | `#23364B` |
+| `--gold-ink` | `#8A6520` | `#EBC87E` |
+| `--surface-deep` | — | `#070F1A` |
+
+Two traps worth naming:
+
+- **`--navy` is overloaded** — it is both ink and dark surface. In dark mode it becomes
+  light ink, so every rule that used it as a *background* (hero, dark bands, footer,
+  spotlight slots) is explicitly re-pointed to `--surface-deep`.
+- **The menu bar is night-coloured in both themes.** Its ink must therefore be literal
+  white, not `--white`, which would vanish on the dark bar.
+
+Plates keep a night ground in both themes (`#08121F`), because their halftones are drawn
+for it. Gold fills always keep a dark ink. Both themes are audited separately.
 
 ## Type
 
@@ -85,6 +116,29 @@ Rules:
 - Gold is an accent. Never set a paragraph in gold on white, and never use gold as a
   large background.
 
+## The ELITE sub-brand
+
+`elite.html` is the exception, and it is deliberately isolated. Its palette, type and
+components live in `elite.css`, every rule scoped to `body.elite`:
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| `--elite-teal` | `#1E4E5F` | Teal Tether — hero and apply band |
+| `--elite-teal-deep` | `#173F4D` | Hover / deeper panels |
+| `--elite-gold` | `#C89B3C` | Sovereign Gold — rules, monogram, large display |
+| `--elite-gold-ink` | `#7A5E22` | Gold **text on light**, 5.3:1 |
+| `--elite-alabaster` | `#F6F4EF` | Light surface |
+| `--elite-obsidian` | `#111318` | The five-letters band |
+| `--elite-body` | `#4A5568` | Slate Resolve — body copy |
+
+Type: Cormorant Garamond 600 for display, Plus Jakarta Sans for body (the kit's Option
+F1). Labels stay in the site mono face so the sub-brand still reads as part of TCN.
+
+Rules: gold under 5% of surface; never small gold text on a light ground; the
+silhouetted wordmark is not redrawn (the cover uses an E monogram plus a Cormorant
+wordmark, captioned). Buttons are scoped (`.btn--elite`, `.btn--elite-outline`) so no
+other page can inherit them.
+
 ## Accessibility baseline
 
 The site is built to meet **WCAG 2.1 AA**. Non-negotiables:
@@ -97,8 +151,10 @@ The site is built to meet **WCAG 2.1 AA**. Non-negotiables:
 - Print styles strip decoration and keep content.
 - Decorative SVG is `aria-hidden="true"` with `focusable="false"`.
 
-Verified state: axe-core reports **0 violations** on all six documents at 1440px and
-390px, and there is no horizontal overflow from 320px to 1920px.
+Verified state: axe-core reports **0 violations** on all nine documents at 1440px and
+390px in both themes (governance is audited in light, unchanged), and there is no
+horizontal overflow from 320px to 1920px. Watermark band text is hidden below 720px,
+where it would otherwise become small, low-contrast type.
 
 ## Do / don't
 

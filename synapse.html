@@ -5,8 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Synapse — The Creative Nexus (TCN)</title>
   <meta name="description" content="The Synapse: where The Creative Nexus connects creators, strategists and builders. An honorable wall of symbiosis, nine core philosophies and a community built on verified craft." />
-  <meta name="theme-color" content="#13294B" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#13294B" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B1622" media="(prefers-color-scheme: dark)" />
+  <script>
+    /* Set the colour theme before first paint. With no stored choice, follow the OS. */
+    (() => {
+      try {
+        const stored = localStorage.getItem('tcn-theme');
+        const dark = stored ? stored === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (error) { /* storage blocked: light is the safe default */ }
+    })();
+  </script>
   <link rel="canonical" href="https://diocese-trees.github.io/the-creative-nexus/synapse.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Creative Nexus (TCN)" />
@@ -33,7 +45,7 @@
   <link rel="stylesheet" href="signal.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://diocese-trees.github.io/the-creative-nexus/#org","name":"The Creative Nexus","alternateName":"TCN","url":"https://diocese-trees.github.io/the-creative-nexus/","logo":"https://diocese-trees.github.io/the-creative-nexus/assets/icon-512.png","description":"A governed creative, branding and networking ecosystem anchored in Karachi, Pakistan.","areaServed":"PK","sameAs":["https://www.instagram.com/tcncreativenexus/","https://www.linkedin.com/showcase/tcnthecreativenexus/"]},{"@type":"WebSite","@id":"https://diocese-trees.github.io/the-creative-nexus/#website","url":"https://diocese-trees.github.io/the-creative-nexus/","name":"The Creative Nexus","publisher":{"@id":"https://diocese-trees.github.io/the-creative-nexus/#org"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://diocese-trees.github.io/the-creative-nexus/synapse.html#page","url":"https://diocese-trees.github.io/the-creative-nexus/synapse.html","name":"Synapse \u2014 Where connection becomes craft","isPartOf":{"@id":"https://diocese-trees.github.io/the-creative-nexus/#website"},"about":{"@id":"https://diocese-trees.github.io/the-creative-nexus/#org"},"dateModified":"2026-11-27","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://diocese-trees.github.io/the-creative-nexus/"},{"@type":"ListItem","position":2,"name":"Synapse","item":"https://diocese-trees.github.io/the-creative-nexus/synapse.html"}]}]}</script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Shared logo symbols -->
@@ -133,9 +145,22 @@
         <a class="menubar__link" href="index.html">Home</a>
         <a class="menubar__link" href="synapse.html">Synapse</a>
         <a class="menubar__link" href="elite.html">Elite</a>
+        <a class="menubar__link" href="events.html">Events</a>
+        <a class="menubar__link" href="partners.html">Partners</a>
+        <a class="menubar__link" href="members.html">Members</a>
         <a class="menubar__link" href="about.html">About</a>
+        <a class="menubar__link" href="contact.html">Contact</a>
         <a class="menubar__link" href="governance/">Governance</a>
       </nav>
+      <button class="themetoggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="themetoggle__icon themetoggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" />
+        </svg>
+        <svg class="themetoggle__icon themetoggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" />
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -335,6 +360,73 @@
       </div>
     </section>
 
+    <!-- ================= SOCIAL IMPACT ================= -->
+    <section class="section section--dark" id="impact">
+      <div class="wrap">
+        <span class="eyebrow">Social Impact</span>
+        <h2 class="section__title">Visibility is the intervention</h2>
+        <p class="section__lede">Talented people don't lack talent — they lack visibility. The impact of this network is measured in who gets seen, paid and trusted, not in how loud the room is.</p>
+
+        <div class="grid grid--3" style="margin-bottom:26px;">
+          <article class="glass glass--dark">
+            <div class="glass__bar">
+              <span class="dots"><i class="dot dot--navy"></i><i class="dot dot--gold"></i><i class="dot dot--charcoal"></i></span>
+              <span class="glass__path">impact/access</span>
+            </div>
+            <div class="glass__body">
+              <h3 class="glass__title">Visibility as access</h3>
+              <p class="clamp-2">A portfolio seen by the right room moves a career faster than another certificate. Putting work in front of people who hire, publish and commission is the first job.</p>
+            </div>
+          </article>
+          <article class="glass glass--dark">
+            <div class="glass__bar">
+              <span class="dots"><i class="dot dot--navy"></i><i class="dot dot--gold"></i><i class="dot dot--charcoal"></i></span>
+              <span class="glass__path">impact/service</span>
+            </div>
+            <div class="glass__body">
+              <h3 class="glass__title">Service over gatekeeping</h3>
+              <p class="clamp-2">No fee to be seen. No pay-to-play introductions. The ask is the work itself, not a membership invoice.</p>
+            </div>
+          </article>
+          <article class="glass glass--dark">
+            <div class="glass__bar">
+              <span class="dots"><i class="dot dot--navy"></i><i class="dot dot--gold"></i><i class="dot dot--charcoal"></i></span>
+              <span class="glass__path">impact/craft</span>
+            </div>
+            <div class="glass__body">
+              <h3 class="glass__title">Craft over hype</h3>
+              <p class="clamp-2">Nothing is amplified that cannot be checked: named contributors, real briefs, and results that survive a second look.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="metricgrid">
+          <div class="metric">
+            <span class="metric__n">TBD</span>
+            <span class="metric__l">Members promoted</span>
+          </div>
+          <div class="metric">
+            <span class="metric__n">TBD</span>
+            <span class="metric__l">Brands supported</span>
+          </div>
+          <div class="metric">
+            <span class="metric__n">TBD</span>
+            <span class="metric__l">Rooms hosted</span>
+          </div>
+          <div class="metric">
+            <span class="metric__n">TBD</span>
+            <span class="metric__l">Verified placements</span>
+          </div>
+        </div>
+        <p class="mono" style="margin-top:18px;color:rgba(255,255,255,.66);">Counters are published only after an audit. Until then they stay TBD — a guess is not a result.</p>
+
+        <div class="page-hero__actions" style="margin-top:24px;">
+          <a class="btn btn--gold" href="contact.html?topic=impact">Work with us on impact</a>
+          <a class="btn" href="governance/">Read the charter</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= WHY COMMUNITY ================= -->
     <section class="section section--white" id="why" style="padding-top:0;">
       <div class="band">
@@ -403,9 +495,10 @@
   <footer class="sitefoot">
     <div class="wrap">
       <div class="sitefoot__grid">
-        <div>
+        <div class="sitefoot__brand">
           <svg viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus"><use href="#tcn-logo-secondary" /></svg>
-          <p>A creative, branding and networking ecosystem in Karachi, built on one belief: talented people don&rsquo;t lack talent — they lack visibility.</p>
+          <p>A creative, branding and networking ecosystem in Karachi, built on one belief: talented people don't lack talent — they lack visibility.</p>
+          <p class="sitefoot__theme">Colour theme follows your system until you choose otherwise.</p>
         </div>
         <div>
           <h3>Explore</h3>
@@ -413,8 +506,16 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="synapse.html">Synapse</a></li>
             <li><a href="elite.html">Elite</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="governance/">Governance</a></li>
+            <li><a href="events.html">Events</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Network</h3>
+          <ul>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
         <div>
@@ -422,6 +523,7 @@
           <ul>
             <li><a href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><a href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="governance/">Governance charter</a></li>
           </ul>
         </div>
       </div>
@@ -433,5 +535,8 @@
   </footer>
 
   <script src="app.js" defer></script>
+  <a class="totop" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
+  </a>
 </body>
 </html>

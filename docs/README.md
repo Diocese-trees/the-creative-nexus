@@ -16,6 +16,7 @@ the separate `documentation/` repository. This folder does not duplicate them.
 | [Content playbook](content-playbook.md) | How an idea becomes a published piece — classify, research, angle, hook, format, review, learn. |
 | [Copy standards](copy-standards.md) | How we write and score copy: decision-first, evidence rule, page and social frameworks, rubric. |
 | [Release process](release-process.md) | The check → publish → verify routine used for every change. |
+| [2026 expansion plan](plan-2026-expansion.md) | The agreed scope for themes, the new pages, the form and the walls. |
 
 ## The two rules that sit above everything
 

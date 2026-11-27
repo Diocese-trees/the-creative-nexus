@@ -3,6 +3,59 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-11-27 — Dark mode, four new pages, ELITE kit & contact form
+
+Executed the approved [2026 expansion plan](docs/plan-2026-expansion.md): a full dark
+theme, an ELITE page built on the supplied brand kit, Synapse social-impact copy, an
+events page, a partners wall, a consent-first members wall, a working contact form and
+quality-of-life features across the site.
+
+### Added
+
+- **Dark theme** — `data-theme` on `<html>`, pre-paint inline script, `localStorage`
+  (`tcn-theme`), `prefers-color-scheme` fallback, dual `theme-color` metas, and a
+  labelled sun/moon toggle in the menu bar. Dark tokens live in `signal.css`; the ~seven
+  legacy rules that used `--navy` as a background are re-pointed to `--surface-deep`.
+- `events.html` — four programme formats, a calendar that stays `TBD` until dates are
+  locked, room rules, and a host-a-room section with sharing.
+- `partners.html` — eight pending partner slots, five future-partner categories, and
+  explicit terms for what a partnership does and does not buy.
+- `members.html` — “Made possible by”: 24 numbered portrait plates, the three steps to
+  be added, photo spec and privacy note.
+- `contact.html` — one form for nine topics with inline validation, `aria-invalid`,
+  `aria-describedby`, a live region, a honeypot, and a local draft. With no inbox
+  supplied it composes the message, copies it and hands off to Instagram/LinkedIn; a
+  single `window.TCN_CONTACT` object switches on a real endpoint or mailto.
+- `elite.css` + rebuilt `elite.html` — the ELITE brand kit as a scoped sub-brand: Teal
+  Tether, Sovereign Gold, Alabaster, Obsidian, Slate Resolve; Cormorant Garamond +
+  Plus Jakarta Sans; the E monogram, five letters, mission/vision, seven virtues,
+  personality and the “never” list, four track windows, apply band.
+- Synapse — a Social Impact section with three pillars and four `TBD` counters that
+  publish only after an audit.
+- Quality of life: back-to-top, share/copy-link, footer site map, current-page state
+  across nine links, tighter desktop nav before it collapses, mobile menu fixes, print
+  styles, and a 404 that links into the network.
+
+### Changed
+
+- `app.js` — theme controller, `aria-current` fixed to compare absolute paths (it never
+  matched before), back-to-top visibility, share helper and the contact-form module.
+- `signal.css` — dark tokens, theme toggle, nav tightening, footer grid, new page
+  components (pills, metrics, formats, calendar, seats, future cards, steps, form).
+- `sitemap.xml` — nine URLs. `404.html` — new chrome, corrected door count.
+- `README.md`, `docs/design-system.md`, `docs/release-process.md`, `docs/README.md` —
+  themes, ELITE sub-brand, form wiring and a two-theme QA step.
+- Screenshot gallery expanded: events, partners, members, contact and a dark home page.
+
+### Fixed
+
+- Dark-mode menu bar: hover and current links were painted with `--white`, which becomes
+  near-black in dark mode. The bar is night-coloured in both themes, so its ink is now
+  literal white.
+- Contrast: the teal ELITE apply band keeps alabaster eyebrows in dark mode (gold at
+  9px was 3.55:1); decorative band watermarks are hidden below 720px.
+- `404.html` regained its hamburger toggle after the header rebuild.
+
 ## 2026-11-27 — Docs, screenshots & playbook implementation
 
 Rewrote the README as a product-quality document, added real screenshots, and

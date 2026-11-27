@@ -27,16 +27,21 @@ grep -rn "TBD" --include="*.html" .
 python3 -m http.server 8080
 ```
 
-Then in the browser, at **320, 390, 768, 1440 and 1920px**:
+Then in the browser, at **320, 390, 768, 1440 and 1920px**, in **both themes**:
 
 - No horizontal scrollbar.
 - The mobile menu opens, traps nothing, closes on Escape.
 - Tab order reaches every control; focus is visible.
 - Plates keep their composition at every crop in use.
 - No text overflows a button or card.
+- The theme toggle flips, persists across a reload, and the current-page link stays
+  legible (the menu bar is night-coloured in both themes).
+- The contact form rejects an empty submit, focuses the first invalid field, keeps a
+  draft, and never claims to have sent when no endpoint is configured.
 
-Accessibility: run **axe DevTools** (or axe-core) on each page at desktop and phone width.
-The release bar is **0 violations**. Re-check any page whose copy or contrast changed.
+Accessibility: run **axe DevTools** (or axe-core) on each page at desktop and phone width,
+once per theme (nine documents; the governance charter in light only). The release bar is
+**0 violations**. Re-check any page whose copy or contrast changed.
 
 ## 3. Update the record
 
@@ -82,13 +87,32 @@ curl -s "$BASE/signal.css" | sha256sum
 sha256sum signal.css
 
 # Pages resolve
-for p in "" index.html synapse.html elite.html about.html governance/ nope-404; do
+for p in "" index.html synapse.html elite.html events.html partners.html \
+         members.html contact.html about.html governance/ nope-404; do
   printf "%s  /%s\n" "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/$p")" "$p"
 done
 ```
 
 Then open the live site on a phone and check the page you changed. The last check is
 always **the live URL**, not the local file.
+
+## Wiring the contact form
+
+The form ships in a deliberately honest state. To enable delivery, add one object to
+`contact.html` (or a shared script), before `app.js`:
+
+```html
+<script>window.TCN_CONTACT = { endpoint: "https://formspree.io/f/…", email: "team@…" };</script>
+```
+
+- `endpoint` — the form is POSTed as `FormData` (name, email, organisation, topic,
+  message, consent, `_gotcha`). The button label becomes **Send message**.
+- `email` — an extra “Open in mail” button appears, pre-filled.
+- Neither set — the button reads **Prepare message**: the message is copied to the
+  clipboard and a handoff panel opens on Instagram/LinkedIn. This is the shipped state.
+
+Regardless of configuration, validation, the honeypot (`_gotcha`), the live region and
+the local draft (`tcn-draft-contact`) stay on. A draft never stores the consent tick.
 
 ## Replacing a plate with a real photo
 
@@ -105,10 +129,11 @@ always **the live URL**, not the local file.
 A new page is not done until it has:
 
 - the shared `<head>` block (canonical, Open Graph, Twitter, icons, manifest, JSON-LD);
-- the menu bar and footer copied from a sibling page;
+- the pre-paint theme script and both `theme-color` metas;
+- the menu bar (with theme toggle) and four-column footer copied from a sibling page;
 - an entry in `sitemap.xml` with a `lastmod` date;
 - a link from an existing page (orphan pages are invisible);
-- the accessibility and overflow checks above.
+- the accessibility and overflow checks above, in both themes.
 
 ## Rolling back
 
