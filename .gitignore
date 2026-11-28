@@ -12,3 +12,7 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# Phase 0 audit artifacts and local backups (never push)
+/_backups/
+/_qoder_audit_bundle/
