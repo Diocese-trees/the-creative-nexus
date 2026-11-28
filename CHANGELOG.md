@@ -3,6 +3,37 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-11-28 — Owner decisions executed: contact, partners, legal drafts
+
+The six decisions the audit was waiting on, applied to the site.
+
+### Changed
+
+- **Contact** — `creativenexus688@gmail.com` is published: a channels row on `contact.html`,
+  the ELITE desk (marked "ELITE" in the subject), the charter footer, and an Email link in every
+  site footer. The form now configures `window.TCN_CONTACT`, so the handoff offers a prefilled
+  `mailto:` beside Instagram and LinkedIn. No endpoint is set: the page still has no server.
+- **Partners** — a "Working relationships" section names the six organisations the operating
+  record lists (Lincoln Corner PACC, FUUAST DBA, NLC, Optisphere Network, Emplowise, Advegen),
+  each marked *not a signed partner*, with no logo and a removal-on-request line. The signed wall
+  stays empty. Section numbering renumbered 01–04.
+- **Legal** — `privacy.html` and `terms.html` published as `[DRAFT FOR LEGAL COUNSEL REVIEW]`
+  with `noindex, follow`, plus `documentation/legal/` holding MOU, speaker-agreement and mutual-NDA
+  drafts with bracketed placeholders. No clause is invented; entity, retention, liability and
+  jurisdiction stay `[TO CONFIRM]`.
+- **Footers** — Privacy and Terms added to the Network column on all eight pages that use
+  `.sitefoot`, including 404.
+
+### Not changed, and why
+
+- **Instagram** stays `@tcncreativenexus`, as the owner confirmed; the knowledge base entry that
+  said otherwise is the stale one.
+- **Mission and vision** on `about.html` were already the knowledge-base verbatim pair. The
+  charter's longer mission is the formal wording the knowledge base's own provenance note points
+  to, so it stays.
+- **Events** — the three dates are withdrawn from publication; `events.html` already publishes
+  none and keeps its "dates TBD" stance.
+
 ## 2026-11-28 — Accessibility pass: targets and anchor clearance
 
 Code-only changes; no copy, no colour, no layout rework.

@@ -423,7 +423,7 @@
       const title = document.createElement('h3');
       title.textContent = 'Your message is ready to paste';
       const copy = document.createElement('p');
-      copy.textContent = 'Nothing has been sent yet — this site has no inbox wired. Your message was copied to the clipboard: open Instagram and paste it into a direct message.';
+      copy.textContent = 'Nothing has been sent yet — this site has no server behind it. Your message was copied to the clipboard: send it by email, or paste it into a direct message.';
       const area = document.createElement('textarea');
       area.value = text;
       area.readOnly = true;

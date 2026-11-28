@@ -3,7 +3,7 @@
 The public website for **The Creative Nexus (TCN)** — a creative, branding and networking
 ecosystem in Karachi, Pakistan.
 
-A hand-written static site: eight public pages, a branded 404, one preserved
+A hand-written static site: ten public pages (eight indexable, two legal drafts), a branded 404, one preserved
 governance charter, a light and a dark theme, one shared design system and no build
 step. **Nothing to install, nothing to compile** — if you can open a file in a
 browser, you can view and edit this site.
@@ -89,10 +89,12 @@ layer wins on purpose, so the base design stays intact and reversible.
 | `synapse.html` | **Synapse** | The Wall of Symbiosis (six spotlights), a Social Impact section with audited-only counters, the Nine Philosophies with a sticky portrait, and “why community”. |
 | `elite.html` | **Elite** | A sub-site on the ELITE brand kit, in executive order: the wordmark cover, the five letters, the essence, the three brackets (what / when / who), seven virtues and five prohibitions, and the contact desk. |
 | `events.html` | **Events** | Four programme formats, a calendar that stays empty until dates are locked, and the “host a room” terms. |
-| `partners.html` | **Partners** | Eight confirmed-partner slots (all pending signature), five future-partner categories, and what a partnership does and does not buy. |
+| `partners.html` | **Partners** | Eight confirmed-partner slots (all pending signature), six named working relationships, five future-partner categories, and what a partnership does and does not buy. |
 | `members.html` | **Members** | “Made possible by” — a consent-first wall of 24 numbered portrait seats, empty until a photo and a consent line arrive. |
 | `contact.html` | **Contact** | One form for joining, partnering, hosting, press and governance. It validates, keeps a local draft, and hands the message to a real channel. |
 | `about.html` | **About** | Mission and vision, the 4-3-3 core lineup with filters, the escalation protocol, roadmap and compliance summaries. |
+| `privacy.html` | **Privacy** | Draft notice: what the browser stores, which third parties a page contacts, and what is not collected. Marked `[DRAFT FOR LEGAL COUNSEL REVIEW]`, `noindex`. |
+| `terms.html` | **Terms** | Draft terms: what the site is and is not, dates and registration, ownership of work. Marked `[DRAFT FOR LEGAL COUNSEL REVIEW]`, `noindex`. |
 | `governance/index.html` | **Governance** | The original nine-page Policy & Governance document, preserved in full. |
 | `404.html` | **Not found** | Branded error page, served by GitHub Pages for bad URLs. |
 
@@ -125,6 +127,8 @@ the-creative-nexus/
 ├── partners.html         Partners and future partners
 ├── members.html          “Made possible by” — consented member wall
 ├── contact.html          Contact form with local draft and handoff
+├── privacy.html          Draft privacy notice (noindex until signed off)
+├── terms.html            Draft terms of use (noindex until signed off)
 ├── about.html            About
 ├── 404.html              Branded “page not found”
 ├── styles.css            Base design system, wrapped in @layer legacy
@@ -135,6 +139,7 @@ the-creative-nexus/
 │   ├── screens/          README screenshots
 │   └── …                 Favicons, app icons, 1200×630 share image
 ├── docs/                 Process documentation (see below)
+├── docs/legal/           MOU, speaker and NDA drafts, bracketed placeholders
 ├── governance/
 │   └── index.html        The full Policy & Governance document
 ├── robots.txt            Crawler instructions
@@ -252,6 +257,7 @@ The `docs/` folder is the process counterpart to the code.
 | [docs/copy-standards.md](docs/copy-standards.md) | Decision-first copy, the evidence rule, page and social frameworks, scoring rubric. |
 | [docs/release-process.md](docs/release-process.md) | Back up → check → publish → verify the live site. |
 | [docs/plan-2026-expansion.md](docs/plan-2026-expansion.md) | The approved scope for themes, new pages, the form and the walls — plan first, then execution. |
+| [docs/legal/](docs/legal/README.md) | MOU, speaker and mutual-NDA drafts. Every one is `[DRAFT FOR LEGAL COUNSEL REVIEW]` with bracketed placeholders. |
 
 **How the team playbooks are applied.** The Advegen *Method* and *Advertising
 Copywriting* playbooks were written for paid social and search. Their transferable parts
