@@ -92,7 +92,7 @@ layer wins on purpose, so the base design stays intact and reversible.
 | `partners.html` | **Partners** | Eight confirmed-partner slots (all pending signature), six named working relationships, five future-partner categories, and what a partnership does and does not buy. |
 | `members.html` | **Members** | “Made possible by” — a consent-first wall of 24 numbered portrait seats, empty until a photo and a consent line arrive. |
 | `contact.html` | **Contact** | One form for joining, partnering, hosting, press and governance. It validates, keeps a local draft, and hands the message to a real channel. |
-| `about.html` | **About** | Mission and vision, the 4-3-3 core lineup with filters, the escalation protocol, roadmap and compliance summaries. |
+| `about.html` | **About** | Mission and vision, the eleven-seat core XI (a cricket batting order) with filters, the escalation protocol, roadmap and compliance summaries. |
 | `privacy.html` | **Privacy** | Draft notice: what the browser stores, which third parties a page contacts, and what is not collected. Marked `[DRAFT FOR LEGAL COUNSEL REVIEW]`, `noindex`. |
 | `terms.html` | **Terms** | Draft terms: what the site is and is not, dates and registration, ownership of work. Marked `[DRAFT FOR LEGAL COUNSEL REVIEW]`, `noindex`. |
 | `governance/index.html` | **Governance** | The original nine-page Policy & Governance document, preserved in full. |
@@ -136,6 +136,7 @@ the-creative-nexus/
 ├── elite.css             ELITE sub-brand, scoped to body.elite
 ├── app.js                Menu, tabs, filters, theme, form, back-to-top
 ├── assets/
+│   ├── fonts/            Self-hosted woff2 + fonts.css + OFL.txt
 │   ├── screens/          README screenshots
 │   └── …                 Favicons, app icons, 1200×630 share image
 ├── docs/                 Process documentation (see below)

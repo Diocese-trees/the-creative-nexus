@@ -3,6 +3,48 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-11-28 — The XI, self-hosted type, and the safe answers
+
+Three of the five open items closed without inventing anything.
+
+### Changed
+
+- **Leadership layout** — `about.html` and the charter (pages 3–4) now present the
+  eleven seats as a **national cricket XI in batting order**, not a 4-3-3 football
+  formation: places 01–11 with a captain at one-down, a wicketkeeper, an all-rounder
+  and three bowlers, plus a squad beyond the XI for the discipline stewards and the
+  advisory circle. The eleven role mandates are unchanged word for word; only the
+  cricket logic is new. `#pitchGrid`, `.pitch*` and the `data-line` values were
+  replaced with `.xi`, `.xi__row` and `top/middle/lower/bowlers/squad`; the "All XI"
+  chip still means the eleven, with the squad behind its own chip.
+- **Fonts** — JetBrains Mono, Michroma and Plus Jakarta Sans (plus ELITE's Cormorant
+  Garamond) are self-hosted in `assets/fonts/` as the same woff2 files Google served,
+  with the OFL 1.1 text in `assets/fonts/OFL.txt`. The two `preconnect` hints and the
+  `fonts.googleapis.com` stylesheet are gone from all twelve pages; the site now makes
+  **zero third-party requests**. `privacy.html` says so instead of promising it later.
+- **Promotion copy** — "midfield review" on `index.html` and the charter's promotion
+  table now read "middle-order", matching the new metaphor.
+
+### Not changed, and why
+
+- **Channel names** stay unpublished. The five programme names are still internal
+  until someone rules them public.
+- **The join page** stays as it is: the tiers already live on the index, and a second
+  copy would drift until the thresholds are ratified.
+- **The form** still has no endpoint. GitHub Pages cannot run MongoDB or hold a
+  credential, so the clipboard handoff and the email link remain the honest path.
+- **Named seats** are still open. Every card reads "Seat open · steward to be
+  confirmed", because `members.html` publishes the standard that a name appears only
+  with that person's own line of consent. Roles changed layout; names did not appear.
+
+### Verified
+
+- axe (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`): 0 violations on
+  `about.html` and the charter after the rebuild; 0 horizontal overflow at 390 and 1280.
+- Fonts: 0 requests to `fonts.googleapis.com` or `fonts.gstatic.com` on all twelve
+  routes; `document.fonts` confirms Michroma, Plus Jakarta Sans, JetBrains Mono and
+  Cormorant Garamond loading from `assets/fonts/`.
+
 ## 2026-11-28 — Owner decisions executed: contact, partners, legal drafts
 
 The six decisions the audit was waiting on, applied to the site.

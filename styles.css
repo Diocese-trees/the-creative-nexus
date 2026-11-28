@@ -864,32 +864,48 @@ button { font: inherit; }
 @media (max-width: 700px) { .band { min-height: 460px; } }
 
 /* --------------------------------------------------------------------------
-   Pitch (4-3-3)
+   The XI — a batting order, not a formation
    -------------------------------------------------------------------------- */
 
-.pitch {
+.xi {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 30px;
   padding: 26px;
   background: var(--slate-tint);
   border: 1px solid var(--rule);
 }
 
-.pitch__line { display: grid; gap: 18px; }
-.pitch__line--forward,
-.pitch__line--midfield {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(78%, 760px);
-  margin-inline: auto;
+.xi__row { display: grid; gap: 14px; }
+.xi__row + .xi__row { border-top: 1px dashed var(--rule); padding-top: 24px; }
+
+.xi__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
 }
-.pitch__line--defense { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.pitch__line--gk { grid-template-columns: minmax(180px, 22%); margin-inline: auto; }
-.pitch__line--bench {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-top: 1px dashed var(--rule);
-  padding-top: 20px;
+.xi__label span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
 }
+
+.xi__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 330px));
+  justify-content: center;
+  gap: 18px;
+  align-items: start;
+}
+.xi__row--lower .xi__cards { grid-template-columns: repeat(2, minmax(0, 330px)); }
+.xi__row[hidden] { display: none; }
 
 .player {
   background: var(--white);
@@ -912,6 +928,17 @@ button { font: inherit; }
   color: rgba(19, 41, 75, 0.55);
   background: var(--white);
 }
+.player__no {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 6px;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
 .player__meta { padding: 12px; }
 .player__pos {
   font-family: var(--font-display);
@@ -931,25 +958,20 @@ button { font: inherit; }
 
 .player[hidden] { display: none; }
 
-@media (max-width: 980px) {
-  .pitch__line--forward,
-  .pitch__line--midfield,
-  .pitch__line--defense,
-  .pitch__line--bench {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-  }
-  .pitch__line--gk { grid-template-columns: minmax(0, 44%); }
+.section__note {
+  margin: 10px 0 22px;
+  max-width: 72ch;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+.section__note a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .xi__row .xi__cards { grid-template-columns: repeat(2, minmax(0, 330px)); }
 }
 @media (max-width: 520px) {
-  .pitch__line--forward,
-  .pitch__line--midfield,
-  .pitch__line--defense,
-  .pitch__line--bench,
-  .pitch__line--gk {
-    grid-template-columns: 1fr;
-    width: 100%;
-  }
+  .xi { padding: 18px; }
+  .xi__row .xi__cards { grid-template-columns: minmax(0, 1fr); }
 }
 
 .escalation {

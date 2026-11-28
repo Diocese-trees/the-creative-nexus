@@ -137,7 +137,7 @@
 
   /* ---------------------------------------------------------------------
      4. Filter chips: [data-filter-group] buttons filtering [data-line] items
-        "All XI" means the starting eleven — the bench stays separate.
+        "All XI" means the starting eleven — the squad beyond it stays separate.
      --------------------------------------------------------------------- */
   const motions = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
@@ -158,9 +158,14 @@
       let shown = 0;
       for (const item of items) {
         const line = item.getAttribute('data-line');
-        const visible = filter === 'all' ? line !== 'bench' : line === filter;
+        const visible = filter === 'all' ? line !== 'squad' : line === filter;
         item.hidden = !visible;
         if (visible) shown += 1;
+      }
+      // A band with nothing visible is noise: hide the whole row, label included.
+      for (const row of list.querySelectorAll('.xi__row')) {
+        const cards = [...row.querySelectorAll('.player')];
+        row.hidden = cards.length > 0 && cards.every((card) => card.hidden);
       }
       if (announce) status.textContent = `Showing ${shown} of ${items.length} positions.`;
     };

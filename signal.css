@@ -494,27 +494,19 @@
      7. Container queries — components adapt to their box, not the viewport
      ------------------------------------------------------------------------ */
 
-  .pitch {
+  .xi {
     container-type: inline-size;
-    container-name: pitch;
+    container-name: xi;
   }
 
-  @container pitch (max-width: 780px) {
-    .pitch__line--defense { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pitch__line--bench { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @container xi (max-width: 780px) {
+    .xi__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  @container pitch (max-width: 520px) {
-    .pitch__line--forward,
-    .pitch__line--midfield,
-    .pitch__line--defense,
-    .pitch__line--bench {
-      grid-template-columns: 1fr;
-      width: 100%;
-    }
-    .pitch__line--gk { grid-template-columns: minmax(0, 1fr); }
-    /* One card per row: a wide portrait crop keeps the wall from becoming
-       an eleven-screen scroll on a phone. */
+  @container xi (max-width: 520px) {
+    .xi__cards { grid-template-columns: 1fr; }
+    /* One card per row: a square crop keeps the XI from becoming an
+       eleven-screen scroll on a phone. */
     .player__photo--plate { aspect-ratio: 1 / 1; }
   }
 
