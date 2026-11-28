@@ -71,6 +71,10 @@ layer wins on purpose, so the base design stays intact and reversible.
 
 ![Home in dark mode](assets/screens/home-dark.png)
 
+**ELITE in dark mode** — the sub-brand's own Teal Tether field is kept in both themes:
+
+![ELITE in dark mode](assets/screens/elite-dark.png)
+
 **Phone layout** — the hero reflows to rail card → plate → statement → action:
 
 <img src="assets/screens/mobile-home.png" alt="Home page on a 390px phone" width="330">
@@ -200,8 +204,10 @@ in `elite.css`, scoped to `body.elite`, so no other page inherits the sub-brand.
 
 Gold stays under 5% of the surface and never sets small text on a light ground: on
 alabaster the page uses the derived `--elite-gold-ink` (`#7A5E22`), and the teal band
-uses alabaster ink. The kit's silhouetted wordmark is not redrawn — the cover uses a
-typographic E monogram and a Cormorant wordmark, and says so in the caption.
+uses alabaster ink. The wordmark and the E monogram on the page are the kit's own
+artwork, keyed off its teal ground so they sit on the brand field at any width
+(`assets/elite/`), not letterforms retyped in a web font. The kit's clear-space rule
+(X = cap height) and its 62% circular-avatar safe zone are applied in CSS.
 
 ---
 

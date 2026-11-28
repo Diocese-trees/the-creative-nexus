@@ -53,8 +53,9 @@ html[data-theme="dark"] body.elite {
   align-items: center;
 }
 @media (max-width: 900px) {
-  .elite-hero__grid { grid-template-columns: 1fr; gap: 36px; }
+  .elite-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
 }
+.elite-hero__grid > * { min-width: 0; }
 
 .elite-kicker {
   display: inline-flex;
@@ -73,14 +74,13 @@ html[data-theme="dark"] body.elite {
   background: var(--elite-gold);
 }
 
-.elite-wordmark {
-  font-family: var(--elite-display);
-  font-weight: 600;
-  font-size: clamp(3.4rem, 10vw, 6rem);
-  line-height: 0.9;
-  letter-spacing: 0.07em;
-  color: var(--elite-gold);
-  margin: 16px 0 8px;
+/* The wordmark is the kit's own artwork, keyed off its teal ground so it can
+   sit on the brand field at any width. Never retyped, never recoloured. */
+.elite-wordmark { margin: 18px 0 10px; }
+.elite-wordmark img {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
 }
 
 .elite-tagline {
@@ -102,11 +102,13 @@ html[data-theme="dark"] body.elite {
 
 .elite-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.elite-mono { display: grid; justify-items: center; gap: 14px; }
+.elite-mono { display: grid; justify-items: center; align-content: start; gap: 14px; }
 .elite-mono__disc {
   position: relative;
   width: min(320px, 70vw);
+  height: min(320px, 70vw);
   aspect-ratio: 1;
+  flex: none;
   border-radius: 50%;
   background: var(--elite-teal-deep);
   border: 1px solid rgba(200, 155, 60, 0.55);
@@ -121,11 +123,9 @@ html[data-theme="dark"] body.elite {
   border-radius: 50%;
 }
 .elite-mono__e {
-  font-family: var(--elite-display);
-  font-weight: 700;
-  font-size: clamp(6rem, 18vw, 8.6rem);
-  line-height: 1;
-  color: var(--elite-gold);
+  display: block;
+  width: 40%;
+  height: auto;
 }
 .elite-mono__cap {
   max-width: 34ch;
@@ -162,6 +162,8 @@ html[data-theme="dark"] body.elite {
   line-height: 1;
   color: var(--elite-gold);
 }
+/* The kit's letterform split: gold E/L/T/E, off-white I */
+.elite-letter--i b { color: var(--elite-alabaster); }
 .elite-letter span {
   display: block;
   margin-top: 8px;
@@ -369,5 +371,6 @@ body.elite .partner--slot { background: #0B1622; }
 @media print {
   body.elite { background: #FFFFFF; color: #111318; }
   .elite-hero, .elite-apply { background: #FFFFFF; color: #111318; }
-  .elite-wordmark, .elite-letter b { color: #7A5E22; }
+  .elite-letter b { color: #7A5E22; }
+  .elite-letter--i b { color: #1E4E5F; }
 }

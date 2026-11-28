@@ -134,10 +134,12 @@ components live in `elite.css`, every rule scoped to `body.elite`:
 Type: Cormorant Garamond 600 for display, Plus Jakarta Sans for body (the kit's Option
 F1). Labels stay in the site mono face so the sub-brand still reads as part of TCN.
 
-Rules: gold under 5% of surface; never small gold text on a light ground; the
-silhouetted wordmark is not redrawn (the cover uses an E monogram plus a Cormorant
-wordmark, captioned). Buttons are scoped (`.btn--elite`, `.btn--elite-outline`) so no
-other page can inherit them.
+Rules: gold under 5% of surface; never small gold text on a light ground. The
+wordmark and E monogram are the kit's own artwork (`assets/elite/`), keyed off the Teal
+Tether ground so they can sit on the brand field without a visible rectangle — never
+retyped in a web font, never recoloured, never given a shadow. Clear space X equals the
+cap height; the monogram sits inside the 62% circular-avatar safe zone. Buttons are
+scoped (`.btn--elite`, `.btn--elite-outline`) so no other page can inherit them.
 
 ## Accessibility baseline
 

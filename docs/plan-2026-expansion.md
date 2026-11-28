@@ -27,8 +27,9 @@ static files, no build step, governance charter untouched.
   personality and the "never" list, the Bulleh Shah line.
 - Gold under 5% of surface; alabaster leads; teal and obsidian anchor panels.
 - Scoped in `elite.css` so no other page inherits the sub-brand.
-- No silhouette wordmark is redrawn; the cover uses a typographic E monogram
-  plate and the wordmark set in Cormorant, labelled as such.
+- The kit's own wordmark and E monogram are used as supplied (keyed off their
+  Teal Tether ground), never retyped or recoloured; clear space and the 62%
+  avatar safe zone are enforced in CSS.
 
 ## 3. Synapse becomes Wall of Symbiosis + Social Impact
 

@@ -3,6 +3,29 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-11-28 — ELITE page uses the kit's own artwork
+
+Replaced the typographic stand-ins on `elite.html` with the marks supplied in the
+ELITE Brand Kit 2026, and set the kit's copy verbatim.
+
+### Changed
+
+- `assets/elite/wordmark-gold.png` — the primary wordmark from the kit (gold E/L/T/E,
+  off-white I, tailored silhouettes in the L, I and T stems), keyed off its Teal Tether
+  ground so it sits on the brand field without a visible rectangle. Never retyped,
+  recoloured or shadowed.
+- `assets/elite/monogram-gold.png` — the kit's E monogram, held inside the 62% circular
+  avatar safe zone on the hero figure; clear space X equals the cap height.
+- `elite.css` — wordmark and monogram are sized as images (no web-font substitute);
+  the five-letters band now uses the kit's letterform split (gold E/L/T/E, off-white I);
+  the hero grid uses `minmax(0, 1fr)` so the hero keeps its gutter at 320–390px.
+- `elite.html` — philosophy, mission, vision and the "money is secondary" line now match
+  the kit word for word (no paraphrase, no added clause). The hero figure caption names
+  the safe zone instead of apologising for a redrawn mark.
+- `README.md`, `docs/design-system.md`, `docs/plan-2026-expansion.md` — document that the
+  supplied artwork is used as-is.
+- `assets/screens/elite-hero.png` refreshed; `assets/screens/elite-dark.png` added.
+
 ## 2026-11-27 — Dark mode, four new pages, ELITE kit & contact form
 
 Executed the approved [2026 expansion plan](docs/plan-2026-expansion.md): a full dark
