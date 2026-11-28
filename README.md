@@ -55,7 +55,7 @@ layer wins on purpose, so the base design stays intact and reversible.
 
 ## Screenshots
 
-*Captured from the live site at 1440×900 (desktop) and 390×844 (phone).*
+*Captured from the live site at 1280×800 (desktop) and 390×844 (phone).*
 
 | Synapse | Elite |
 | --- | --- |
@@ -87,7 +87,7 @@ layer wins on purpose, so the base design stays intact and reversible.
 | --- | --- | --- |
 | `index.html` | **Home** | Hero, the operational matrix (what / who / where-when), membership tiers, resources, join call-to-action. |
 | `synapse.html` | **Synapse** | The Wall of Symbiosis (six spotlights), a Social Impact section with audited-only counters, the Nine Philosophies with a sticky portrait, and “why community”. |
-| `elite.html` | **Elite** | Built on the ELITE brand kit: the E monogram, the five letters, mission and vision, seven virtues, four track windows, the apply band. |
+| `elite.html` | **Elite** | A sub-site on the ELITE brand kit, in executive order: the wordmark cover, the five letters, the essence, the three brackets (what / when / who), seven virtues and five prohibitions, and the contact desk. |
 | `events.html` | **Events** | Four programme formats, a calendar that stays empty until dates are locked, and the “host a room” terms. |
 | `partners.html` | **Partners** | Eight confirmed-partner slots (all pending signature), five future-partner categories, and what a partnership does and does not buy. |
 | `members.html` | **Members** | “Made possible by” — a consent-first wall of 24 numbered portrait seats, empty until a photo and a consent line arrive. |
@@ -120,7 +120,7 @@ There is no dependency install, no bundler and no environment file.
 the-creative-nexus/
 ├── index.html            Home
 ├── synapse.html          Synapse — symbiosis + social impact
-├── elite.html            Elite — on the ELITE brand kit
+├── elite.html            Elite — an executive sub-site on the ELITE kit
 ├── events.html           Events — formats and an honest empty calendar
 ├── partners.html         Partners and future partners
 ├── members.html          “Made possible by” — consented member wall
@@ -196,17 +196,29 @@ The state is re-checked with axe in both themes, not just in light.
 
 ## The ELITE sub-brand
 
-`elite.html` is the one page that does not use the TCN palette. It follows the
-**ELITE brand kit**: Teal Tether `#1E4E5F`, Sovereign Gold `#C89B3C`, Alabaster
+`elite.html` is the one page that does not use the TCN palette, and it runs as a
+**separate site embedded in this one**: its own bar (wordmark, section nav, theme
+toggle) and its own footer, with a single `TCN ↗` link back to the network. It follows
+the **ELITE brand kit**: Teal Tether `#1E4E5F`, Sovereign Gold `#C89B3C`, Alabaster
 `#F6F4EF`, Obsidian `#111318`, Slate Resolve `#4A5568`, plus Cormorant Garamond for
 display and Plus Jakarta Sans for body (the kit's Option F1 pairing). All of it lives
-in `elite.css`, scoped to `body.elite`, so no other page inherits the sub-brand.
+in `elite.css`, scoped to `body.elite` behind `--e-*` tokens, so no other page inherits
+the sub-brand.
+
+The page is ordered like a board paper, not a campaign: cover, the five letters
+(Empower / Longevity / Intention / Tether / Encourage), the essence with the kit's
+Bulleh Shah line, **the three brackets — what, when, who — in that order**, the pull
+quote, the standard (seven virtues plus the kit's five prohibitions) and a contact desk
+that closes the page. The brackets carry detail rows instead of slogans; the contact
+desk lists real channels only, leaves the inbox as `TBD`, says what to send, and hands
+off to the main form with `contact.html?topic=elite`.
 
 Gold stays under 5% of the surface and never sets small text on a light ground: on
-alabaster the page uses the derived `--elite-gold-ink` (`#7A5E22`), and the teal band
-uses alabaster ink. The wordmark and the E monogram on the page are the kit's own
-artwork, keyed off its teal ground so they sit on the brand field at any width
-(`assets/elite/`), not letterforms retyped in a web font. The kit's clear-space rule
+alabaster the page uses the derived `--e-gold-ink` (`#7A5E22`), and the teal fields use
+alabaster ink. The wordmark and the E monogram on the page are the kit's own artwork,
+keyed off its teal ground so they sit on the brand field at any width
+(`assets/elite/`), with Obsidian single-ink variants for light surfaces and gold
+variants for dark — not letterforms retyped in a web font. The kit's clear-space rule
 (X = cap height) and its 62% circular-avatar safe zone are applied in CSS.
 
 ---

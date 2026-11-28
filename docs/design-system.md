@@ -118,28 +118,39 @@ Rules:
 
 ## The ELITE sub-brand
 
-`elite.html` is the exception, and it is deliberately isolated. Its palette, type and
-components live in `elite.css`, every rule scoped to `body.elite`:
+`elite.html` is the exception, and it is deliberately isolated. It runs as a sub-site
+with its own bar (`.ebar`) and footer (`.efoot`) — wordmark, section nav, theme toggle,
+one `TCN ↗` link home — so its chrome never reads as the network's. Its palette, type
+and components live in `elite.css`, every rule scoped to `body.elite` behind `--e-*`
+tokens:
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| `--elite-teal` | `#1E4E5F` | Teal Tether — hero and apply band |
-| `--elite-teal-deep` | `#173F4D` | Hover / deeper panels |
-| `--elite-gold` | `#C89B3C` | Sovereign Gold — rules, monogram, large display |
-| `--elite-gold-ink` | `#7A5E22` | Gold **text on light**, 5.3:1 |
-| `--elite-alabaster` | `#F6F4EF` | Light surface |
-| `--elite-obsidian` | `#111318` | The five-letters band |
-| `--elite-body` | `#4A5568` | Slate Resolve — body copy |
+| `--e-teal` | `#1E4E5F` | Teal Tether — cover, contact desk |
+| `--e-teal-deep` | `#173F4D` | Hover / deeper panels |
+| `--e-gold` | `#C89B3C` | Sovereign Gold — rules, monogram, large display |
+| `--e-gold-ink` | `#7A5E22` | Gold **text on light**, 5.3:1 (dark: `#E9C77E`) |
+| `--e-alabaster` | `#F6F4EF` | Light surface |
+| `--e-obsidian` | `#111318` | The five-letters strip and the standard section |
+| `--e-muted` | `#4A5568` | Slate Resolve — body copy |
 
 Type: Cormorant Garamond 600 for display, Plus Jakarta Sans for body (the kit's Option
 F1). Labels stay in the site mono face so the sub-brand still reads as part of TCN.
 
+The page is ordered as `.e-cover` → `.e-letters` → `.e-essence` → `.e-brackets`
+(`#what`, `#when`, `#who`) → `.e-pull` → `.e-standard` → `.e-contact` → `.efoot`. The
+three brackets share one grid on wide screens and stack below 980px; the section nav
+only marks a link current when exactly one target is in view, so side-by-side brackets
+never claim the highlight.
+
 Rules: gold under 5% of surface; never small gold text on a light ground. The
 wordmark and E monogram are the kit's own artwork (`assets/elite/`), keyed off the Teal
 Tether ground so they can sit on the brand field without a visible rectangle — never
-retyped in a web font, never recoloured, never given a shadow. Clear space X equals the
-cap height; the monogram sits inside the 62% circular-avatar safe zone. Buttons are
-scoped (`.btn--elite`, `.btn--elite-outline`) so no other page can inherit them.
+retyped in a web font, never recoloured, never given a shadow. Two single-ink variants
+exist for chrome: Obsidian for light surfaces, gold for dark (`wordmark-obsidian.png`,
+`monogram-obsidian.png`). Clear space X equals the cap height; the monogram sits inside
+the 62% circular-avatar safe zone. Buttons are scoped (`.btn--elite`,
+`.btn--elite-outline`, `.btn--elite-ink`) so no other page can inherit them.
 
 ## Accessibility baseline
 

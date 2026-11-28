@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELITE by TCN — Transmorphing Minds into Self</title>
-  <meta name="description" content="ELITE by The Creative Nexus: a circle of thinkers, doers, leaders, workers and innovators. Service, empathy and connection, led with example. Applications through TCN channels." />
+  <meta name="description" content="ELITE is an executive circle inside The Creative Nexus: what it is, when it opens, who it is for, and how to reach the desk. Karachi, Pakistan." />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#13294B" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0B1622" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D1014" media="(prefers-color-scheme: dark)" />
   <script>
     /* Set the colour theme before first paint. With no stored choice, follow the OS. */
     (() => {
@@ -25,14 +25,14 @@
   <meta property="og:locale" content="en_PK" />
   <meta property="og:url" content="https://diocese-trees.github.io/the-creative-nexus/elite.html" />
   <meta property="og:title" content="ELITE by TCN — Transmorphing Minds into Self" />
-  <meta property="og:description" content="The advanced track inside The Creative Nexus: mentorship, real briefs, verified work and showcase priority." />
+  <meta property="og:description" content="An executive circle inside The Creative Nexus — what, when and who, in that order. Karachi, Pakistan." />
   <meta property="og:image" content="https://diocese-trees.github.io/the-creative-nexus/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="The Creative Nexus — Where Creativity Is Possible" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ELITE by TCN — Transmorphing Minds into Self" />
-  <meta name="twitter:description" content="The advanced track inside The Creative Nexus: mentorship, real briefs, verified work and showcase priority." />
+  <meta name="twitter:description" content="An executive circle inside The Creative Nexus — what, when and who, in that order. Karachi, Pakistan." />
   <meta name="twitter:image" content="https://diocese-trees.github.io/the-creative-nexus/assets/og-image.png" />
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -137,133 +137,181 @@
     </symbol>
   </svg>
 
-  <header class="menubar">
-    <div class="menubar__inner">
-      <a class="menubar__logo" href="index.html" aria-label="The Creative Nexus — home">
-        <svg viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus"><use href="#tcn-logo-secondary" /></svg>
+  <!-- ELITE sub-site bar — its own chrome, one link back to The Creative Nexus -->
+  <header class="ebar">
+    <div class="ebar__inner">
+      <a class="ebar__brand" href="elite.html" aria-label="ELITE — home">
+        <img class="ebar__word--light" src="assets/elite/wordmark-obsidian.png" alt="ELITE" width="932" height="360" />
+        <img class="ebar__word--dark" src="assets/elite/wordmark-gold.png" alt="ELITE" width="932" height="360" />
       </a>
-      <button class="menubar__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">&#x2630;</button>
-      <nav class="menubar__nav" id="site-nav" aria-label="Primary">
-        <a class="menubar__link" href="index.html">Home</a>
-        <a class="menubar__link" href="synapse.html">Synapse</a>
-        <a class="menubar__link" href="elite.html">Elite</a>
-        <a class="menubar__link" href="events.html">Events</a>
-        <a class="menubar__link" href="partners.html">Partners</a>
-        <a class="menubar__link" href="members.html">Members</a>
-        <a class="menubar__link" href="about.html">About</a>
-        <a class="menubar__link" href="contact.html">Contact</a>
-        <a class="menubar__link" href="governance/">Governance</a>
+      <nav class="ebar__nav" id="site-nav" aria-label="ELITE sections">
+        <a class="ebar__link" href="#what">What</a>
+        <a class="ebar__link" href="#when">When</a>
+        <a class="ebar__link" href="#who">Who</a>
+        <a class="ebar__link" href="#contact">Contact</a>
       </nav>
-      <button class="themetoggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
-        <svg class="themetoggle__icon themetoggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4.2" />
-          <path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" />
-        </svg>
-        <svg class="themetoggle__icon themetoggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" />
-        </svg>
-      </button>
+      <div class="ebar__tools">
+        <a class="ebar__tcn" href="index.html">TCN
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg>
+        </a>
+        <button class="themetoggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="themetoggle__icon themetoggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" />
+          </svg>
+          <svg class="themetoggle__icon themetoggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" />
+          </svg>
+        </button>
+        <button class="menubar__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open the ELITE menu">&#x2630;</button>
+      </div>
     </div>
   </header>
 
   <main id="main">
 
     <!-- ================= COVER ================= -->
-    <section class="elite-hero" aria-label="ELITE — Transmorphing Minds into Self">
-      <div class="wrap elite-hero__grid">
+    <section class="e-cover" aria-labelledby="elite-title">
+      <div class="wrap e-cover__grid">
         <div>
-          <span class="elite-kicker">03 / ELITE</span>
-          <h1 class="elite-wordmark">
-            <img src="assets/elite/wordmark-gold.png" alt="ELITE" width="932" height="360" decoding="async" />
+          <span class="e-label e-label--onTeal">ELITE &mdash; executive circle</span>
+          <h1 class="e-wordmark" id="elite-title">
+            <img src="assets/elite/wordmark-gold.png" alt="ELITE" width="932" height="360" fetchpriority="high" decoding="async" />
           </h1>
-          <p class="elite-tagline">Transmorphing Minds into Self</p>
-          <p class="elite-lede">A circle of thinkers, doers, leaders, workers and innovators focused on becoming a support system and driving change by leading with example.</p>
-          <div class="elite-actions">
-            <a class="btn btn--elite" href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">Apply via Instagram</a>
-            <a class="btn btn--elite-outline" href="#track">The track</a>
+          <p class="e-tagline">Transmorphing Minds into Self</p>
+          <p class="e-lede">An executive circle inside The Creative Nexus: thinkers, doers, leaders, workers and innovators, becoming a support system that drives change by leading with example.</p>
+          <div class="e-actions">
+            <a class="btn btn--elite" href="#contact">Request an invitation</a>
+            <a class="btn btn--elite-outline" href="#what">The three brackets</a>
           </div>
         </div>
-        <figure class="elite-mono">
-          <div class="elite-mono__disc">
-            <img class="elite-mono__e" src="assets/elite/monogram-gold.png" alt="ELITE E monogram" width="509" height="752" decoding="async" />
-          </div>
-          <figcaption class="elite-mono__cap">E monogram · Sovereign Gold on Teal Tether · kept inside the 62% circular-avatar safe zone. Clear space X equals the cap height of ELITE.</figcaption>
-        </figure>
+        <div class="e-glance" role="group" aria-label="ELITE at a glance">
+          <img class="e-glance__mark" src="assets/elite/monogram-gold.png" alt="" width="509" height="752" decoding="async" />
+          <dl>
+            <div class="e-glance__row"><dt>Based</dt><dd>Karachi, Pakistan &mdash; national reach</dd></div>
+            <div class="e-glance__row"><dt>Access</dt><dd>Application or referral; by invitation</dd></div>
+            <div class="e-glance__row"><dt>Cohort</dt><dd>Dates TBD &mdash; published when locked</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
     <!-- ================= FIVE LETTERS ================= -->
-    <section class="elite-letters" aria-label="The five letters of ELITE">
-      <div class="wrap elite-letters__grid">
-        <div class="elite-letter"><b>E</b><span>Empower</span></div>
-        <div class="elite-letter"><b>L</b><span>Longevity</span></div>
-        <div class="elite-letter elite-letter--i"><b>I</b><span>Intention</span></div>
-        <div class="elite-letter"><b>T</b><span>Tether</span></div>
-        <div class="elite-letter"><b>E</b><span>Encourage</span></div>
+    <section class="e-letters" aria-label="The five letters of ELITE">
+      <div class="wrap e-letters__grid">
+        <div class="e-letter"><b>E</b><span>Empower</span></div>
+        <div class="e-letter"><b>L</b><span>Longevity</span></div>
+        <div class="e-letter e-letter--i"><b>I</b><span>Intention</span></div>
+        <div class="e-letter"><b>T</b><span>Tether</span></div>
+        <div class="e-letter"><b>E</b><span>Encourage</span></div>
       </div>
     </section>
 
-    <!-- ================= PHILOSOPHY ================= -->
-    <section class="elite-section" id="philosophy">
-      <div class="wrap elite-split">
+    <!-- ================= ESSENCE ================= -->
+    <section class="e-essence" aria-labelledby="essence-h">
+      <div class="wrap e-essence__grid">
         <div>
-          <span class="elite-eyebrow">01 — Philosophy</span>
-          <h2 class="elite-h2">Self-actualization is not a privilege</h2>
-          <p class="elite-p elite-p--lead">The thought that self-actualization is a myth, or the property of only a few, is a lie. You&rsquo;re not just a mind. You&rsquo;re a self with an EGO, but that EGO knows when Service, Empathy, and Connection need to drive the body in one direction.</p>
+          <span class="e-label">01 &mdash; Essence</span>
+          <h2 class="e-h2" id="essence-h">Self-actualization is not a privilege</h2>
+          <p class="e-p">The thought that self-actualization is a myth, or the property of only a few, is a lie. You&rsquo;re not just a mind. You&rsquo;re a self with an EGO, but that EGO knows when Service, Empathy, and Connection need to drive the body in one direction.</p>
+          <blockquote class="e-quote">&ldquo;First reform yourself, then try to reform the world.&rdquo;<cite>Bulleh Shah</cite></blockquote>
         </div>
-        <blockquote class="elite-quote">
-          <p>&ldquo;First reform yourself, then try to reform the world.&rdquo;</p>
-          <cite>Bulleh Shah</cite>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- ================= MISSION ================= -->
-    <section class="elite-section elite-section--panel" id="mission">
-      <div class="wrap">
-        <span class="elite-eyebrow">02 — Mission &amp; vision</span>
-        <h2 class="elite-h2">Money is secondary, networking is first.</h2>
-        <div class="elite-split">
-          <div>
-            <p class="elite-p"><strong>Mission.</strong> To give entitlement to the words gratitude, service, and brotherhood beyond borders, barriers, and goals.</p>
+        <dl>
+          <div class="e-tenet">
+            <dt>Mission</dt>
+            <dd>To give entitlement to the words gratitude, service, and brotherhood beyond borders, barriers, and goals.</dd>
           </div>
-          <div>
-            <p class="elite-p"><strong>Vision.</strong> To create a bond that is ready to take on challenges with industry-defying feats, one challenge, one idea at a time.</p>
+          <div class="e-tenet">
+            <dt>Vision</dt>
+            <dd>To create a bond that is ready to take on challenges with industry-defying feats, one challenge, one idea at a time.</dd>
           </div>
-        </div>
-        <p class="elite-p">Because when the modern economy comes to a crash after singularity, one must have the raw talent to back it up.</p>
+        </dl>
       </div>
     </section>
 
-    <!-- ================= VIRTUES ================= -->
-    <section class="elite-section" id="virtues">
+    <!-- ================= THE THREE BRACKETS ================= -->
+    <section class="e-brackets" aria-labelledby="brackets-h">
       <div class="wrap">
-        <span class="elite-eyebrow">03 — Virtues</span>
-        <h2 class="elite-h2">Seven things held to</h2>
-        <div class="elite-virtues">
-            <div class="elite-virtue"><b>01</b><span>Service</span></div>
-            <div class="elite-virtue"><b>02</b><span>Determination</span></div>
-            <div class="elite-virtue"><b>03</b><span>Smart Work</span></div>
-            <div class="elite-virtue"><b>04</b><span>Empathy</span></div>
-            <div class="elite-virtue"><b>05</b><span>Commitment</span></div>
-            <div class="elite-virtue"><b>06</b><span>Love</span></div>
-            <div class="elite-virtue"><b>07</b><span>Purpose</span></div>
+        <div class="e-brackets__head">
+          <div>
+            <span class="e-label">02 &mdash; The brackets</span>
+            <h2 class="e-h2" id="brackets-h">What, when, who &mdash; in that order</h2>
+          </div>
+          <p class="e-p e-p--tight">Three questions decide whether a circle is worth joining. Each bracket is deliberately short: what it is, when it opens, who it is for.</p>
+        </div>
+
+        <div class="e-bracket-grid">
+          <article class="e-bracket" id="what" aria-labelledby="what-h">
+            <div class="e-bracket__head">
+              <span class="e-bracket__n" aria-hidden="true">01</span>
+              <h3 class="e-bracket__t" id="what-h">What</h3>
+            </div>
+            <p class="e-bracket__lede">An executive circle for people who build &mdash; not a course, not a badge, not a paid promotion.</p>
+            <dl>
+              <div><dt>Inside</dt><dd>Four windows: Transmorph, Mentorship, Real briefs, Showcase.</dd></div>
+              <div><dt>Method</dt><dd>Peer review, live briefs, and a public stage for finished work.</dd></div>
+              <div><dt>Not</dt><dd>No certificate, no guaranteed placement, no paid promotion.</dd></div>
+            </dl>
+          </article>
+
+          <article class="e-bracket" id="when" aria-labelledby="when-h">
+            <div class="e-bracket__head">
+              <span class="e-bracket__n" aria-hidden="true">02</span>
+              <h3 class="e-bracket__t" id="when-h">When</h3>
+            </div>
+            <p class="e-bracket__lede">The desk reads applications year-round. A cohort opens only when the room is right.</p>
+            <dl>
+              <div><dt>Apply</dt><dd>Work, a short note, and what you want from the circle.</dd></div>
+              <div><dt>Review</dt><dd>Read first, then a conversation. No automated decision.</dd></div>
+              <div><dt>Dates</dt><dd>Cohort dates are TBD &mdash; published here when locked.</dd></div>
+            </dl>
+          </article>
+
+          <article class="e-bracket" id="who" aria-labelledby="who-h">
+            <div class="e-bracket__head">
+              <span class="e-bracket__n" aria-hidden="true">03</span>
+              <h3 class="e-bracket__t" id="who-h">Who</h3>
+            </div>
+            <p class="e-bracket__lede">Thinkers, doers, leaders, workers and innovators who can carry a standard in public.</p>
+            <dl>
+              <div><dt>Profile</dt><dd>Builders at any stage &mdash; founders, creatives, operators.</dd></div>
+              <div><dt>Evidence</dt><dd>Work you can show, and a reason to be reviewed.</dd></div>
+              <div><dt>Conduct</dt><dd>The virtues and the never list below apply to members too.</dd></div>
+            </dl>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= PERSONALITY ================= -->
-    <section class="elite-section elite-section--panel" id="code">
-      <div class="wrap elite-split">
+    <!-- ================= PULL QUOTE ================= -->
+    <section class="e-pull" aria-label="Position">
+      <div class="wrap">
+        <blockquote>Money is secondary, networking is first.</blockquote>
+        <p>Because when the modern economy comes to a crash after singularity, one must have the raw talent to back it up.</p>
+      </div>
+    </section>
+
+    <!-- ================= STANDARD ================= -->
+    <section class="e-standard" aria-labelledby="standard-h">
+      <div class="wrap e-standard__grid">
         <div>
-          <span class="elite-eyebrow">04 — Personality</span>
-          <h2 class="elite-h2">Disciplined, refined, authoritative, grounded</h2>
-          <p class="elite-p">The demeanour is quiet because the work is loud. No performance of status, no borrowed authority — standards held in public and applied to ourselves first.</p>
-          <p class="elite-p">The same discipline governs how ELITE looks. The kit&rsquo;s prohibitions are load-bearing, not decorative.</p>
+          <span class="e-label e-label--onObsidian">03 &mdash; The standard</span>
+          <h2 class="e-h2 e-h2--onObsidian" id="standard-h">Seven virtues, five prohibitions</h2>
+          <p class="e-p e-p--onObsidian">Disciplined, refined, authoritative, and grounded. The demeanour is quiet because the work is loud.</p>
+          <ol class="e-virtues">
+            <li><b>01</b>Service</li>
+            <li><b>02</b>Determination</li>
+            <li><b>03</b>Smart Work</li>
+            <li><b>04</b>Empathy</li>
+            <li><b>05</b>Commitment</li>
+            <li><b>06</b>Love</li>
+            <li><b>07</b>Purpose</li>
+          </ol>
         </div>
-        <div>
-          <span class="elite-eyebrow">The never list</span>
-          <ul class="elite-code">
+        <div class="e-standard__aside">
+          <h3 class="e-h3 e-h3--onObsidian">The never list</h3>
+          <p class="e-never__lead">The kit&rsquo;s five prohibitions &mdash; the rules everything published under this name keeps.</p>
+          <ul class="e-never">
             <li>No neon gradients.</li>
             <li>No drop shadows.</li>
             <li>No visual clutter.</li>
@@ -274,110 +322,78 @@
       </div>
     </section>
 
-    <!-- ================= TRACK ================= -->
-    <section class="elite-section" id="track">
-      <div class="wrap">
-        <span class="elite-eyebrow">05 — The track</span>
-        <h2 class="elite-h2">Four windows into the track</h2>
-        <p class="elite-p">Elite is where structure meets momentum. Each window compounds the last — identity, mentorship, real work and a stage to show it.</p>
-        <div class="elite-windows">
-          <article class="elite-window">
-            <b>01</b>
-            <h3>Transmorph</h3>
-            <p>Raw potential, rebuilt into a self-branded professional.</p>
-          </article>
-          <article class="elite-window">
-            <b>02</b>
-            <h3>Mentorship</h3>
-            <p>Mentors who co-lead sprints and hold the standards.</p>
-          </article>
-          <article class="elite-window">
-            <b>03</b>
-            <h3>Real briefs</h3>
-            <p>Live briefs with verifiable outcomes, not classroom exercises.</p>
-          </article>
-          <article class="elite-window">
-            <b>04</b>
-            <h3>Showcase</h3>
-            <p>A public stage for the work, with attribution on the record.</p>
-          </article>
+    <!-- ================= CONTACT ================= -->
+    <section class="e-contact" id="contact" aria-labelledby="contact-h">
+      <img class="e-contact__mark" src="assets/elite/monogram-gold.png" alt="" width="509" height="752" aria-hidden="true" />
+      <div class="wrap e-contact__grid">
+        <div>
+          <span class="e-label e-label--onTeal">04 &mdash; Contact</span>
+          <h2 class="e-h2 e-h2--onTeal" id="contact-h">The ELITE desk</h2>
+          <p class="e-p e-p--onTeal">One desk handles applications, referrals and partnership questions. Write with your work, not just your interest.</p>
+          <dl class="e-rows">
+            <div class="e-row">
+              <dt>Instagram</dt>
+              <dd><a href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">@tcncreativenexus</a><span>Direct message &mdash; the fastest route.</span></dd>
+            </div>
+            <div class="e-row">
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer">TCN showcase</a><span>Professional enquiries and press.</span></dd>
+            </div>
+            <div class="e-row">
+              <dt>Email</dt>
+              <dd>TBD &mdash; no inbox is published yet<span>Use the form or a direct message instead.</span></dd>
+            </div>
+            <div class="e-row">
+              <dt>Response</dt>
+              <dd>No response time is promised<span>A reply comes from the account you wrote to.</span></dd>
+            </div>
+          </dl>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= PARTNERS ================= -->
-    <section class="elite-section elite-section--panel" id="partners">
-      <div class="wrap">
-        <span class="elite-eyebrow">06 — Partners</span>
-        <h2 class="elite-h2">The wall of partnerships</h2>
-        <p class="elite-p">Partner marks render in single-colour lockups with clear space X — no clashing backgrounds, no shadows, no implied endorsement. No agreement is signed yet, so every tile says so.</p>
-        <div class="partners">
-          <div class="partner partner--slot"><svg class="partner__art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#plate-mark" /></svg><span class="partner__cap">Partner 01 · pending</span></div>
-          <div class="partner partner--slot"><svg class="partner__art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#plate-mark" /></svg><span class="partner__cap">Partner 02 · pending</span></div>
-          <div class="partner partner--slot"><svg class="partner__art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#plate-mark" /></svg><span class="partner__cap">Partner 03 · pending</span></div>
-          <div class="partner partner--slot"><svg class="partner__art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#plate-mark" /></svg><span class="partner__cap">Partner 04 · pending</span></div>
-          <div class="partner partner--slot"><svg class="partner__art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#plate-mark" /></svg><span class="partner__cap">Partner 05 · pending</span></div>
-          <div class="partner partner--slot"><svg class="partner__art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#plate-mark" /></svg><span class="partner__cap">Partner 06 · pending</span></div>
-          <div class="partner partner--slot"><svg class="partner__art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#plate-mark" /></svg><span class="partner__cap">Partner 07 · pending</span></div>
-          <div class="partner partner--slot"><svg class="partner__art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#plate-mark" /></svg><span class="partner__cap">Partner 08 · pending</span></div>
-        </div>
-        <p class="mono" style="margin-top:16px;">Monochrome lockups · clear space X · zero shadows</p>
-      </div>
-    </section>
-
-    <!-- ================= APPLY ================= -->
-    <section class="elite-apply" id="apply">
-      <div class="wrap">
-        <span class="elite-eyebrow">07 — Apply</span>
-        <h2 class="elite-h2">Build the version of you that ships</h2>
-        <p class="elite-p">ELITE is earned through verified work, not self-declaration. Applications run through our channels; intake windows are <span class="tbd">TBD</span>.</p>
-        <div class="elite-actions">
-          <a class="btn btn--elite" href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">Apply via Instagram</a>
-          <a class="btn btn--elite-outline" href="contact.html?topic=elite">Contact the team</a>
+        <div class="e-brief">
+          <h3>What to send</h3>
+          <ol>
+            <li>Name, city and one line on your discipline.</li>
+            <li>One link to finished work &mdash; not a moodboard.</li>
+            <li>What you want from the circle, in one sentence.</li>
+            <li>Whether you are applying or referring someone.</li>
+          </ol>
+          <a class="btn btn--elite" href="contact.html?topic=elite">Open the contact form</a>
+          <p class="e-brief__note">The form prepares your message and copies it; this site does not send mail yet. Nothing is stored on a server.</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="sitefoot">
+  <footer class="efoot">
     <div class="wrap">
-      <div class="sitefoot__grid">
-        <div class="sitefoot__brand">
-          <svg viewBox="0 0 600 185" role="img" aria-label="TCN — The Creative Nexus"><use href="#tcn-logo-secondary" /></svg>
-          <p>A creative, branding and networking ecosystem in Karachi, built on one belief: talented people don't lack talent — they lack visibility.</p>
-          <p class="sitefoot__theme">Colour theme follows your system until you choose otherwise.</p>
+      <div class="efoot__grid">
+        <div class="efoot__brand">
+          <img src="assets/elite/monogram-gold.png" alt="" width="509" height="752" />
+          <p><strong>ELITE</strong> is a track of The Creative Nexus &mdash; a creative, branding and networking ecosystem in Karachi, Pakistan.</p>
         </div>
         <div>
-          <h3>Explore</h3>
+          <h3>The network</h3>
           <ul>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html">The Creative Nexus</a></li>
             <li><a href="synapse.html">Synapse</a></li>
-            <li><a href="elite.html">Elite</a></li>
-            <li><a href="events.html">Events</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Network</h3>
-          <ul>
             <li><a href="members.html">Members</a></li>
-            <li><a href="partners.html">Partners</a></li>
-            <li><a href="about.html">About us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Connect</h3>
-          <ul>
-            <li><a href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="governance/">Governance charter</a></li>
           </ul>
         </div>
+        <div>
+          <h3>This page</h3>
+          <ul>
+            <li><a href="#what">What</a></li>
+            <li><a href="#when">When</a></li>
+            <li><a href="#who">Who</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="sitefoot__base">
-        <span>© <span data-year>2026</span> The Creative Nexus — Karachi, Pakistan</span>
-        <span>Create together · Build identity · Connect people</span>
+      <div class="efoot__base">
+        <span>&copy; <span data-year>2026</span> The Creative Nexus &mdash; Karachi</span>
+        <span>Create together &middot; Build identity &middot; Connect people</span>
       </div>
     </div>
   </footer>

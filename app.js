@@ -66,6 +66,39 @@
   }
 
   /* ---------------------------------------------------------------------
+     2b. Section nav — mark the section currently in view (ELITE sub-site)
+     --------------------------------------------------------------------- */
+  const sectionLinks = [...document.querySelectorAll('.ebar__link[href^="#"]')];
+
+  if (sectionLinks.length && 'IntersectionObserver' in window) {
+    const mark = (id) => {
+      for (const link of sectionLinks) {
+        if (id && link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    };
+
+    // The three brackets sit side by side on wide screens, so more than one
+    // section can be in view at once. Only mark a link when exactly one is.
+    const visible = new Set();
+    const spy = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        mark(visible.size === 1 ? [...visible][0] : null);
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+    );
+
+    for (const link of sectionLinks) {
+      const section = document.getElementById(link.getAttribute('href').slice(1));
+      if (section) spy.observe(section);
+    }
+  }
+
+  /* ---------------------------------------------------------------------
      3. Tab groups: [data-tabs] > [role="tab"] + [role="tabpanel"]
      --------------------------------------------------------------------- */
   for (const group of document.querySelectorAll('[data-tabs]')) {

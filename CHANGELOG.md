@@ -3,6 +3,39 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-11-28 — ELITE rebuilt as an executive sub-site
+
+`elite.html` now runs as a separate site embedded in this one: its own bar and footer,
+one link back to TCN, and a page ordered like a board paper instead of a campaign.
+
+### Changed
+
+- **Chrome** — a real ELITE bar (`.ebar`) replaces the borrowed TCN menu bar: the kit's
+  wordmark (Obsidian on light, gold in dark), section nav (What / When / Who / Contact),
+  theme toggle and a single `TCN ↗` link. New footer (`.efoot`) with the network and
+  page indexes, and the monogram plus the sub-brand line. Both scoped to `body.elite`.
+- **Executive order** — cover (wordmark, tagline, lede, two actions, at-a-glance rows)
+  → the five letters → essence (kit paragraph, Bulleh Shah quote, mission/vision) → the
+  three brackets → the pull quote → the standard → the contact desk → footer.
+- **The three brackets** — `#what`, `#when`, `#who` with detail rows instead of slogans:
+  inside / method / not, apply / review / dates, profile / evidence / conduct. Shared
+  grid on desktop, stacked below 980px.
+- **The standard** — retitled “Seven virtues, five prohibitions” to match the kit's own
+  word; the never list now says outright that it is the kit's rule set for anything
+  published under the name.
+- **The ELITE desk** — channels only (Instagram, LinkedIn), inbox left `TBD`, no reply
+  time promised, a “what to send” brief, and a handoff to `contact.html?topic=elite`.
+- **UX fixes** — the at-a-glance block is a labelled group, not a nested `aside` (one
+  `landmark-complementary-is-top-level` violation); wrapped button labels are centred;
+  the contact watermark is hidden once the desk stacks; the footer base drops its
+  tagline on phones so it never sits under the back-to-top control; the glance list no
+  longer inherits a default `<dl>` margin; `07 Purpose` spans the virtue grid.
+- **Section nav** — a small `IntersectionObserver` marks the link for the section in
+  view, and only when exactly one is in view, so the side-by-side brackets never claim
+  the highlight on desktop.
+- Documentation updated (`README.md`, `docs/design-system.md`), token names corrected to
+  `--e-*`, and both ELITE screenshots refreshed.
+
 ## 2026-11-28 — ELITE page uses the kit's own artwork
 
 Replaced the typographic stand-ins on `elite.html` with the marks supplied in the

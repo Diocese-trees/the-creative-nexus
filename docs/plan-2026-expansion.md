@@ -27,6 +27,9 @@ static files, no build step, governance charter untouched.
   personality and the "never" list, the Bulleh Shah line.
 - Gold under 5% of surface; alabaster leads; teal and obsidian anchor panels.
 - Scoped in `elite.css` so no other page inherits the sub-brand.
+- Delivered as an embedded sub-site: its own bar and footer, one `TCN ↗` link back,
+  and a landing order of cover → five letters → essence → **the three brackets
+  (what / when / who) with detail rows** → pull quote → standard → contact desk.
 - The kit's own wordmark and E monogram are used as supplied (keyed off their
   Teal Tether ground), never retyped or recoloured; clear space and the 62%
   avatar safe zone are enforced in CSS.
