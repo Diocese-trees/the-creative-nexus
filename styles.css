@@ -43,7 +43,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* WCAG 2.4.11: anchor targets and focused elements must clear the fixed menubar. */
+  scroll-padding-top: calc(var(--menu-h) + 16px);
+}
 
 body {
   margin: 0;
@@ -1130,8 +1134,10 @@ button { font: inherit; }
   text-transform: uppercase;
   color: var(--white);
 }
-.sitefoot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sitefoot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .sitefoot a { color: rgba(255, 255, 255, 0.78); text-decoration: none; font-size: 0.88rem; }
+/* WCAG 2.5.8: list links are not inline text, so each gets a 24px target. */
+.sitefoot ul a { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 0; }
 .sitefoot a:hover { color: var(--gold); }
 .sitefoot__base {
   display: flex;
@@ -1139,6 +1145,8 @@ button { font: inherit; }
   justify-content: space-between;
   gap: 10px;
   padding-top: 20px;
+  /* Keep the strapline clear of the fixed back-to-top control. */
+  padding-right: 60px;
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.08em;

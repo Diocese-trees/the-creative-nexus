@@ -3,6 +3,28 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-11-28 — Accessibility pass: targets and anchor clearance
+
+Code-only changes; no copy, no colour, no layout rework.
+
+### Changed
+
+- **Anchor clearance (2.4.11)** — `html { scroll-padding-top: calc(var(--menu-h) + 16px) }`
+  on the main site and `80px` on ELITE, so a fragment target or a focused element no
+  longer lands under the fixed bar or the sticky `.ebar`.
+- **Target size (2.5.8)** — footer list links, breadcrumb links, ELITE footer links and
+  the charter's `.tcn-social-row` links now carry a 24px minimum target. Links inside
+  running prose are unchanged; the standard's inline exception covers them.
+- **Footer base** — 60px right padding so the strapline never sits under the fixed
+  back-to-top control.
+
+### Verified
+
+- axe (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`): 0 violations on nine
+  routes at 390px and 1280px; 0 horizontal overflow at either width.
+- `#what`, `#when`, `#who`, `#contact` all settle 162px from the top, clear of the
+  72px ELITE bar.
+
 ## 2026-11-28 — ELITE rebuilt as an executive sub-site
 
 `elite.html` now runs as a separate site embedded in this one: its own bar and footer,

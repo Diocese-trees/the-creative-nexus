@@ -597,6 +597,8 @@ html[data-theme="dark"] .ebar .themetoggle:hover { background: rgba(246, 244, 23
 .efoot ul { margin: 0; padding: 0; list-style: none; }
 .efoot li + li { margin-top: 7px; }
 .efoot a { color: rgba(246, 244, 239, 0.82); text-decoration: none; font-size: 0.86rem; }
+/* WCAG 2.5.8: list links in the sub-site footer get a 24px target. */
+.efoot ul a { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 0; }
 .efoot a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
 .efoot__base {
   display: flex;
@@ -605,6 +607,8 @@ html[data-theme="dark"] .ebar .themetoggle:hover { background: rgba(246, 244, 23
   justify-content: space-between;
   margin-top: 26px;
   padding-top: 16px;
+  /* Keep the strapline clear of the fixed back-to-top control. */
+  padding-right: 60px;
   border-top: 1px solid rgba(246, 244, 239, 0.16);
   font-family: var(--font-mono);
   font-size: 0.56rem;

@@ -1204,6 +1204,9 @@
   }
   .crumb a { text-decoration: none; }
   .crumb a:hover { color: var(--gold-ink); }
+  /* WCAG 2.5.8: breadcrumb links carry a 24px target. */
+  .crumb a { display: inline-block; padding: 6px 2px; }
+  @media (pointer: coarse) { .crumb a { padding: 8px 2px; } }
 
   /* Two-column page body that stacks before it squeezes */
   .split-2 {
