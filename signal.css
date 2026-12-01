@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE CREATIVE NEXUS — SIGNAL LAYER (2026)
+   THE CREATIVE NEXUS · SIGNAL LAYER (2026)
    Modern platform layer that sits on top of styles.css.
 
    Everything here is progressive enhancement:
@@ -43,7 +43,7 @@
 @layer signal {
 
   /* ------------------------------------------------------------------------
-     1. Tokens — derived inks only, no new brand colours
+     1. Tokens · derived inks only, no new brand colours
      ------------------------------------------------------------------------ */
 
   :root {
@@ -66,7 +66,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Contrast repair — every failing pair from the axe audit
+     2. Contrast repair · every failing pair from the axe audit
      ------------------------------------------------------------------------ */
 
   .eyebrow,
@@ -145,7 +145,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Focus — visible, high-contrast, never a shadow
+     3. Focus · visible, high-contrast, never a shadow
      ------------------------------------------------------------------------ */
 
   :where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
@@ -218,7 +218,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Abstract plate system — art-directed slots that never fake a photo
+     5. Abstract plate system · art-directed slots that never fake a photo
      ------------------------------------------------------------------------ */
 
   .imgslot--plate {
@@ -376,7 +376,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Motion — three primitives, all reduced-motion gated, zero layout shift
+     6. Motion · three primitives, all reduced-motion gated, zero layout shift
      ------------------------------------------------------------------------ */
 
   @keyframes reveal-up {
@@ -491,7 +491,7 @@
   .page-hero__figure { width: min(84%, 1040px); margin-inline: auto; }
 
   /* ------------------------------------------------------------------------
-     7. Container queries — components adapt to their box, not the viewport
+     7. Container queries · components adapt to their box, not the viewport
      ------------------------------------------------------------------------ */
 
   .xi {
@@ -519,7 +519,7 @@
      8. Small repairs that the audit surfaced
      ------------------------------------------------------------------------ */
 
-  /* Footer headings were h4 after an h2 — a skipped level. Now h3. */
+  /* Footer headings were h4 after an h2 · a skipped level. Now h3. */
   .sitefoot h3 {
     margin: 0 0 10px;
     font-family: var(--font-display);
@@ -583,7 +583,7 @@
 }
 
 /* ==========================================================================
-   2026 EXPANSION — themes, chrome, events, partners, wall, forms
+   2026 EXPANSION · themes, chrome, events, partners, wall, forms
    Everything below is still in the signal layer: the legacy sheet is untoched.
    ========================================================================== */
 
@@ -678,7 +678,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Menu bar — theme toggle and a nav that tightens before it collapses
+     10. Menu bar · theme toggle and a nav that tightens before it collapses
      ------------------------------------------------------------------------ */
 
   .themetoggle {
@@ -750,7 +750,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     11. Footer — four columns, site map, theme note
+     11. Footer · four columns, site map, theme note
      ------------------------------------------------------------------------ */
 
   .sitefoot__grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
@@ -802,7 +802,7 @@
   @media print { .totop, .themetoggle { display: none !important; } }
 
   /* ------------------------------------------------------------------------
-     13. Shared page pieces — chips, notes, pillars, metrics, wall
+     13. Shared page pieces · chips, notes, pillars, metrics, wall
      ------------------------------------------------------------------------ */
 
   .section__intro { max-width: 68ch; margin: 0 0 26px; color: var(--ink-body); }
@@ -963,7 +963,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     15. Partners — confirmed, future, empty states
+     15. Partners · confirmed, future, empty states
      ------------------------------------------------------------------------ */
 
   .futuregrid {
@@ -1001,7 +1001,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     16. Members — the wall
+     16. Members · the wall
      ------------------------------------------------------------------------ */
 
   .wall {
@@ -1212,13 +1212,13 @@
     .split-2, .split-2--even { grid-template-columns: 1fr; gap: 28px; }
   }
 
-  /* Watermark bands turn into small low-contrast words on phones — drop them */
+  /* Watermark bands turn into small low-contrast words on phones · drop them */
   @media (max-width: 720px) {
     .band__bgtext { display: none; }
   }
 
   /* ------------------------------------------------------------------------
-     9. Site search — a native dialog, keyboard first
+     9. Site search · a native dialog, keyboard first
      ------------------------------------------------------------------------ */
 
   .searchtoggle svg { width: 18px; height: 18px; }

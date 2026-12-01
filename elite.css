@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ELITE — an executive sub-site embedded in The Creative Nexus
+   ELITE · an executive sub-site embedded in The Creative Nexus
    --------------------------------------------------------------------------
    Everything here is scoped to body.elite. The page borrows TCN's tokens for
    the theme toggle and reset, then runs its own palette, chrome and scale from
@@ -540,7 +540,7 @@ html[data-theme="dark"] .ebar .themetoggle:hover { background: rgba(246, 244, 23
 .e-row a { color: var(--e-alabaster); text-decoration-color: rgba(246, 244, 239, 0.45); text-underline-offset: 3px; }
 .e-row a:hover { text-decoration-color: var(--e-gold); }
 
-/* Channel tiles — the three places a visitor can act. The whole row is the
+/* Channel tiles · the three places a visitor can act. The whole row is the
    target, 44px high at minimum; the label, address and note sit inside it. */
 .e-tiles {
   list-style: none;

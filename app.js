@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE CREATIVE NEXUS — SHARED SITE SCRIPT (2026)
+   THE CREATIVE NEXUS · SHARED SITE SCRIPT (2026)
    Vanilla ES2020, no dependencies, no build step. Progressive enhancement only:
    the site is fully readable and navigable with this file removed.
    ========================================================================== */
@@ -33,7 +33,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     2. Mobile menu — Escape closes, outside click closes, focus returns
+     2. Mobile menu · Escape closes, outside click closes, focus returns
      --------------------------------------------------------------------- */
   const toggle = document.querySelector('.menubar__toggle');
   const nav = document.getElementById('site-nav');
@@ -66,7 +66,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     2b. Section nav — mark the section currently in view (ELITE sub-site)
+     2b. Section nav · mark the section currently in view (ELITE sub-site)
      --------------------------------------------------------------------- */
   const sectionLinks = [...document.querySelectorAll('.ebar__link[href^="#"]')];
 
@@ -152,7 +152,7 @@
 
   /* ---------------------------------------------------------------------
      4. Filter chips: [data-filter-group] buttons filtering [data-line] items
-        "All XI" means the starting eleven — the squad beyond it stays separate.
+        "All XI" means the starting eleven; the squad beyond it stays separate.
      --------------------------------------------------------------------- */
   const motions = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
@@ -208,7 +208,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     6. Colour theme — light / dark, remembered, OS-aware
+     6. Colour theme · light / dark, remembered, OS-aware
      --------------------------------------------------------------------- */
   const THEME_KEY = 'tcn-theme';
   const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -264,7 +264,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     8. Share / copy link — native sheet, clipboard fallback
+     8. Share / copy link · native sheet, clipboard fallback
      --------------------------------------------------------------------- */
   for (const button of document.querySelectorAll('[data-share]')) {
     const status = document.createElement('p');
@@ -291,7 +291,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     9. Copy text — [data-copy] buttons, with a real fallback
+     9. Copy text · [data-copy] buttons, with a real fallback
      --------------------------------------------------------------------- */
   for (const button of document.querySelectorAll('[data-copy]')) {
     const status = document.createElement('p');
@@ -332,7 +332,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     10. Site search — a dialog over assets/search-index.json
+     10. Site search · a dialog over assets/search-index.json
          Opens with the header button, "/" or Ctrl/Cmd+K.
      --------------------------------------------------------------------- */
   (() => {
@@ -503,7 +503,7 @@
   })();
 
   /* ---------------------------------------------------------------------
-     11. Contact form — validation, draft autosave, honest delivery
+     11. Contact form · validation, draft autosave, honest delivery
      --------------------------------------------------------------------- */
   const CONTACT = Object.assign(
     { endpoint: '', email: '' },
@@ -567,7 +567,7 @@
       } else setError('topic');
 
       if (message.value.trim().length < 20) {
-        setError('message', 'A little more detail helps — 20 characters or more.');
+        setError('message', 'A little more detail helps. 20 characters or more.');
         errors.push(message);
       } else setError('message');
 
@@ -655,7 +655,7 @@
       const title = document.createElement('h3');
       title.textContent = 'Your message is ready to paste';
       const copy = document.createElement('p');
-      copy.textContent = 'Nothing has been sent yet — this site has no server behind it. Your message was copied to the clipboard: send it by email, or paste it into a direct message.';
+      copy.textContent = 'Nothing has been sent yet. This site has no server behind it. Your message was copied to the clipboard: send it by email, or paste it into a direct message.';
       const area = document.createElement('textarea');
       area.value = text;
       area.readOnly = true;
@@ -678,7 +678,7 @@
       linkedin.textContent = 'Open LinkedIn';
       const mail = document.createElement('a');
       mail.className = 'btn';
-      mail.href = `mailto:${CONTACT.email || ''}?subject=${encodeURIComponent('Website enquiry — ' + (form.elements.topic.value || 'general'))}&body=${encodeURIComponent(text)}`;
+      mail.href = `mailto:${CONTACT.email || ''}?subject=${encodeURIComponent('Website enquiry: ' + (form.elements.topic.value || 'general'))}&body=${encodeURIComponent(text)}`;
       mail.textContent = 'Email instead';
       mail.hidden = !CONTACT.email;
       row.append(insta, linkedin, mail);
@@ -711,7 +711,7 @@
           } catch (error) { /* ignore */ }
           if (statusBox) statusBox.textContent = 'Message sent. We reply from the account you wrote from.';
         } catch (error) {
-          if (statusBox) statusBox.textContent = 'The message could not be sent. Nothing was lost — copy it and DM us instead.';
+          if (statusBox) statusBox.textContent = 'The message could not be sent. Nothing was lost. Copy it and DM us instead.';
           showHandoff(text);
         }
       } else {

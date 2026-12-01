@@ -2,7 +2,7 @@
 
 @layer legacy {
 /* ==========================================================================
-   THE CREATIVE NEXUS — SHARED DESIGN SYSTEM
+   THE CREATIVE NEXUS · SHARED DESIGN SYSTEM
    Brand tokens sampled from the official TCN logo assets.
    Rules: no drop shadows, no gradients, exact palette, 2-line copy cap.
    ========================================================================== */
@@ -864,7 +864,7 @@ button { font: inherit; }
 @media (max-width: 700px) { .band { min-height: 460px; } }
 
 /* --------------------------------------------------------------------------
-   The XI — a batting order, not a formation
+   The XI · a batting order, not a formation
    -------------------------------------------------------------------------- */
 
 .xi {

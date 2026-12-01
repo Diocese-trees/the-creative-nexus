@@ -3,6 +3,58 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-12-01 · Copy pass: no em dashes, written for the decision
+
+Every em dash is gone from the pages and from the script that writes messages at runtime,
+and the copy was edited against Advegen's advertising playbook: one message per block,
+specific next steps, no hype, no proof invented to be persuasive.
+
+### Changed
+
+- **Punctuation.** The site now uses ` · ` for label and title separators, commas and
+  semicolons for asides, and full stops where a dash was carrying a second sentence:
+  `Tier 1 — Explorer` → `Tier 1 · Explorer`, `Contact — The Creative Nexus (TCN)` →
+  `Contact · The Creative Nexus (TCN)`, `© The Creative Nexus — Karachi, Pakistan` →
+  `© The Creative Nexus · Karachi, Pakistan`. Citation lines drop the leading dash and
+  keep the source (`Will Durant, The Story of Philosophy (1926)`). En dashes stay only in
+  numeric ranges (`places 1–3`, `Quarters 1–2`, `Sections 3–5`). No hyphen, en dash or
+  ellipsis was substituted anywhere.
+- **Actions name their destination.** `Explore Value` → `See how Value works`;
+  `Enter Elite` → `Request an invitation`; `The three brackets` → `See the three
+  brackets`; `Start a conversation` → `Pitch a partnership`; `Meet the people behind TCN`
+  → `See the eleven seats`; `Stay connected to be promoted` → `Follow the network`.
+- **Unsupported speed and scale claims removed.** `@tcncreativenexus — the fastest route`
+  contradicted "no response time is promised" on the same page and now reads as a plain
+  channel description. `industry-defying feats` is gone from the ELITE vision. `Zero
+  fluff` is gone from the home rail.
+- **One message per block.** The home hero now carries one claim and one proof line; the
+  ELITE hero one sentence; the Value hero one offer. Split sentences replace the stacked
+  clauses the dashes used to hold together.
+- **Search index.** `assets/search-index.json` was resynced from the edited headings and
+  descriptions (136 entries, curated synonyms kept), so search hits match the new copy.
+- **Runtime strings.** The three user-facing messages in `app.js` and the mailto subject
+  were rewritten the same way, so the form and share flows cannot print an em dash.
+
+### Not changed, and why
+
+- **Facts, names and caveats.** Every number, date, role title, `TBD`, "not a signed
+  partner", consent rule and legal citation is untouched. `Honorable Wall of Symbiosis`
+  keeps its published spelling as a name.
+- **ELITE brand statements.** The pull quote and the `Empower / Longevity / Intention /
+  Tether / Encourage` acronym are brand-kit text, not punctuation; they were left alone.
+- **The join page** is still as it was, and the form still has no endpoint.
+
+### Verified
+
+- 12 pages at 390 and 1280: element counts unchanged (index 355, value 502, elite 369,
+  events 316, partners 333, members 432, about 602, contact 289, privacy 274, terms 271,
+  404 133/144 with the search dialog, charter 932), zero rendered em dashes, zero console
+  errors, zero 4xx, zero horizontal overflow.
+- axe (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`): 0 violations on all
+  twelve pages at both widths; the charter's nine tabs still switch and deep-link.
+- `git diff` is insertion/deletion balanced: 346 changed lines in, 346 out. No class,
+  id, href, `data-*` name, role or script logic was altered.
+
 ## 2026-12-01 — Quality of life, and Synapse becomes Value
 
 No new claims about the organisation. Every change is either a faster route to something
