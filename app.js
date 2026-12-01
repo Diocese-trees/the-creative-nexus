@@ -376,7 +376,7 @@
 
     const START = [
       { f: 'index.html', t: 'Home', k: 'Start' },
-      { f: 'synapse.html', t: 'Value', k: 'Start' },
+      { f: 'value.html', t: 'Value', k: 'Start' },
       { f: 'governance/index.html', t: 'Governance charter', k: 'Start' },
       { f: 'contact.html', t: 'Contact', k: 'Start' }
     ];
