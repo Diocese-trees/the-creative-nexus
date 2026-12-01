@@ -135,6 +135,48 @@ A new page is not done until it has:
 - a link from an existing page (orphan pages are invisible);
 - the accessibility and overflow checks above, in both themes.
 
+## The charter PDF
+
+`governance/TCN-Governance-Charter.pdf` is generated, never hand-edited. It is the same
+nine pages the tabs show, printed one document page at a time. Regenerate it whenever
+`governance/index.html` changes, or the download drifts behind the page.
+
+```bash
+python3 -m http.server 8161 &
+python3 - <<'PY'
+import asyncio
+from playwright.async_api import async_playwright
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+        page = await (await b.new_context(viewport={"width": 1280, "height": 1000})).new_page()
+        await page.goto("http://127.0.0.1:8161/governance/", wait_until="load")
+        await page.wait_for_timeout(600)
+        await page.pdf(
+            path="governance/TCN-Governance-Charter.pdf",
+            format="A4", print_background=True, prefer_css_page_size=True,
+            margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
+        )
+        await b.close()
+
+asyncio.run(main())
+PY
+```
+
+Check it before committing:
+
+```bash
+pdfinfo governance/TCN-Governance-Charter.pdf | grep Pages   # expect 12
+pdftotext -layout governance/TCN-Governance-Charter.pdf - | grep -c "Jaun Elia"
+```
+
+The print rules live in the `@media print` block at the end of `governance/index.html`.
+They hide the shell, the tabs, the pager and the download buttons, start each of the nine
+document pages on a fresh sheet, and keep tables from splitting mid-row. Bump the
+version string in the file name the button offers (`download="…-v1.1.pdf"`) when the
+document version changes.
+
 ## Rolling back
 
 ```bash

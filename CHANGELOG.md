@@ -3,6 +3,26 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-12-01 · The charter downloads as one file
+
+The governance document can now leave the browser. A **Download PDF** control sits in the
+topbar and again on the cover, and hands over the whole nine-page charter as a single A4
+file.
+
+### Added
+
+- **`governance/TCN-Governance-Charter.pdf`.** Generated from the live page, twelve A4
+  sheets: the cover fits on one, pages 6, 7 and 9 run to two. Each of the nine document
+  pages starts on a fresh sheet, rows never split across a break, and the shell, tabs,
+  pager and download buttons are suppressed. Nothing in the file is hand-edited; the
+  regeneration command is in `docs/release-process.md`.
+- **`governance/index.html`.** Gold **Download PDF** button in the topbar and a wider
+  **Download the charter · PDF** control on the cover, both pointing at the same file with
+  `download="TCN-Governance-Charter-v1.1.pdf"`.
+- **Print stylesheet.** The old three-rule block became a real one: A4 at zero margin,
+  background colours kept, cover type and tables sized to fit a single sheet, headings
+  and their tables kept together.
+
 ## 2026-12-01 · Contact desk and governance v1.1
 
 The contact page became the form, and the charter got a plain-language pass with three

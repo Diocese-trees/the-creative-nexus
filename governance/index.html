@@ -662,6 +662,76 @@
       fill: currentColor;
     }
 
+    /* Download affordance: the same control in the topbar and on the cover */
+    .tcn-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      height: 36px;
+      max-width: 100%;
+      background-color: var(--tcn-nexus-gold);
+      border: 1px solid var(--tcn-nexus-gold);
+      color: var(--tcn-midnight-navy);
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tcn-dl:hover,
+    .tcn-dl:focus-visible {
+      background-color: var(--tcn-pure-white);
+      border-color: var(--tcn-pure-white);
+      color: var(--tcn-midnight-navy);
+    }
+
+    .tcn-dl svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: square;
+    }
+
+    .cover-dl {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin: 18px 0 26px;
+    }
+
+    .cover-dl p {
+      margin: 0;
+      font-size: 9pt;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cover-surface .tcn-dl {
+      height: 44px;
+      padding: 0 20px;
+      font-size: 0.68rem;
+    }
+
+    .tcn-dl__short {
+      display: none;
+    }
+
+    @media (max-width: 440px) {
+      .tcn-dl__full {
+        display: none;
+      }
+
+      .tcn-dl__short {
+        display: inline;
+      }
+    }
+
     .tcn-social-row {
       display: flex;
       flex-wrap: wrap;
@@ -742,17 +812,201 @@
     }
 
     @media print {
-      .tcn-nav-wrap, .page-pager {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      html,
+      body {
+        background: #FFFFFF !important;
+        color: #111111;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .tcn-topbar,
+      .tcn-nav-wrap,
+      .tcn-view-actions,
+      .page-pager,
+      .tcn-footer,
+      .tcn-search-overlay,
+      .tcn-toast,
+      .cover-dl,
+      .tcn-dl,
+      [data-search-open] {
         display: none !important;
       }
+
+      .tcn-main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-size: 10pt;
+        line-height: 1.42;
+      }
+
       .tcn-page {
         display: block !important;
-        page-break-after: always;
         border: none;
-        padding: 20px 0;
+        padding: 13mm 13mm;
+        break-after: auto;
+        page-break-after: auto;
       }
-      body {
-        background: #FFFFFF;
+
+      .tcn-page + .tcn-page {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .page-header-bar {
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+
+      .tcn-logo-svg {
+        width: 128px;
+      }
+
+      .tcn-logo-svg.cover-hero {
+        width: 176px;
+      }
+
+      .tcn-logo-lockup {
+        padding: 8px 12px;
+      }
+
+      h1.tcn-display,
+      .cover-surface h1.tcn-display {
+        font-size: 20pt;
+        line-height: 1.15;
+        margin-bottom: 10px;
+      }
+
+      h2.tcn-headline {
+        font-size: 13pt;
+        margin: 16px 0 8px;
+      }
+
+      p,
+      ul.tcn-list,
+      ol.tcn-list {
+        margin-bottom: 9px;
+      }
+
+      .surface-spec-box,
+      .value-panel {
+        padding: 10px 12px;
+        margin: 10px 0 14px;
+      }
+
+      .value-panel p {
+        margin-bottom: 6px;
+      }
+
+      .tcn-table-wrap {
+        overflow: visible !important;
+        margin: 8px 0 12px;
+      }
+
+      .keep-together {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      table.tcn-table {
+        width: 100%;
+        font-size: 8.4pt;
+      }
+
+      table.tcn-table th,
+      table.tcn-table td {
+        padding: 6px 8px;
+      }
+
+      blockquote.tcn-quote {
+        margin: 10px 0;
+        padding: 10px 14px;
+      }
+
+      .cover-surface {
+        padding: 7mm 12mm;
+        line-height: 1.3;
+      }
+
+      .cover-surface .page-header-bar {
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .cover-hero {
+        width: 112px;
+      }
+
+      .cover-surface h1.tcn-display {
+        font-size: 14.6pt;
+        line-height: 1.06;
+        margin: 0 0 5px;
+      }
+
+      .cover-surface h2.tcn-headline {
+        font-size: 10.8pt;
+        margin: 7px 0 3px;
+      }
+
+      .cover-surface table.tcn-table {
+        font-size: 7.3pt;
+      }
+
+      .cover-surface table.tcn-table td,
+      .cover-surface table.tcn-table th {
+        padding: 3px 7px;
+      }
+
+      .cover-surface blockquote.tcn-quote {
+        margin: 5px 0;
+        padding: 6px 9px;
+        font-size: 9pt;
+      }
+
+      .cover-surface ul.tcn-list {
+        margin: 4px 0 6px;
+        font-size: 9pt;
+      }
+
+      .cover-surface ul.tcn-list li {
+        margin-bottom: 1px;
+      }
+
+      .cover-surface p {
+        margin-bottom: 4px;
+      }
+
+      .cover-surface .surface-spec-box {
+        padding: 7px 10px;
+        margin: 6px 0 10px;
+      }
+
+      .cover-surface p:last-of-type {
+        margin-bottom: 0;
+      }
+
+      .cover-surface .value-panel {
+        padding: 6px 9px;
+        margin: 4px 0 6px;
+        font-size: 8.6pt;
+      }
+
+      .cover-surface .value-panel p {
+        margin-bottom: 3px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
       }
     }
   </style>
@@ -807,6 +1061,10 @@
         <p class="tcn-doc-sub">Creative, Branding, and Networking Ecosystem • Pakistan (Karachi Hub &amp; National Reach)</p>
       </div>
       <div class="tcn-topbar-actions">
+        <a class="tcn-dl" href="TCN-Governance-Charter.pdf" download="TCN-Governance-Charter-v1.1.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+          Download PDF
+        </a>
         <button class="tcn-btn" type="button" data-search-open>Search</button>
         <a class="tcn-back-link" href="../index.html">&larr; Back to site</a>
         <a class="tcn-social-btn" href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer" aria-label="The Creative Nexus on Instagram" title="Instagram">
@@ -894,6 +1152,15 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="cover-dl">
+        <a class="tcn-dl" href="TCN-Governance-Charter.pdf" download="TCN-Governance-Charter-v1.1.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+          <span class="tcn-dl__full">Download the charter &middot; PDF</span>
+          <span class="tcn-dl__short">Charter PDF</span>
+        </a>
+        <p>All nine pages in one file. Version 1.1 &middot; 1 December 2026.</p>
       </div>
 
       <h2 class="tcn-headline"><span class="tcn-sec-num">01</span>Vision</h2>
@@ -1339,6 +1606,7 @@
 
       <p>Duty is the thread through all of them: the notebook kept, the poem written under pressure, the chair re-cut until the joint held, the brief delivered on the day it was promised. Newton did his best-known work in plague years, away from the university. Eames held that the details are the design. Durant wrote that excellence is a habit. None of them waited for permission.</p>
 
+      <div class="keep-together">
       <h2 class="tcn-headline"><span class="tcn-sec-num">12</span>The Nine Core Philosophies</h2>
       <div class="tcn-table-wrap" tabindex="0">
         <table class="tcn-table">
@@ -1397,6 +1665,7 @@
             </tr>
           </tbody>
         </table>
+      </div>
       </div>
 
       <h2 class="tcn-headline"><span class="tcn-sec-num">13</span>Paired Thinker Quotations</h2>
