@@ -53,10 +53,10 @@ Every page hero and section should be readable in that order.
 
 | Element | Question it answers | Example from the site |
 | --- | --- | --- |
-| **Intent** | What is this page for? | “Where connection becomes craft” — Synapse |
+| **Intent** | What is this page for? | “Where connection becomes craft” — Value |
 | **Relevance** | Who is it for, in their language? | “Built for builders, strategists and creators across Pakistan.” |
 | **Value** | What do they get, specifically? | “Zero fluff. Verified craft. Transparent attribution.” |
-| **Action** | What is the one next step? | “Explore Synapse”, “Enter Elite”, “Apply via Instagram” |
+| **Action** | What is the one next step? | “Explore Value”, “Enter Elite”, “Apply via Instagram” |
 
 Rules:
 

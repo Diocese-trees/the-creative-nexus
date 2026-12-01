@@ -39,7 +39,7 @@ browser, you can view and edit this site.
 
 ## What this is
 
-TCN's site does two jobs. It presents the network — the Synapse community, the Elite
+TCN's site does two jobs. It presents the network — the Value page, the Elite
 track, the people and the philosophies — and it publishes the full **Policy & Governance**
 charter without alteration. It is designed to stay honest: every unknown name, photograph,
 partner and metric is marked `TBD`, and every image slot is a real, captioned design
@@ -57,9 +57,9 @@ layer wins on purpose, so the base design stays intact and reversible.
 
 *Captured from the live site at 1280×800 (desktop) and 390×844 (phone).*
 
-| Synapse | Elite |
+| Value | Elite |
 | --- | --- |
-| ![Synapse](assets/screens/synapse-hero.png) | ![Elite](assets/screens/elite-hero.png) |
+| ![Value](assets/screens/synapse-hero.png) | ![Elite](assets/screens/elite-hero.png) |
 | **Events** | **Partners** |
 | ![Events](assets/screens/events.png) | ![Partners](assets/screens/partners.png) |
 | **Members** | **Contact** |
@@ -86,7 +86,7 @@ layer wins on purpose, so the base design stays intact and reversible.
 | File | Page | What it shows |
 | --- | --- | --- |
 | `index.html` | **Home** | Hero, the operational matrix (what / who / where-when), membership tiers, resources, join call-to-action. |
-| `synapse.html` | **Synapse** | The Wall of Symbiosis (six spotlights), a Social Impact section with audited-only counters, the Nine Philosophies with a sticky portrait, and “why community”. |
+| `value.html` | **Value** | What the network returns: the Wall of Symbiosis (six spotlights), a Social Impact section with audited-only counters, the Nine Philosophies with a sticky portrait, and “why community”. |
 | `elite.html` | **Elite** | A sub-site on the ELITE brand kit, in executive order: the wordmark cover, the five letters, the essence, the three brackets (what / when / who), seven virtues and five prohibitions, and the contact desk. |
 | `events.html` | **Events** | Four programme formats, a calendar that stays empty until dates are locked, and the “host a room” terms. |
 | `partners.html` | **Partners** | Eight confirmed-partner slots (all pending signature), six named working relationships, five future-partner categories, and what a partnership does and does not buy. |
@@ -121,7 +121,8 @@ There is no dependency install, no bundler and no environment file.
 ```
 the-creative-nexus/
 ├── index.html            Home
-├── synapse.html          Synapse — symbiosis + social impact
+├── value.html            Value — what the network returns
+├── synapse.html          Redirect stub to value.html (old links)
 ├── elite.html            Elite — an executive sub-site on the ELITE kit
 ├── events.html           Events — formats and an honest empty calendar
 ├── partners.html         Partners and future partners
@@ -353,7 +354,7 @@ With `endpoint` set, the same form POSTs as `FormData` and shows a sent state; w
 
 ## About TCN
 
-The Synapse is activated at Creative Nexus.
+Value is activated at Creative Nexus.
 
 Where others say, “Pay us for promos and ads,” we say: *you don't need to pay us a single
 cent of your hard-earned money. Just give us your brand.*

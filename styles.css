@@ -958,6 +958,25 @@ button { font: inherit; }
 
 .player[hidden] { display: none; }
 
+.copybtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-left: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.copybtn:hover,
+.copybtn:focus-visible { border-color: var(--navy); }
+.copybtn[data-copied] { border-color: var(--gold); color: var(--gold); }
+
 .section__note {
   margin: 10px 0 22px;
   max-width: 72ch;

@@ -38,6 +38,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
+  <link rel="preload" href="assets/fonts/files/plus-jakarta-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/files/michroma-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
@@ -328,24 +330,34 @@
           <span class="e-label e-label--onTeal">04 &mdash; Contact</span>
           <h2 class="e-h2 e-h2--onTeal" id="contact-h">The ELITE desk</h2>
           <p class="e-p e-p--onTeal">One desk handles applications, referrals and partnership questions. Write with your work, not just your interest.</p>
-          <dl class="e-rows">
-            <div class="e-row">
-              <dt>Instagram</dt>
-              <dd><a href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">@tcncreativenexus</a><span>Direct message &mdash; the fastest route.</span></dd>
-            </div>
-            <div class="e-row">
-              <dt>LinkedIn</dt>
-              <dd><a href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer">TCN showcase</a><span>Professional enquiries and press.</span></dd>
-            </div>
-            <div class="e-row">
-              <dt>Email</dt>
-              <dd><a href="mailto:creativenexus688@gmail.com">creativenexus688@gmail.com</a><span>The shared TCN inbox. Mark ELITE in the subject line.</span></dd>
-            </div>
-            <div class="e-row">
-              <dt>Response</dt>
-              <dd>No response time is promised<span>A reply comes from the account you wrote to.</span></dd>
-            </div>
-          </dl>
+          <ul class="e-tiles">
+            <li>
+              <a class="e-tile" href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">
+                <span class="e-tile__label">Instagram</span>
+                <span class="e-tile__target">@tcncreativenexus</span>
+                <span class="e-tile__note">Direct message &mdash; the fastest route.</span>
+                <span class="e-tile__go" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="e-tile" href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer">
+                <span class="e-tile__label">LinkedIn</span>
+                <span class="e-tile__target">TCN showcase</span>
+                <span class="e-tile__note">Professional enquiries and press.</span>
+                <span class="e-tile__go" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li class="e-tiles__pair">
+              <a class="e-tile" href="mailto:creativenexus688@gmail.com">
+                <span class="e-tile__label">Email</span>
+                <span class="e-tile__target">creativenexus688@gmail.com</span>
+                <span class="e-tile__note">The shared TCN inbox. Mark ELITE in the subject line.</span>
+                <span class="e-tile__go" aria-hidden="true">&rarr;</span>
+              </a>
+              <button class="e-copy" type="button" data-copy="creativenexus688@gmail.com" data-copy-label="Copy the address">Copy</button>
+            </li>
+          </ul>
+          <p class="e-response"><span>Response</span>No response time is promised. A reply comes from the account you wrote to.</p>
         </div>
         <div class="e-brief">
           <h3>What to send</h3>
@@ -374,7 +386,7 @@
           <h3>The network</h3>
           <ul>
             <li><a href="index.html">The Creative Nexus</a></li>
-            <li><a href="synapse.html">Synapse</a></li>
+            <li><a href="value.html">Value</a></li>
             <li><a href="members.html">Members</a></li>
             <li><a href="governance/">Governance charter</a></li>
           </ul>

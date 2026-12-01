@@ -3,6 +3,52 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-12-01 — Quality of life, and Synapse becomes Value
+
+No new claims about the organisation. Every change is either a faster route to something
+already published or a rename applied consistently.
+
+### Changed
+
+- **Synapse → Value** — the second page is now `value.html`. Nav and footer labels,
+  `<title>`, description, Open Graph and Twitter tags, the JSON-LD `WebPage` node, the
+  breadcrumb, the `sr-only` `<h1>` and the "02 / Value" kicker all say **Value**; the
+  hero line reads "Value is activated at Creative Nexus." Internal links across the site
+  (`index.html`, `members.html`, the charter, README) point at the new file.
+  `synapse.html` is kept as a **redirect stub** with a canonical to `value.html`, a
+  `<meta http-equiv="refresh">`, a `location.replace()` that preserves the hash, and
+  `noindex`, so old bookmarks and any indexed link still land on the page.
+  `sitemap.xml` carries `value.html`.
+- **Site search** — a client-side index (`assets/search-index.json`, 136 entries) and a
+  `<dialog>` built by `app.js`. Open with the magnifier in the top bar or `/` or
+  Ctrl/⌘ K; arrow keys move, Enter goes to the page, Escape clears then closes. Charter
+  sections are searchable by heading and land on `governance/#page-N`. The index is
+  fetched only on first open; there is no third-party search service.
+- **Charter deep links** — the nine charter tabs stay in the URL as `#page-N` on both
+  click and direct load, so a single page can be cited or bookmarked.
+- **ELITE channels** — the three contact rows became full-width action tiles (Instagram,
+  LinkedIn, email) with a 44px **Copy** button beside the address. Copy is announced
+  through a live region and falls back to a selection when the clipboard API is absent.
+  The same Copy button sits on `contact.html`.
+- **Font preload** — the two most-used faces are `preload`ed on every page, removing the
+  flash of fallback text without adding a request origin.
+
+### Not changed, and why
+
+- **The join page** is untouched, as agreed: its tiers still live on the index.
+- **The form** still has no endpoint and no new promise was added.
+- **Names** still do not appear in the XI.
+
+### Verified
+
+- 11 routes: 0 horizontal overflow, 0 page errors, 0 4xx at 390 and 1280.
+- axe (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`): 0 violations on
+  `value.html`, `elite.html`, `contact.html` and the charter.
+- Search: "peca" → ArrowDown → Enter opens `governance/index.html#page-7` with page 7
+  active; a direct `#page-6` load opens page 6. Copy writes `creativenexus688@gmail.com`
+  and announces "copied to the clipboard".
+- `synapse.html` redirects to `value.html` (hash preserved).
+
 ## 2026-11-28 — The XI, self-hosted type, and the safe answers
 
 Three of the five open items closed without inventing anything.

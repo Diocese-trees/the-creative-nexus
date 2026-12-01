@@ -104,7 +104,7 @@
   for (const group of document.querySelectorAll('[data-tabs]')) {
     const tabs = [...group.querySelectorAll('[role="tab"]')];
 
-    const select = (tab) => {
+    const select = (tab, syncHash = false) => {
       for (const item of tabs) {
         const selected = item === tab;
         item.setAttribute('aria-selected', String(selected));
@@ -112,10 +112,25 @@
         const panel = document.getElementById(item.getAttribute('aria-controls'));
         if (panel) panel.hidden = !selected;
       }
+      // Deep links: governance/#page-4 opens page 4 and cites cleanly.
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (syncHash && panel && panel.id) {
+        history.replaceState(null, '', '#' + panel.id);
+      }
     };
 
+    const fromHash = () => {
+      const id = window.location.hash.slice(1);
+      return id ? tabs.find((tab) => tab.getAttribute('aria-controls') === id) || null : null;
+    };
+
+    window.addEventListener('hashchange', () => {
+      const wanted = fromHash();
+      if (wanted) select(wanted);
+    });
+
     for (const tab of tabs) {
-      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('click', () => select(tab, true));
       tab.addEventListener('keydown', (event) => {
         const index = tabs.indexOf(tab);
         let next = null;
@@ -131,7 +146,7 @@
       });
     }
 
-    const initial = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0];
+    const initial = fromHash() || tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0];
     if (initial) select(initial);
   }
 
@@ -276,7 +291,219 @@
   }
 
   /* ---------------------------------------------------------------------
-     9. Contact form — validation, draft autosave, honest delivery
+     9. Copy text — [data-copy] buttons, with a real fallback
+     --------------------------------------------------------------------- */
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    const status = document.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    button.insertAdjacentElement('afterend', status);
+    const original = button.textContent;
+
+    button.addEventListener('click', async () => {
+      const text = button.getAttribute('data-copy') || '';
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch (error) {
+        // Older browsers, or a page served over plain http: select the text.
+        const scratch = document.createElement('textarea');
+        scratch.value = text;
+        scratch.setAttribute('readonly', '');
+        scratch.style.position = 'fixed';
+        scratch.style.opacity = '0';
+        document.body.appendChild(scratch);
+        scratch.select();
+        try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+        scratch.remove();
+      }
+      const label = button.getAttribute('data-copy-label') || 'Copy';
+      button.textContent = copied ? 'Copied' : 'Select it above';
+      status.textContent = copied
+        ? (label + ': copied to the clipboard.')
+        : 'Copying was blocked. Select the text and copy it by hand.';
+      button.toggleAttribute('data-copied', copied);
+      setTimeout(() => {
+        button.textContent = original;
+        button.removeAttribute('data-copied');
+      }, 1800);
+    });
+  }
+
+  /* ---------------------------------------------------------------------
+     10. Site search — a dialog over assets/search-index.json
+         Opens with the header button, "/" or Ctrl/Cmd+K.
+     --------------------------------------------------------------------- */
+  (() => {
+    if (!window.fetch) return;
+    const host = document.querySelector('.menubar__inner') || document.querySelector('.ebar__inner');
+
+    const script = document.querySelector('script[src$="app.js"]');
+    const root = script ? script.src.replace(/app\.js(\?.*)?$/, '') : './';
+
+    if (host) {
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'themetoggle searchtoggle';
+      trigger.setAttribute('aria-label', 'Search the site');
+      trigger.setAttribute('data-search-open', '');
+      trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="themetoggle__icon"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.6 15.6 21 21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+      const theme = host.querySelector('.themetoggle');
+      if (theme) theme.before(trigger);
+      else host.appendChild(trigger);
+    }
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'search';
+    dialog.setAttribute('aria-label', 'Search the Creative Nexus');
+    dialog.innerHTML =
+      '<form class="search__form" method="dialog">' +
+        '<label class="sr-only" for="search-input">Search pages and sections</label>' +
+        '<input class="search__input" id="search-input" type="search" autocomplete="off" ' +
+          'placeholder="Search pages and sections" aria-describedby="search-status" />' +
+        '<button class="search__close" value="close" aria-label="Close search">Close</button>' +
+      '</form>' +
+      '<p class="search__status" id="search-status" role="status" aria-live="polite"></p>' +
+      '<ul class="search__results"></ul>';
+    document.body.appendChild(dialog);
+
+    const input = dialog.querySelector('.search__input');
+    const status = dialog.querySelector('.search__status');
+    const list = dialog.querySelector('.search__results');
+    let index = null;
+    let loading = null;
+
+    const START = [
+      { f: 'index.html', t: 'Home', k: 'Start' },
+      { f: 'synapse.html', t: 'Value', k: 'Start' },
+      { f: 'governance/index.html', t: 'Governance charter', k: 'Start' },
+      { f: 'contact.html', t: 'Contact', k: 'Start' }
+    ];
+
+    const load = () => {
+      if (index) return Promise.resolve(index);
+      if (!loading) {
+        loading = fetch(root + 'assets/search-index.json')
+          .then((res) => (res.ok ? res.json() : Promise.reject(new Error('index'))))
+          .then((data) => { index = data.entries || []; return index; })
+          .catch(() => { index = []; return index; });
+      }
+      return loading;
+    };
+
+    const render = (rows, query) => {
+      list.textContent = '';
+      for (const row of rows) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = root + row.f + (row.i ? '#' + row.i : '');
+        link.className = 'search__hit';
+        const title = document.createElement('span');
+        title.className = 'search__hit-title';
+        title.textContent = row.t;
+        const page = document.createElement('span');
+        page.className = 'search__hit-page';
+        page.textContent = row.h === 0 ? row.k : row.k;
+        link.append(title, page);
+        item.appendChild(link);
+        list.appendChild(item);
+      }
+      if (!query) {
+        status.textContent = 'Start here. Type a word to search every page.';
+      } else {
+        status.textContent = rows.length
+          ? rows.length + (rows.length === 1 ? ' result for ' : ' results for ') + '\u201c' + query + '\u201d'
+          : 'Nothing matched \u201c' + query + '\u201d. Try a section name, like Governance, Partners or Contact.';
+      }
+    };
+
+    const search = (raw) => {
+      const query = raw.trim().toLowerCase();
+      if (!query) { render(START, ''); return; }
+      const terms = query.split(/\s+/).filter(Boolean);
+      const scored = [];
+      for (const row of index || []) {
+        const hay = (row.t + ' ' + row.k).toLowerCase();
+        if (!terms.every((term) => hay.includes(term))) continue;
+        let score = row.h === 0 ? 3 : row.h === 2 ? 2 : 1;
+        if (row.t.toLowerCase().startsWith(terms[0])) score += 3;
+        for (const term of terms) if (row.t.toLowerCase().includes(term)) score += 2;
+        scored.push({ row, score });
+      }
+      scored.sort((a, b) => b.score - a.score);
+      render(scored.slice(0, 12).map((s) => s.row), query);
+    };
+
+    let timer = 0;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => search(input.value), 70);
+    });
+
+    input.addEventListener('keydown', (event) => {
+      // A search input swallows Escape to clear itself; close the dialog instead
+      // once there is nothing left to clear.
+      if (event.key === 'Escape') {
+        if (input.value) {
+          input.value = '';
+          search('');
+          event.preventDefault();
+        }
+        return;
+      }
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        const first = list.querySelector('a');
+        if (first) first.focus();
+      }
+    });
+
+    list.addEventListener('keydown', (event) => {
+      const links = [...list.querySelectorAll('a')];
+      const at = links.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        (links[at + 1] || links[0]).focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (at <= 0) input.focus();
+        else links[at - 1].focus();
+      }
+    });
+
+    const open = async () => {
+      if (dialog.open) return;
+      dialog.showModal();
+      await load();
+      input.value = '';
+      search('');
+      input.focus();
+    };
+
+    for (const opener of document.querySelectorAll('[data-search-open]')) {
+      opener.addEventListener('click', open);
+    }
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) ||
+        document.activeElement.isContentEditable;
+      if (dialog.open) return;
+      if (event.key === '/' && !typing) {
+        event.preventDefault();
+        open();
+      } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        open();
+      }
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     11. Contact form — validation, draft autosave, honest delivery
      --------------------------------------------------------------------- */
   const CONTACT = Object.assign(
     { endpoint: '', email: '' },
