@@ -3,6 +3,43 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-12-01 · Media system: gallery, slots and a drop-in studio
+
+Photographs now have somewhere to land without a backend. Every page gained a shared slot
+system, a new gallery page, and a browser tool that converts and registers media.
+
+### Added
+
+- **`gallery.html`.** A reel slider (scroll-snap, arrow keys, dots, off-slide video pauses)
+  and twelve frames driven by `assets/media-manifest.json`.
+- **`assets/media-manifest.json`.** One registry keyed by slot id (`gallery-01` … `hero-01`,
+  `event-01` … `about-02`). `pending` renders the plate, `published` renders the file.
+- **`assets/media.css` / `assets/media.js`.** Slot fill, slider, filter chips and studio
+  layout. Slots reuse the existing `.imgslot` component instead of a second system.
+- **`media-studio.html`.** An internal `noindex` workbench: multi-file drag and drop,
+  Canvas resize to a 1600px long edge, WebP at 82, mandatory alt text, manifest merge,
+  copy or download. `ENDPOINT` stays empty, so nothing leaves the browser.
+- **Placeholders.** Three slots on the home page, three on Events, two on About and the
+  home hero plate, all registered before the pictures exist.
+
+### Changed
+
+- **Navigation.** Gallery joined the primary nav and footer on every page except ELITE,
+  which keeps its own bar.
+- **Search.** `assets/search-index.json` rebuilt from the live headings, 142 entries.
+- **Sitemap.** `gallery.html` added, ten URLs.
+- **README.** Page table, repository map and asset list updated.
+
+### Removed
+
+- **`assets/screens/`.** Thirteen unreferenced screenshots, 1.6 MB, deleted.
+
+### Not changed, and why
+
+- **No upload server.** A static host cannot accept files. The studio spells out the
+  two-file handoff rather than faking a backend; set `ENDPOINT` in `media-studio.js` if
+  one is ever added.
+
 ## 2026-12-01 · Copy pass: no em dashes, written for the decision
 
 Every em dash is gone from the pages and from the script that writes messages at runtime,

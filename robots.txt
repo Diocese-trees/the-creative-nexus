@@ -1,4 +1,4 @@
-# The Creative Nexus — https://diocese-trees.github.io/the-creative-nexus/
+# The Creative Nexus · https://diocese-trees.github.io/the-creative-nexus/
 User-agent: *
 Allow: /
 

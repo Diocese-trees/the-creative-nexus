@@ -3,9 +3,10 @@
 The public website for **The Creative Nexus (TCN)** — a creative, branding and networking
 ecosystem in Karachi, Pakistan.
 
-A hand-written static site: ten public pages (eight indexable, two legal drafts), a branded 404, one preserved
-governance charter, a light and a dark theme, one shared design system and no build
-step. **Nothing to install, nothing to compile** — if you can open a file in a
+A hand-written static site: eleven public pages (nine indexable, two legal drafts), a
+branded 404, one preserved governance charter, a light and a dark theme, one shared
+design system and no build step. Media is registered in a single manifest; a browser
+tool converts and labels photographs without a server. **Nothing to install, nothing to compile** — if you can open a file in a
 browser, you can view and edit this site.
 
 **Live:** https://diocese-trees.github.io/the-creative-nexus/
@@ -88,7 +89,8 @@ layer wins on purpose, so the base design stays intact and reversible.
 | `index.html` | **Home** | Hero, the operational matrix (what / who / where-when), membership tiers, resources, join call-to-action. |
 | `value.html` | **Value** | What the network returns: the Wall of Symbiosis (six spotlights), a Social Impact section with audited-only counters, the Nine Philosophies with a sticky portrait, and “why community”. |
 | `elite.html` | **Elite** | A sub-site on the ELITE brand kit, in executive order: the wordmark cover, the five letters, the essence, the three brackets (what / when / who), seven virtues and five prohibitions, and the contact desk. |
-| `events.html` | **Events** | Four programme formats, a calendar that stays empty until dates are locked, and the “host a room” terms. |
+| `events.html` | **Events** | Four programme formats, a calendar that stays empty until dates are locked, the “host a room” terms, and three waiting room photographs. |
+| `gallery.html` | **Gallery** | A reel slider and twelve frames, each registered in `assets/media-manifest.json` and empty until a file and its alt text exist. Filters by events, community, ELITE and partners. |
 | `partners.html` | **Partners** | Eight confirmed-partner slots (all pending signature), six named working relationships, five future-partner categories, and what a partnership does and does not buy. |
 | `members.html` | **Members** | “Made possible by” — a consent-first wall of 24 numbered portrait seats, empty until a photo and a consent line arrive. |
 | `contact.html` | **Contact** | One form for joining, partnering, hosting, press and governance. It validates, keeps a local draft, and hands the message to a real channel. |
@@ -97,6 +99,7 @@ layer wins on purpose, so the base design stays intact and reversible.
 | `terms.html` | **Terms** | Draft terms: what the site is and is not, dates and registration, ownership of work. Marked `[DRAFT FOR LEGAL COUNSEL REVIEW]`, `noindex`. |
 | `governance/index.html` | **Governance** | The original nine-page Policy & Governance document, preserved in full. |
 | `404.html` | **Not found** | Branded error page, served by GitHub Pages for bad URLs. |
+| `media-studio.html` | **Media studio** | Internal `noindex` tool. Drop images or video, resize to 1600px, encode WebP, write alt text and captions, then download the files and the merged manifest. Nothing is uploaded. |
 
 ---
 
@@ -125,6 +128,8 @@ the-creative-nexus/
 ├── synapse.html          Redirect stub to value.html (old links)
 ├── elite.html            Elite — an executive sub-site on the ELITE kit
 ├── events.html           Events — formats and an honest empty calendar
+├── gallery.html          Gallery — reel slider and twelve manifest-driven frames
+├── media-studio.html     Internal tool: drop, convert, label and register media (noindex)
 ├── partners.html         Partners and future partners
 ├── members.html          “Made possible by” — consented member wall
 ├── contact.html          Contact form with local draft and handoff
@@ -138,14 +143,17 @@ the-creative-nexus/
 ├── app.js                Menu, tabs, filters, theme, form, back-to-top
 ├── assets/
 │   ├── fonts/            Self-hosted woff2 + fonts.css + OFL.txt
-│   ├── screens/          README screenshots
+│   ├── media.css         Slot, slider, grid and studio styles
+│   ├── media.js          Manifest hydration, slider and filters
+│   ├── media-studio.js   Drop zone, Canvas/WebP conversion, manifest output
+│   ├── media-manifest.json  Slot registry read by every page with media
 │   └── …                 Favicons, app icons, 1200×630 share image
 ├── docs/                 Process documentation (see below)
 ├── docs/legal/           MOU, speaker and NDA drafts, bracketed placeholders
 ├── governance/
 │   └── index.html        The full Policy & Governance document
 ├── robots.txt            Crawler instructions
-├── sitemap.xml           Nine public URLs
+├── sitemap.xml           Ten public URLs
 ├── site.webmanifest      Installable app name, icons, colours
 ├── .nojekyll             Serve files as-is on GitHub Pages
 ├── CHANGELOG.md          What changed, and why

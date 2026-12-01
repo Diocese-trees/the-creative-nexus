@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media studio · The Creative Nexus (TCN)</title>
+  <meta name="description" content="Convert, label and register photographs for the TCN site. Images are resized and compressed in the browser; nothing is uploaded." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#13294B" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B1622" media="(prefers-color-scheme: dark)" />
+  <script>
+    /* Set the colour theme before first paint. With no stored choice, follow the OS. */
+    (() => {
+      try {
+        const stored = localStorage.getItem('tcn-theme');
+        const dark = stored ? stored === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (error) { /* storage blocked: light is the safe default */ }
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="signal.css" />
+  <link rel="stylesheet" href="assets/media.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shared logo symbols -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="tcn-logo-secondary" viewBox="0 0 600 185">
+      <path fill="#FFFFFF" d="M 10,12 H 218 L 194,38 H 126 V 118 H 84 V 38 H 10 Z" />
+      <path fill="#FFFFFF" d="M 229,12 H 374 V 38 H 254 C 228,38 228,92 254,92 H 374 V 118 H 250 C 176,118 176,34 229,12 Z" />
+      <circle cx="318" cy="65" r="21" fill="#C59636" />
+      <path fill="#FFFFFF" d="M 386,12 H 434 L 588,118 H 538 L 410,38 H 386 Z" />
+      <path fill="#FFFFFF" d="M 386,47 H 410 L 427,58 V 118 H 386 Z" />
+      <path fill="#FFFFFF" d="M 547,12 H 588 V 105 L 547,76 Z" />
+      <text x="299" y="164" fill="#FFFFFF" font-family="'Bank Gothic', 'Michroma', sans-serif" font-size="22.5" font-weight="700" letter-spacing="11.2" text-anchor="middle">THE CREATIVE NEXUS</text>
+    </symbol>
+    <symbol id="tcn-logo-primary" viewBox="0 0 600 185">
+      <path fill="#13294B" d="M 10,12 H 218 L 194,38 H 126 V 118 H 84 V 38 H 10 Z" />
+      <path fill="#13294B" d="M 229,12 H 374 V 38 H 254 C 228,38 228,92 254,92 H 374 V 118 H 250 C 176,118 176,34 229,12 Z" />
+      <circle cx="318" cy="65" r="21" fill="#C59636" />
+      <path fill="#13294B" d="M 386,12 H 434 L 588,118 H 538 L 410,38 H 386 Z" />
+      <path fill="#13294B" d="M 386,47 H 410 L 427,58 V 118 H 386 Z" />
+      <path fill="#13294B" d="M 547,12 H 588 V 105 L 547,76 Z" />
+      <text x="299" y="164" fill="#13294B" font-family="'Bank Gothic', 'Michroma', sans-serif" font-size="22.5" font-weight="700" letter-spacing="11.2" text-anchor="middle">THE CREATIVE NEXUS</text>
+    </symbol>
+  </svg>
+
+  <header class="menubar">
+    <div class="menubar__inner">
+      <a class="menubar__logo" href="index.html" aria-label="The Creative Nexus · home">
+        <svg viewBox="0 0 600 185" role="img" aria-label="TCN · The Creative Nexus"><use href="#tcn-logo-secondary" /></svg>
+      </a>
+      <button class="menubar__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">&#x2630;</button>
+      <nav class="menubar__nav" id="site-nav" aria-label="Primary">
+        <a class="menubar__link" href="index.html">Home</a>
+        <a class="menubar__link" href="value.html">Value</a>
+        <a class="menubar__link" href="elite.html">Elite</a>
+        <a class="menubar__link" href="events.html">Events</a>
+        <a class="menubar__link" href="gallery.html">Gallery</a>
+        <a class="menubar__link" href="partners.html">Partners</a>
+        <a class="menubar__link" href="members.html">Members</a>
+        <a class="menubar__link" href="about.html">About</a>
+        <a class="menubar__link" href="contact.html">Contact</a>
+        <a class="menubar__link" href="governance/">Governance</a>
+      </nav>
+      <button class="themetoggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="themetoggle__icon themetoggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" />
+        </svg>
+        <svg class="themetoggle__icon themetoggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero page-hero--white" aria-label="Media studio">
+      <div class="wrap page-hero__inner">
+        <span class="page-hero__kicker">Tools / Media studio</span>
+        <h1 class="page-hero__title">Drop the pictures here</h1>
+        <p class="page-hero__lede">Pictures are resized, compressed and labelled in this browser. Nothing leaves your device, no account is needed, and the output is two things: the image files and a manifest the site reads.</p>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-label="Upload queue">
+      <div class="wrap">
+        <div class="mstudio">
+          <div>
+            <div class="mdrop" id="studio-drop" role="button" tabindex="0" aria-controls="studio-input" aria-label="Add images or video. Press Enter to open the file picker.">
+              <h3>Drop images or video</h3>
+              <p>JPEG, PNG, WebP or MP4. Images are capped at 1600px on the long edge and encoded as WebP at 82 quality. Video is registered as it is, with a size warning above 12 MB.</p>
+              <p style="margin-top:16px;"><span class="btn">Choose files</span></p>
+              <input id="studio-input" type="file" accept="image/*,video/*" multiple hidden />
+            </div>
+
+            <p class="mstudio__count" id="studio-count">No files yet</p>
+            <ul class="mqueue" id="studio-queue" aria-label="Files ready to register"></ul>
+            <p class="mstudio__note" id="studio-note" role="status" aria-live="polite"></p>
+          </div>
+
+          <aside class="mstudio__out" aria-label="Manifest output">
+            <h3>Four steps</h3>
+            <ol class="mstudio__steps">
+              <li>Drop files, then fill the slot, alt text, caption and tags on each card above.</li>
+              <li>Press Build manifest. The alt text check runs first.</li>
+              <li>Download the images and the manifest.</li>
+              <li>Put the images in <code>assets/media/</code> and replace <code>assets/media-manifest.json</code>. Commit, push, and Pages rebuilds in about a minute.</li>
+            </ol>
+            <div class="mbtnrow">
+              <button class="btn" id="studio-build" type="button">Build manifest</button>
+            </div>
+            <pre id="studio-out" tabindex="0"></pre>
+            <div class="mbtnrow">
+              <button class="btn" id="studio-download-files" type="button">Download images</button>
+              <button class="btn" id="studio-download-manifest" type="button">Download manifest</button>
+              <button class="btn btn--gold" id="studio-copy" type="button">Copy JSON</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div class="sitefoot__grid">
+        <div class="sitefoot__brand">
+          <svg viewBox="0 0 600 185" role="img" aria-label="TCN · The Creative Nexus"><use href="#tcn-logo-secondary" /></svg>
+          <p>A creative, branding and networking ecosystem in Karachi, built on one belief: talented people don't lack talent; they lack visibility.</p>
+          <p class="sitefoot__theme">Colour theme follows your system until you choose otherwise.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="value.html">Value</a></li>
+            <li><a href="elite.html">Elite</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Network</h3>
+          <ul>
+            <li><a href="members.html">Members</a></li>
+            <li><a href="partners.html">Partners</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:creativenexus688@gmail.com">Email</a></li>
+            <li><a href="governance/">Governance charter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sitefoot__base">
+        <span>© <span data-year>2026</span> The Creative Nexus · Karachi, Pakistan</span>
+        <span>Create together · Build identity · Connect people</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script src="assets/media-studio.js" defer></script>
+  <a class="totop" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" /></svg>
+  </a>
+</body>
+</html>
