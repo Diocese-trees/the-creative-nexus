@@ -52,8 +52,9 @@ specific next steps, no hype, no proof invented to be persuasive.
   errors, zero 4xx, zero horizontal overflow.
 - axe (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`): 0 violations on all
   twelve pages at both widths; the charter's nine tabs still switch and deep-link.
-- `git diff` is insertion/deletion balanced: 346 changed lines in, 346 out. No class,
-  id, href, `data-*` name, role or script logic was altered.
+- Page copy is insertion-balanced: 346 changed lines in, 346 out. With the script and
+  stylesheet comment edits the commit reads 435 in, 383 out. No class, id, href,
+  `data-*` name, role or script logic was altered.
 
 ## 2026-12-01 — Quality of life, and Synapse becomes Value
 
