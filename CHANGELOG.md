@@ -3,6 +3,45 @@
 All notable changes to the TCN website. Dates are ISO-8601. The palette, the "no shadows,
 no gradients" rule and the two-line copy cap are fixed constraints across every release.
 
+## 2026-12-01 · Contact desk and governance v1.1
+
+The contact page became the form, and the charter got a plain-language pass with three
+named commitments.
+
+### Changed
+
+- **`contact.html`.** The page is the form now. Nine topic cards replace the select
+  (Join, ELITE, Member wall, Partnership, Host an event, Social impact, Press,
+  Governance, Something else), with a live character count, a per-topic writing prompt
+  and a compact channel row. The "Honest state" box, the intro paragraph and the six-row
+  aside are gone; the one-line promise sits beside the button.
+- **`app.js` §11.** Topic handling rewritten for the radio group: `aria-invalid` lands on
+  the fieldset, errors clear on change, the draft keeps the chosen card, and the composed
+  note uses the visible card label (`Topic: Press`).
+- **`governance/index.html`.** Version 1.1. Every page rewritten in shorter, plainer
+  sentences. Section numbers now run 01–22 without duplicates. New "Three Commitments"
+  section (clear communication, commitment, Stoicism) with Marcus Aurelius
+  (*Meditations* 5.20 and 10.16, Gregory Hays translation), the refrain of Faiz Ahmad
+  Faiz's "Hum Dekhenge" (1979, translation ours) and a named nod to Jaun Elia with no
+  unverified quotation. The print-artifact spec boxes became "In plain words" summaries;
+  the icon-spec and headshot placeholder columns are gone.
+
+### Fixed
+
+- **Gold on white.** Page indicators, section numbers and table numerals now use
+  `--tcn-gold-ink` (`#8A6520`) on light surfaces. Axe reports zero contrast violations
+  in both themes and all nine tabs.
+- **Mobile tables.** Tighter cell padding below 720px; every table except the four-column
+  tier matrix fits without horizontal scroll at 390px.
+- **320px grids.** The Wall of Symbiosis and Wall of Partnerships grids used a fixed
+  290px/220px track minimum, which pushed 13px past a 320px screen. Both now use
+  `minmax(min(Npx, 100%), 1fr)`, and the sweep from 320 to 1920 reports no overflow.
+
+### Search
+
+- **`assets/search-index.json`.** Contact and governance entries rebuilt from the live
+  headings, 143 entries.
+
 ## 2026-12-01 · Media system: gallery, slots and a drop-in studio
 
 Photographs now have somewhere to land without a backend. Every page gained a shared slot

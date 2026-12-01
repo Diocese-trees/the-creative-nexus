@@ -503,7 +503,7 @@
   })();
 
   /* ---------------------------------------------------------------------
-     11. Contact form · validation, draft autosave, honest delivery
+     11. Contact form · topic cards, validation, draft, honest handoff
      --------------------------------------------------------------------- */
   const CONTACT = Object.assign(
     { endpoint: '', email: '' },
@@ -513,26 +513,42 @@
   const form = document.querySelector('[data-contact-form]');
   if (form) {
     const statusBox = form.querySelector('.form__status');
-    const topic = form.elements.topic;
     const draftKey = 'tcn-draft-contact';
-    const fields = ['name', 'email', 'organisation', 'topic', 'message'];
     const submitButton = form.querySelector('[type="submit"]');
+    const message = form.elements.message;
+    const counter = form.querySelector('[data-count-for="message"]');
+    const topicGroup = form.querySelector('[data-field-group="topic"]');
+    const topicRadios = topicGroup ? [...topicGroup.querySelectorAll('input[name="topic"]')] : [];
+
+    const topicValue = () => (form.elements.topic ? form.elements.topic.value : '');
+    const topicLabel = () => {
+      const checked = topicRadios.find((radio) => radio.checked);
+      const card = checked && checked.closest('.topicopt');
+      const text = card && card.querySelector('.topicopt__label');
+      return text ? text.textContent.trim() : '';
+    };
+    const setTopic = (value) => {
+      for (const radio of topicRadios) radio.checked = radio.value === value;
+    };
+
     if (submitButton) submitButton.textContent = CONTACT.endpoint ? 'Send message' : 'Prepare message';
 
+    // Deep links: contact.html?topic=press preselects that card.
     const params = new URLSearchParams(window.location.search);
-    if (topic && params.get('topic') && !topic.value) {
-      const wanted = params.get('topic');
-      if ([...topic.options].some((option) => option.value === wanted)) topic.value = wanted;
-    }
+    const wanted = params.get('topic');
+    if (wanted && topicRadios.some((radio) => radio.value === wanted)) setTopic(wanted);
 
-    const setError = (name, message) => {
-      const field = form.elements[name];
+    // Field lookup that understands the radio group.
+    const fieldFor = (name) => (name === 'topic' ? topicGroup : form.elements[name]);
+
+    const setError = (name, text) => {
+      const field = fieldFor(name);
       const box = form.querySelector(`[data-error-for="${name}"]`);
       if (!field) return;
-      if (message) {
+      if (text) {
         field.setAttribute('aria-invalid', 'true');
         if (box) {
-          box.textContent = message;
+          box.textContent = text;
           box.hidden = false;
         }
       } else {
@@ -561,9 +577,9 @@
         errors.push(email);
       } else setError('email');
 
-      if (!topic.value) {
-        setError('topic', 'Choose the closest topic.');
-        errors.push(topic);
+      if (!topicValue()) {
+        setError('topic', 'Choose the closest card.');
+        if (topicRadios[0]) errors.push(topicRadios[0]);
       } else setError('topic');
 
       if (message.value.trim().length < 20) {
@@ -585,20 +601,60 @@
     };
 
     // Clear an error as soon as the field is corrected.
-    for (const name of ['name', 'email', 'topic', 'message', 'consent']) {
-      const field = form.elements[name];
+    const watched = [
+      ['name', form.elements.name, 'input'],
+      ['email', form.elements.email, 'input'],
+      ['message', message, 'input'],
+      ['consent', form.elements.consent, 'change']
+    ];
+    for (const [name, field, eventName] of watched) {
       if (!field) continue;
-      const eventName = field.type === 'checkbox' || field.tagName === 'SELECT' ? 'change' : 'input';
       field.addEventListener(eventName, () => {
         if (field.getAttribute('aria-invalid') === 'true') setError(name);
       });
     }
+    if (topicGroup) {
+      topicGroup.addEventListener('change', () => {
+        if (topicGroup.getAttribute('aria-invalid') === 'true') setError('topic');
+      });
+    }
 
-    // Drafts: keep the words, not the consent. Cleared on send or on request.
+    // Live character count on the message.
+    if (counter && message) {
+      const paintCount = () => {
+        const n = message.value.trim().length;
+        counter.textContent = `${n} ${n === 1 ? 'character' : 'characters'}`;
+        counter.classList.toggle('is-ok', n >= 20);
+      };
+      message.addEventListener('input', paintCount);
+      paintCount();
+    }
+
+    // A short prompt under each topic, so the box is never just blank.
+    const PROMPTS = {
+      join: 'Who you are, what you make, and which room you want to join.',
+      elite: 'Your strongest work, and why the top tier fits.',
+      members: 'The portrait you have in mind, and the credit line.',
+      partner: 'What you bring, and what a partnership would look like.',
+      host: 'The event, the date, and what you can host or sponsor.',
+      impact: 'The school or community, and the change you want to make.',
+      press: 'The outlet, the angle, and your deadline.',
+      governance: 'The clause or decision you want to raise.',
+      other: 'Whatever it is. Start anywhere.'
+    };
+    const paintPrompt = () => {
+      if (!message) return;
+      message.placeholder = PROMPTS[topicValue()] || 'Who you are, what you make, and what you need.';
+    };
+    if (topicGroup) topicGroup.addEventListener('change', paintPrompt);
+    paintPrompt();
+
+    // Drafts: keep the words, not the consent. Cleared on request.
     const draftBar = document.querySelector('[data-draft-bar]');
+    const draftFields = ['name', 'email', 'organisation', 'message'];
     const saveDraft = () => {
-      const draft = {};
-      for (const name of fields) {
+      const draft = { topic: topicValue() };
+      for (const name of draftFields) {
         if (form.elements[name]) draft[name] = form.elements[name].value;
       }
       try {
@@ -624,9 +680,14 @@
     if (restored && draftBar) {
       draftBar.hidden = false;
       draftBar.querySelector('[data-draft-keep]').addEventListener('click', () => {
-        for (const name of fields) {
+        for (const name of draftFields) {
           if (restored[name] != null && form.elements[name]) form.elements[name].value = restored[name];
         }
+        if (restored.topic) {
+          setTopic(restored.topic);
+          paintPrompt();
+        }
+        if (message) message.dispatchEvent(new Event('input'));
         draftBar.hidden = true;
         form.elements.name.focus();
       });
@@ -644,7 +705,7 @@
       `Name: ${data.get('name')}`,
       `Email: ${data.get('email')}`,
       data.get('organisation') ? `Organisation: ${data.get('organisation')}` : null,
-      `Topic: ${data.get('topic')}`,
+      `Topic: ${topicLabel() || data.get('topic')}`,
       '',
       String(data.get('message'))
     ].filter((line) => line !== null).join('\n');
@@ -678,7 +739,7 @@
       linkedin.textContent = 'Open LinkedIn';
       const mail = document.createElement('a');
       mail.className = 'btn';
-      mail.href = `mailto:${CONTACT.email || ''}?subject=${encodeURIComponent('Website enquiry: ' + (form.elements.topic.value || 'general'))}&body=${encodeURIComponent(text)}`;
+      mail.href = `mailto:${CONTACT.email || ''}?subject=${encodeURIComponent('Website enquiry: ' + (topicLabel() || 'general'))}&body=${encodeURIComponent(text)}`;
       mail.textContent = 'Email instead';
       mail.hidden = !CONTACT.email;
       row.append(insta, linkedin, mail);

@@ -172,97 +172,117 @@
         <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / Contact</nav>
         <span class="page-hero__kicker">07 / Contact</span>
         <h1 class="page-hero__title">Write to the network</h1>
-        <p class="page-hero__lede">One form covers joining, ELITE applications, partnering, hosting, press and governance. Or skip the form and use a channel directly.</p>
+        <p class="page-hero__lede">Pick a reason, write a few lines, press one button.</p>
       </div>
     </section>
 
-    <section class="section section--white" id="form">
-      <div class="wrap split-2">
-        <div>
-          <span class="eyebrow">01 / The form</span>
-          <h2 class="section__title">Tell us who you are</h2>
-          <p class="section__intro">Nothing is stored on a server in this build. The Prepare message button composes the note, copies it, and shows the channel to send it.</p>
-
-          <div class="note" style="margin-bottom:22px;">
-            <strong>Honest state.</strong> The button prepares your message and copies it; you then send it by email, or paste it into a direct message. There is no server behind this page yet, so nothing is transmitted until you send it yourself.
+    <section class="section section--white" id="form" aria-label="Contact form">
+      <div class="wrap contact-wrap">
+        <form class="form" data-contact-form novalidate>
+          <div class="draftbar" data-draft-bar hidden>
+            <span>An unsent draft was found on this device.</span>
+            <span><button type="button" data-draft-keep>Restore it</button> · <button type="button" data-draft-discard>Discard</button></span>
           </div>
 
-          <form class="form" data-contact-form novalidate>
-            <div class="draftbar" data-draft-bar hidden>
-              <span>An unsent draft was found on this device.</span>
-              <span><button type="button" data-draft-keep>Restore it</button> · <button type="button" data-draft-discard>Discard</button></span>
+          <fieldset class="topicpick" data-field-group="topic">
+            <legend class="topicpick__legend">What is this about?</legend>
+            <div class="topicgrid">
+              <label class="topicopt">
+                <input type="radio" name="topic" value="join" required />
+                <span class="topicopt__label">Join</span>
+                <span class="topicopt__sub">Membership and the rooms</span>
+              </label>
+              <label class="topicopt">
+                <input type="radio" name="topic" value="elite" />
+                <span class="topicopt__label">ELITE</span>
+                <span class="topicopt__sub">Apply for the top tier</span>
+              </label>
+              <label class="topicopt">
+                <input type="radio" name="topic" value="members" />
+                <span class="topicopt__label">Member wall</span>
+                <span class="topicopt__sub">Portrait, profile, credit</span>
+              </label>
+              <label class="topicopt">
+                <input type="radio" name="topic" value="partner" />
+                <span class="topicopt__label">Partnership</span>
+                <span class="topicopt__sub">Brands and collaborators</span>
+              </label>
+              <label class="topicopt">
+                <input type="radio" name="topic" value="host" />
+                <span class="topicopt__label">Host an event</span>
+                <span class="topicopt__sub">Venue, sponsor, stage</span>
+              </label>
+              <label class="topicopt">
+                <input type="radio" name="topic" value="impact" />
+                <span class="topicopt__label">Social impact</span>
+                <span class="topicopt__sub">Schools and community</span>
+              </label>
+              <label class="topicopt">
+                <input type="radio" name="topic" value="press" />
+                <span class="topicopt__label">Press</span>
+                <span class="topicopt__sub">Interviews and media</span>
+              </label>
+              <label class="topicopt">
+                <input type="radio" name="topic" value="governance" />
+                <span class="topicopt__label">Governance</span>
+                <span class="topicopt__sub">Charter and policy</span>
+              </label>
+              <label class="topicopt">
+                <input type="radio" name="topic" value="other" />
+                <span class="topicopt__label">Something else</span>
+                <span class="topicopt__sub">Say it your own way</span>
+              </label>
             </div>
+            <p class="field__error" id="err-topic" data-error-for="topic" hidden></p>
+          </fieldset>
 
-            <div class="form__grid">
-              <div class="field">
-                <label for="name">Your name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
-                <p class="field__error" id="err-name" data-error-for="name" hidden></p>
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email" />
-                <p class="field__error" id="err-email" data-error-for="email" hidden></p>
-              </div>
-              <div class="field">
-                <label for="organisation">Organisation <span style="text-transform:none;letter-spacing:0;">(optional)</span></label>
-                <input id="organisation" name="organisation" type="text" autocomplete="organization" />
-              </div>
-              <div class="field">
-                <label for="topic">Topic</label>
-                <select id="topic" name="topic" required aria-describedby="err-topic">
-                  <option value="">Choose one</option>
-                  <option value="join">Join the network</option>
-                  <option value="elite">ELITE application</option>
-                  <option value="members">Member wall / portrait</option>
-                  <option value="partner">Partnership</option>
-                  <option value="host">Host or sponsor an event</option>
-                  <option value="impact">Social impact</option>
-                  <option value="press">Press</option>
-                  <option value="governance">Governance</option>
-                  <option value="other">Something else</option>
-                </select>
-                <p class="field__error" id="err-topic" data-error-for="topic" hidden></p>
-              </div>
-              <div class="field field--full">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" required aria-describedby="hint-message err-message"></textarea>
-                <p class="field__hint" id="hint-message">Who you are, what you make, and what you need. Twenty characters minimum; there is no maximum worth enforcing.</p>
-                <p class="field__error" id="err-message" data-error-for="message" hidden></p>
-              </div>
-              <div class="field field--full">
-                <label class="consent" for="consent">
-                  <input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="err-consent" />
-                  <span>I agree that TCN may reply to the address above. Nothing is added to a mailing list.</span>
-                </label>
-                <p class="field__error" id="err-consent" data-error-for="consent" hidden></p>
-              </div>
-              <div class="hp" aria-hidden="true">
-                <label for="_gotcha">Leave this field blank</label>
-                <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
-              </div>
+          <div class="form__grid">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="err-name" />
+              <p class="field__error" id="err-name" data-error-for="name" hidden></p>
             </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email" />
+              <p class="field__error" id="err-email" data-error-for="email" hidden></p>
+            </div>
+            <div class="field">
+              <label for="organisation">Organisation <span style="text-transform:none;letter-spacing:0;">(optional)</span></label>
+              <input id="organisation" name="organisation" type="text" autocomplete="organization" />
+            </div>
+            <div class="field field--full">
+              <label for="message">Your message</label>
+              <textarea id="message" name="message" required aria-describedby="hint-message err-message"></textarea>
+              <p class="field__hint" id="hint-message"><span class="field__count" data-count-for="message">0 characters</span> · 20 minimum.</p>
+              <p class="field__error" id="err-message" data-error-for="message" hidden></p>
+            </div>
+            <div class="field field--full">
+              <label class="consent" for="consent">
+                <input id="consent" name="consent" type="checkbox" value="yes" aria-describedby="err-consent" />
+                <span>TCN may reply to the address above. No mailing list, no passing it on.</span>
+              </label>
+              <p class="field__error" id="err-consent" data-error-for="consent" hidden></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="_gotcha">Leave this field blank</label>
+              <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+          </div>
 
-            <div class="form__foot">
-              <button class="btn btn--gold" type="submit">Prepare message</button>
-              <p class="form__status" role="status" aria-live="polite"></p>
-            </div>
-          </form>
+          <div class="form__foot">
+            <button class="btn btn--gold" type="submit">Prepare message</button>
+            <p class="field__hint">The page composes the note and copies it. Nothing is sent until you send it.</p>
+          </div>
+
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="channels" aria-label="Other channels">
+          <a class="channel" href="mailto:creativenexus688@gmail.com"><b>Email</b>creativenexus688@gmail.com</a>
+          <a class="channel" href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer"><b>Instagram</b>@tcncreativenexus</a>
+          <a class="channel" href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer"><b>LinkedIn</b>TCN showcase</a>
         </div>
-
-        <aside aria-label="Other channels">
-          <span class="eyebrow">02 / Channels</span>
-          <ul class="aside-list">
-            <li><b>Email</b><a href="mailto:creativenexus688@gmail.com">creativenexus688@gmail.com</a>
-              <button class="copybtn" type="button" data-copy="creativenexus688@gmail.com" data-copy-label="Email address">Copy</button>
-              Proposals, documents and anything that needs an attachment.</li>
-            <li><b>Instagram</b><a href="https://www.instagram.com/tcncreativenexus/" target="_blank" rel="noopener noreferrer">@tcncreativenexus</a> · Direct messages reach the desk.</li>
-            <li><b>LinkedIn</b><a href="https://www.linkedin.com/showcase/tcnthecreativenexus/" target="_blank" rel="noopener noreferrer">TCN showcase</a> · Partnership and press enquiries.</li>
-            <li><b>Response</b>No response time is promised. A reply comes from the account you wrote to.</li>
-            <li><b>Your data</b>This page keeps a draft in your browser only. Nothing is transmitted or stored on a server.</li>
-            <li><b>Portraits</b>Member photos follow the consent rule on <a href="members.html">the wall</a>.</li>
-          </ul>
-        </aside>
       </div>
     </section>
   </main>
