@@ -1,12 +1,26 @@
-# The Creative Nexus — website
+﻿<h1 align="center">The Creative Nexus (TCN) &amp; ELITE</h1>
 
-The public website for **The Creative Nexus (TCN)** — a creative, branding and networking
+<h3 align="center">Create together. Build identity. Connect people.</h3>
+
+<p align="center">
+  A creative, branding, and networking ecosystem in Karachi, Pakistan. A community site currently looking for care, built with zero build step and including the <strong>ELITE</strong> sub-brand and the full Policy &amp; Governance charter.
+</p>
+
+<p align="center">
+  <a href="https://diocese-trees.github.io/the-creative-nexus/"><img src="https://img.shields.io/badge/Live%20Site-TCN%20%26%20ELITE-0f766e?style=flat-square&logo=githubpages&logoColor=white" alt="TCN Live Site"></a>
+  <a href="https://diocese-trees.github.io/the-creative-nexus/elite.html"><img src="https://img.shields.io/badge/Sub--Brand-ELITE-115e59?style=flat-square" alt="ELITE Sub-Brand"></a>
+  <a href="docs/README.md"><img src="https://img.shields.io/badge/Docs-Read-374151?style=flat-square&logo=readthedocs&logoColor=white" alt="TCN Docs"></a>
+</p>
+
+---
+
+The public website for **The Creative Nexus (TCN)**: a creative, branding and networking
 ecosystem in Karachi, Pakistan.
 
 A hand-written static site: eleven public pages (nine indexable, two legal drafts), a
 branded 404, one preserved governance charter, a light and a dark theme, one shared
 design system and no build step. Media is registered in a single manifest; a browser
-tool converts and labels photographs without a server. **Nothing to install, nothing to compile** — if you can open a file in a
+tool converts and labels photographs without a server. **Nothing to install, nothing to compile**: if you can open a file in a
 browser, you can view and edit this site.
 
 **Live:** https://diocese-trees.github.io/the-creative-nexus/
@@ -40,16 +54,16 @@ browser, you can view and edit this site.
 
 ## What this is
 
-TCN's site does two jobs. It presents the network — the Value page, the Elite
-track, the people and the philosophies — and it publishes the full **Policy & Governance**
+TCN's site does two jobs. It presents the network: the Value page, the Elite
+track, the people and the philosophies: and it publishes the full **Policy & Governance**
 charter without alteration. It is designed to stay honest: every unknown name, photograph,
 partner and metric is marked `TBD`, and every image slot is a real, captioned design
 object rather than a grey box.
 
 Under the hood it is plain HTML, CSS and a small amount of JavaScript. The original
 design lives untouched in `styles.css` (wrapped in a CSS cascade layer called `legacy`);
-2026-era behaviour — scroll reveals, container queries, contrast repairs, print and
-motion support — lives in `signal.css` (layer `signal`). Cascade layers mean the newer
+2026-era behaviour: scroll reveals, container queries, contrast repairs, print and
+motion support: lives in `signal.css` (layer `signal`). Cascade layers mean the newer
 layer wins on purpose, so the base design stays intact and reversible.
 
 ---
@@ -68,15 +82,15 @@ layer wins on purpose, so the base design stays intact and reversible.
 | **About** | **Governance** |
 | ![About](assets/screens/about-hero.png) | ![Governance](assets/screens/governance.png) |
 
-**Dark theme** — the same pages with the palette re-pointed, not inverted:
+**Dark theme**: the same pages with the palette re-pointed, not inverted:
 
 ![Home in dark mode](assets/screens/home-dark.png)
 
-**ELITE in dark mode** — the sub-brand's own Teal Tether field is kept in both themes:
+**ELITE in dark mode**: the sub-brand's own Teal Tether field is kept in both themes:
 
 ![ELITE in dark mode](assets/screens/elite-dark.png)
 
-**Phone layout** — the hero reflows to rail card → plate → statement → action:
+**Phone layout**: the hero reflows to rail card → plate → statement → action:
 
 <img src="assets/screens/mobile-home.png" alt="Home page on a 390px phone" width="330">
 
@@ -92,7 +106,7 @@ layer wins on purpose, so the base design stays intact and reversible.
 | `events.html` | **Events** | Four programme formats, a calendar that stays empty until dates are locked, the “host a room” terms, and three waiting room photographs. |
 | `gallery.html` | **Gallery** | A reel slider and twelve frames, each registered in `assets/media-manifest.json` and empty until a file and its alt text exist. Filters by events, community, ELITE and partners. |
 | `partners.html` | **Partners** | Eight confirmed-partner slots (all pending signature), six named working relationships, five future-partner categories, and what a partnership does and does not buy. |
-| `members.html` | **Members** | “Made possible by” — a consent-first wall of 24 numbered portrait seats, empty until a photo and a consent line arrive. |
+| `members.html` | **Members** | “Made possible by”: a consent-first wall of 24 numbered portrait seats, empty until a photo and a consent line arrive. |
 | `contact.html` | **Contact** | One form for joining, partnering, hosting, press and governance. It validates, keeps a local draft, and hands the message to a real channel. |
 | `about.html` | **About** | Mission and vision, the eleven-seat core XI (a cricket batting order) with filters, the escalation protocol, roadmap and compliance summaries. |
 | `privacy.html` | **Privacy** | Draft notice: what the browser stores, which third parties a page contacts, and what is not collected. Marked `[DRAFT FOR LEGAL COUNSEL REVIEW]`, `noindex`. |
@@ -124,14 +138,14 @@ There is no dependency install, no bundler and no environment file.
 ```
 the-creative-nexus/
 ├── index.html            Home
-├── value.html            Value — what the network returns
+├── value.html            Value: what the network returns
 ├── synapse.html          Redirect stub to value.html (old links)
-├── elite.html            Elite — an executive sub-site on the ELITE kit
-├── events.html           Events — formats and an honest empty calendar
-├── gallery.html          Gallery — reel slider and twelve manifest-driven frames
+├── elite.html            Elite: an executive sub-site on the ELITE kit
+├── events.html           Events: formats and an honest empty calendar
+├── gallery.html          Gallery: reel slider and twelve manifest-driven frames
 ├── media-studio.html     Internal tool: drop, convert, label and register media (noindex)
 ├── partners.html         Partners and future partners
-├── members.html          “Made possible by” — consented member wall
+├── members.html          “Made possible by”: consented member wall
 ├── contact.html          Contact form with local draft and handoff
 ├── privacy.html          Draft privacy notice (noindex until signed off)
 ├── terms.html            Draft terms of use (noindex until signed off)
@@ -178,7 +192,7 @@ repository** for brand assets and approved copy; it is ignored here.
 | Slate Charcoal | `#222B35` | Body text |
 | Border Rule | `#D6DCE5` | Thin dividers |
 
-**Type:** Bank Gothic (display, uppercase — falls back to Michroma), Plus Jakarta Sans
+**Type:** Bank Gothic (display, uppercase: falls back to Michroma), Plus Jakarta Sans
 (body), JetBrains Mono (labels). Gold text on white uses the derived `--gold-ink`
 (`#8A6520`, 5.30:1) to pass WCAG AA.
 
@@ -202,7 +216,7 @@ inline script, so there is no flash. The choice is stored in `localStorage`
 bar carries a 40×36px toggle with sun/moon icons, an `aria-pressed` state and a label
 that names the action. Both `theme-color` metas swap so the phone status bar matches.
 Because every legacy rule was tokenised first, dark mode is a re-pointing of
-`--white`, `--navy`, `--charcoal` and the glass surfaces — the ~seven places that used
+`--white`, `--navy`, `--charcoal` and the glass surfaces: the ~seven places that used
 navy as a *background* are explicitly re-mapped to `--surface-deep`.
 
 The state is re-checked with axe in both themes, not just in light.
@@ -222,7 +236,7 @@ the sub-brand.
 
 The page is ordered like a board paper, not a campaign: cover, the five letters
 (Empower / Longevity / Intention / Tether / Encourage), the essence with the kit's
-Bulleh Shah line, **the three brackets — what, when, who — in that order**, the pull
+Bulleh Shah line, **the three brackets: what, when, who: in that order**, the pull
 quote, the standard (seven virtues plus the kit's five prohibitions) and a contact desk
 that closes the page. The brackets carry detail rows instead of slogans; the contact
 desk lists real channels only, leaves the inbox as `TBD`, says what to send, and hands
@@ -233,7 +247,7 @@ alabaster the page uses the derived `--e-gold-ink` (`#7A5E22`), and the teal fie
 alabaster ink. The wordmark and the E monogram on the page are the kit's own artwork,
 keyed off its teal ground so they sit on the brand field at any width
 (`assets/elite/`), with Obsidian single-ink variants for light surfaces and gold
-variants for dark — not letterforms retyped in a web font. The kit's clear-space rule
+variants for dark: not letterforms retyped in a web font. The kit's clear-space rule
 (X = cap height) and its 62% circular-avatar safe zone are applied in CSS.
 
 ---
@@ -250,7 +264,7 @@ partner mark and the 404 composition.
 
 Registration brackets are drawn in CSS, not inside the SVG, because `slice` cropping
 would cut SVG marks at some aspect ratios. To place a real photo, drop it in `images/`
-and replace the plate's `<svg>` with an `<img>` in the same wrapper — `:has(> img)`
+and replace the plate's `<svg>` with an `<img>` in the same wrapper: `:has(> img)`
 removes the plate chrome automatically.
 
 ---
@@ -266,14 +280,14 @@ The `docs/` folder is the process counterpart to the code.
 | [docs/content-playbook.md](docs/content-playbook.md) | Idea → classify → research → angle → hook → story → format → review → learn. |
 | [docs/copy-standards.md](docs/copy-standards.md) | Decision-first copy, the evidence rule, page and social frameworks, scoring rubric. |
 | [docs/release-process.md](docs/release-process.md) | Back up → check → publish → verify the live site. |
-| [docs/plan-2026-expansion.md](docs/plan-2026-expansion.md) | The approved scope for themes, new pages, the form and the walls — plan first, then execution. |
+| [docs/plan-2026-expansion.md](docs/plan-2026-expansion.md) | The approved scope for themes, new pages, the form and the walls: plan first, then execution. |
 | [docs/legal/](docs/legal/README.md) | MOU, speaker and mutual-NDA drafts. Every one is `[DRAFT FOR LEGAL COUNSEL REVIEW]` with bracketed placeholders. |
 
 **How the team playbooks are applied.** The Advegen *Method* and *Advertising
 Copywriting* playbooks were written for paid social and search. Their transferable parts
 are implemented here as process, not pasted in:
 
-- the Method's decision pipeline is the **content playbook** — format is chosen after the
+- the Method's decision pipeline is the **content playbook**: format is chosen after the
   idea, angle and evidence, never first;
 - the Copywriting Playbook's **evidence rule** is the site's no-fabrication rule:
   unsupported claims become `TBD`, not plausible fiction;
@@ -305,7 +319,7 @@ are implemented here as process, not pasted in:
 
 Every page carries the same head block:
 
-- `canonical` — the one true URL for the page.
+- `canonical`: the one true URL for the page.
 - Open Graph and Twitter tags with the **1200×630** `assets/og-image.png`, so link
   previews crop correctly on X, LinkedIn and WhatsApp.
 - Favicon set (`.ico`, `.svg`, `apple-touch-icon`) and an installable `webmanifest`.
@@ -348,7 +362,7 @@ There is **no inbox wired to the contact form** yet. No form provider or email a
 been supplied, so the form never claims to send. It validates, keeps a draft in the
 visitor's browser, composes the message, copies it to the clipboard and offers the
 public Instagram and LinkedIn channels for the actual send. To turn on delivery, set one
-value — no code change:
+value: no code change:
 
 ```html
 <script>window.TCN_CONTACT = { endpoint: "https://…", email: "optional@…" };</script>
@@ -367,7 +381,7 @@ Value is activated at Creative Nexus.
 Where others say, “Pay us for promos and ads,” we say: *you don't need to pay us a single
 cent of your hard-earned money. Just give us your brand.*
 
-Built on one belief: **talented people don't lack talent — they lack visibility.**
+Built on one belief: **talented people don't lack talent: they lack visibility.**
 
 - **Mission:** help talent get the recognition they need to become self-sufficient professionals.
 - **Vision:** support budding startups, SMEs and other verticals to become self-independent.
