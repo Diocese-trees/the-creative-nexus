@@ -45,24 +45,14 @@ a {
 }
 
 .tcn-brand {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  font-size: 1.2rem;
-  color: var(--tcn-navy);
+  display: inline-flex;
+  align-items: center;
 }
 
-.tcn-dot {
-  color: var(--tcn-gold);
-}
-
-.tcn-brand__sub {
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  font-weight: 700;
-  color: var(--tcn-muted);
+.tcn-brand__svg {
+  height: 36px;
+  width: auto;
+  display: block;
 }
 
 .tcn-nav {
@@ -709,6 +699,16 @@ a {
   margin: 0.65rem 0 0;
   color: var(--tcn-muted);
   font-size: 0.94rem;
+}
+
+.tcn-pill {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--tcn-border);
+  background: #ffffff;
+  color: var(--tcn-navy);
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 @media (max-width: 720px) {

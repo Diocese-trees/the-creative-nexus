@@ -5,13 +5,15 @@ import Footer from './components/Footer.jsx';
 import SpotlightCard from './components/SpotlightCard.jsx';
 import ElitePage from './components/ElitePage.jsx';
 import {
+  ALL_PILLARS,
   APPLY_TRACKS,
   CURRENT_EVENT,
   FLOW_STEPS,
   LANDING_FAQ,
+  MAIN_PILLARS,
+  MEMBER_GAINS,
   SHOWREEL_ROWS,
   TCN_PAGES,
-  WHAT_WE_DO,
 } from './data/pages.js';
 
 function MediaStrip({ items }) {
@@ -136,15 +138,14 @@ function QuestionStrip() {
 function HomePage() {
   return (
     <>
-      {/* Hero with quirky 2D word art */}
       <section className="lo-hero">
         <div className="lo-ghost" aria-hidden="true">TCN</div>
-        <p className="lo-kicker">THE CREATIVE NEXUS · KARACHI, PAKISTAN</p>
+        <p className="lo-kicker">The Synapse is activated at Creative Nexus</p>
         <h1 className="lo-display">
-          <span>BUILT</span> TO CREATE.
+          <span>Support Circles</span> Reborn.
         </h1>
         <p className="lo-lead">
-          A governed membership community where Pakistan’s builders, designers, and strategists turn raw ideas into shipped work.
+          Say Goodbye to Gatekeepers. Stay Connected to be Promoted.
         </p>
         <HeroArt />
         <div className="tcn-actions">
@@ -157,60 +158,55 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Unique Proposition */}
-      <section className="lo-section" aria-label="Unique Proposition">
-        <p className="lo-kicker">UNIQUE PROPOSITION</p>
-        <h2 className="lo-heading">NOT ANOTHER FEED.</h2>
+      <section className="lo-section" aria-label="Our Belief">
+        <p className="lo-kicker">Unique Proposition</p>
+        <h2 className="lo-heading">Just give us your brand.</h2>
         <div className="tcn-usp">
           <p>
-            Offline rooms in Karachi, honest peer critique, clear governance, and documented credit on every project shipped under TCN.
+            Talented people do not lack talent. They lack visibility, the right platform, the right people, and the right mentors. You do not need to pay us a single cent of your hard-earned money.
           </p>
         </div>
       </section>
 
-      {/* Mission & Vision */}
       <section className="lo-section" aria-label="Mission and Vision">
         <div className="tcn-grid">
           <SpotlightCard>
-            <p className="lo-tag">MISSION</p>
-            <h3>Turn talent into output</h3>
-            <p>Give creators a structured, high-signal room where ideas get tested, built, and credited.</p>
+            <p className="lo-tag">Mission</p>
+            <h3>Self-sufficient talent</h3>
+            <p>To help talent get the recognition they need to become self-sufficient professionals.</p>
           </SpotlightCard>
           <SpotlightCard>
-            <p className="lo-tag">VISION</p>
-            <h3>A national builder network</h3>
-            <p>Connect cities across Pakistan through governed creative communities that actually execute.</p>
+            <p className="lo-tag">Vision</p>
+            <h3>Independent startups</h3>
+            <p>To support budding startups, SMEs, and other verticals to become self-independent.</p>
           </SpotlightCard>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="lo-section" aria-label="Values">
-        <p className="lo-kicker">VALUES</p>
-        <h2 className="lo-heading">HOW WE MOVE</h2>
+      <section className="lo-section" aria-label="Content Pillars and Values">
+        <p className="lo-kicker">Main Pillars</p>
+        <h2 className="lo-heading">Creativity. Storytelling. Empathy.</h2>
         <div className="tcn-grid">
-          <SpotlightCard>
-            <h3>Verified Craft</h3>
-            <p>Output speaks louder than titles or noise.</p>
-          </SpotlightCard>
-          <SpotlightCard>
-            <h3>Attribution</h3>
-            <p>Every contributor gets documented credit.</p>
-          </SpotlightCard>
-          <SpotlightCard>
-            <h3>Governance</h3>
-            <p>Open rules and accountable leadership.</p>
-          </SpotlightCard>
+          {MAIN_PILLARS.map((p) => (
+            <SpotlightCard key={p.title}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </SpotlightCard>
+          ))}
+        </div>
+        <div className="lo-subnav" style={{ marginTop: '1.25rem', justifyContent: 'flex-start' }}>
+          {ALL_PILLARS.map((pillar) => (
+            <span key={pillar} className="tcn-pill">{pillar}</span>
+          ))}
         </div>
       </section>
 
-      {/* What do we do + Flowchart */}
       <section className="lo-section" aria-label="What we do">
-        <p className="lo-kicker">WHAT WE DO</p>
-        <h2 className="lo-heading">FROM IDEA TO IMPACT</h2>
+        <p className="lo-kicker">What we do</p>
+        <h2 className="lo-heading">For you, inside TCN</h2>
         <Flowchart />
         <div className="lo-stack" style={{ marginTop: '1.5rem' }}>
-          {WHAT_WE_DO.map((item, idx) => (
+          {MEMBER_GAINS.map((item, idx) => (
             <div
               key={item}
               className={`lo-band ${idx % 2 === 0 ? 'lo-band--navy' : 'lo-band--ink'}`}
@@ -222,10 +218,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 3-row Showreel */}
       <Showreel />
-
-      {/* Question-based strip */}
       <QuestionStrip />
     </>
   );
