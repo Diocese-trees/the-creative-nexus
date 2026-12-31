@@ -1,12 +1,13 @@
 import { NavLink } from 'react-router-dom';
 
 const NAV_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/value', label: 'Value' },
-  { to: '/events', label: 'Events' },
-  { to: '/members', label: 'Members' },
-  { to: '/partners', label: 'Partners' },
-  { to: '/about', label: 'About' },
+  { to: '/who-we-are', label: 'Who we are' },
+  { to: '/why-community', label: 'Why' },
+  { to: '/faces', label: 'Faces' },
+  { to: '/partners/organizations', label: 'Partners' },
+  { to: '/planned', label: 'Planned' },
+  { to: '/resources', label: 'Resources' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 export default function Header() {
@@ -21,14 +22,13 @@ export default function Header() {
           <NavLink
             key={item.to}
             to={item.to}
-            end={item.to === '/'}
             className={({ isActive }) => (isActive ? 'is-active' : '')}
           >
             {item.label}
           </NavLink>
         ))}
         <NavLink className="tcn-nav__cta" to="/apply">
-          Join
+          Apply
         </NavLink>
       </nav>
     </header>

@@ -1,10 +1,35 @@
 import { useState } from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, Link, NavLink } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import SpotlightCard from './components/SpotlightCard.jsx';
 import ElitePage from './components/ElitePage.jsx';
-import { ACTIVITIES, CURRENT_EVENT, MEMBERSHIP_TIERS, PAGES } from './data/pages.js';
+import { ACTIVITIES, APPLY_TRACKS, CURRENT_EVENT, TCN_PAGES } from './data/pages.js';
+
+function MediaStrip({ items }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <section className="lo-media-grid" aria-label="Images and videos showcase">
+      {items.map((m) => (
+        <div key={m.label} className={`lo-media-slot lo-media-slot--${m.type}`}>
+          <span className="lo-media-badge">{m.type === 'video' ? 'VIDEO' : 'IMAGE'}</span>
+          <strong>{m.label}</strong>
+          <p>{m.caption}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function PartnerSubnav() {
+  return (
+    <nav className="lo-subnav" aria-label="Partner categories">
+      <NavLink to="/partners/organizations">Organizations</NavLink>
+      <NavLink to="/partners/businesses">Businesses</NavLink>
+      <NavLink to="/partners/startups">Startups</NavLink>
+    </nav>
+  );
+}
 
 function ActivityStack() {
   return (
@@ -26,54 +51,12 @@ function ActivityStack() {
   );
 }
 
-function SessionCard() {
-  const { meta } = PAGES.events;
-  return (
-    <section className="lo-venue" aria-label="Next TCN Gathering">
-      <p className="lo-kicker">NEXT GATHERING · LINKED OUT</p>
-      <div className="lo-venue__grid">
-        {meta.map((m) => (
-          <div key={m.label} className="lo-venue__item">
-            <span className="lo-venue__label">{m.label}</span>
-            <p className="lo-venue__value">{m.value}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function TiersGrid() {
-  return (
-    <section className="lo-section" aria-label="TCN Membership Tiers">
-      <p className="lo-kicker">THE CREATIVE NEXUS</p>
-      <h2 className="lo-heading">MEMBERSHIP</h2>
-      <div className="tcn-grid">
-        {MEMBERSHIP_TIERS.map((tier) => (
-          <SpotlightCard key={tier.name}>
-            <p className="lo-tag">{tier.tag}</p>
-            <h3>{tier.name}</h3>
-            <ul className="lo-perks">
-              {tier.perks.map((perk) => (
-                <li key={perk}>{perk}</li>
-              ))}
-            </ul>
-            <Link className="lo-link" to="/apply">
-              Request access →
-            </Link>
-          </SpotlightCard>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function HomePage() {
   return (
     <>
       <section className="lo-hero">
         <div className="lo-ghost" aria-hidden="true">TCN</div>
-        <p className="lo-kicker">KARACHI, PAKISTAN · EST. FOR BUILDERS</p>
+        <p className="lo-kicker">KARACHI, PAKISTAN</p>
         <h1 className="lo-display">
           <span>THE CREATIVE</span> NEXUS
         </h1>
@@ -86,29 +69,38 @@ function HomePage() {
         </div>
         <div className="tcn-actions">
           <Link className="tcn-btn tcn-btn--primary" to="/apply">
-            Join TCN
+            Apply for Membership
           </Link>
-          <Link className="tcn-btn" to="/events">
-            See Linked Out
+          <Link className="tcn-btn" to="/who-we-are">
+            Who we are
           </Link>
         </div>
       </section>
 
-      <TiersGrid />
+      <MediaStrip
+        items={[
+          { type: 'video', label: 'TCN Showcase Reel', caption: 'Video showcase slot' },
+          { type: 'image', label: 'Linked Out Karachi', caption: 'Event photography slot' },
+          { type: 'image', label: 'Community Rooms', caption: 'Member photography slot' },
+        ]}
+      />
+
       <ActivityStack />
-      <SessionCard />
     </>
   );
 }
 
-function SectionPage({ page }) {
+function ContentRoute({ slug, isPartner = false }) {
+  const page = TCN_PAGES[slug];
   return (
     <>
       <section className="lo-hero lo-hero--compact">
         <p className="lo-kicker">{page.eyebrow}</p>
         <h1 className="lo-display">{page.title}</h1>
         <p className="lo-lead">{page.lead}</p>
+        {isPartner && <PartnerSubnav />}
       </section>
+      <MediaStrip items={page.media} />
       <section className="tcn-grid" aria-label={page.title}>
         {page.cards.map((card) => (
           <SpotlightCard key={card.title}>
@@ -121,24 +113,65 @@ function SectionPage({ page }) {
   );
 }
 
-function EventsPage() {
+function ApplyPage() {
+  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState('');
+  const [city, setCity] = useState('Karachi');
+  const [track, setTrack] = useState(APPLY_TRACKS[0].value);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    setSubmitted(true);
+  };
+
   return (
-    <>
-      <section className="lo-hero lo-hero--compact">
-        <p className="lo-kicker">{PAGES.events.eyebrow}</p>
-        <h1 className="lo-display">
-          <span>LINKED</span> OUT
-        </h1>
-        <p className="lo-lead">{PAGES.events.lead}</p>
-      </section>
-      <SessionCard />
-      <ActivityStack />
-    </>
+    <section className="lo-section lo-apply">
+      <p className="lo-kicker">APPLICATIONS</p>
+      <h1 className="lo-display">
+        <span>APPLY</span> TO TCN
+      </h1>
+      <p className="lo-lead">Apply for membership or become part of the team.</p>
+
+      {submitted ? (
+        <div className="lo-confirm">
+          <h2>Received, {name}.</h2>
+          <p>
+            Track: <strong>{track}</strong> · City: <strong>{city}</strong>.
+          </p>
+          <p>We review every application personally.</p>
+          <button type="button" className="tcn-btn" onClick={() => setSubmitted(false)}>
+            Submit another
+          </button>
+        </div>
+      ) : (
+        <form className="lo-form" onSubmit={handleSubmit}>
+          <label>
+            Track
+            <select value={track} onChange={(e) => setTrack(e.target.value)}>
+              {APPLY_TRACKS.map((t) => (
+                <option key={t.value} value={t.value}>{t.label}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Full name
+            <input type="text" required placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <label>
+            City
+            <input type="text" required value={city} onChange={(e) => setCity(e.target.value)} />
+          </label>
+          <button type="submit" className="tcn-btn tcn-btn--primary">
+            Submit Application
+          </button>
+        </form>
+      )}
+    </section>
   );
 }
 
-/* Unlisted event-only signup & promo page (not linked in nav or footer).
-   Update CURRENT_EVENT in src/data/pages.js for each new event. */
+/* Unlisted event-only signup & promo page (not linked in nav or footer). */
 function UnlistedEventPage() {
   const [done, setDone] = useState(false);
   const [name, setName] = useState('');
@@ -196,79 +229,24 @@ function UnlistedEventPage() {
   );
 }
 
-function ApplyPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [name, setName] = useState('');
-  const [city, setCity] = useState('Karachi');
-  const [tier, setTier] = useState('Community');
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!name.trim()) return;
-    setSubmitted(true);
-  };
-
-  return (
-    <section className="lo-section lo-apply">
-      <p className="lo-kicker">MEMBERSHIP DESK</p>
-      <h1 className="lo-display">
-        <span>JOIN</span> TCN
-      </h1>
-      <p className="lo-lead">Drop your details. We read every request ourselves.</p>
-
-      {submitted ? (
-        <div className="lo-confirm">
-          <h2>Request received, {name}.</h2>
-          <p>
-            Tier: <strong>{tier}</strong> · City: <strong>{city}</strong>.
-          </p>
-          <p>Mention <strong>Linked Out</strong> when you DM TCN on Instagram.</p>
-          <button type="button" className="tcn-btn" onClick={() => setSubmitted(false)}>
-            Submit another
-          </button>
-        </div>
-      ) : (
-        <form className="lo-form" onSubmit={handleSubmit}>
-          <label>
-            Full name
-            <input type="text" required placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
-          </label>
-          <label>
-            City
-            <input type="text" required value={city} onChange={(e) => setCity(e.target.value)} />
-          </label>
-          <label>
-            Tier
-            <select value={tier} onChange={(e) => setTier(e.target.value)}>
-              {MEMBERSHIP_TIERS.map((t) => (
-                <option key={t.name} value={t.name}>
-                  {t.name} ({t.tag})
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="submit" className="tcn-btn tcn-btn--primary">
-            Request Invite
-          </button>
-        </form>
-      )}
-    </section>
-  );
-}
-
-export default function App() {
+function TcnLayout() {
   return (
     <div id="top" className="lo-shell">
       <Header />
       <main className="tcn-main">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/value" element={<SectionPage page={PAGES.value} />} />
-          <Route path="/events" element={<EventsPage />} />
-          <Route path="/members" element={<SectionPage page={PAGES.members} />} />
-          <Route path="/partners" element={<SectionPage page={PAGES.partners} />} />
-          <Route path="/about" element={<SectionPage page={PAGES.about} />} />
-          <Route path="/elite" element={<ElitePage />} />
+          <Route path="/who-we-are" element={<ContentRoute slug="who-we-are" />} />
+          <Route path="/why-community" element={<ContentRoute slug="why-community" />} />
+          <Route path="/faces" element={<ContentRoute slug="faces" />} />
+          <Route path="/partners/organizations" element={<ContentRoute slug="partners/organizations" isPartner />} />
+          <Route path="/partners/businesses" element={<ContentRoute slug="partners/businesses" isPartner />} />
+          <Route path="/partners/startups" element={<ContentRoute slug="partners/startups" isPartner />} />
+          <Route path="/how-to-join" element={<ContentRoute slug="how-to-join" />} />
+          <Route path="/planned" element={<ContentRoute slug="planned" />} />
+          <Route path="/future" element={<ContentRoute slug="future" />} />
+          <Route path="/resources" element={<ContentRoute slug="resources" />} />
+          <Route path="/contact" element={<ContentRoute slug="contact" />} />
           <Route path="/apply" element={<ApplyPage />} />
           <Route path="/event-live" element={<UnlistedEventPage />} />
           <Route path="*" element={<HomePage />} />
@@ -276,5 +254,15 @@ export default function App() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      {/* ELITE renders as its own standalone landing page without TCN chrome */}
+      <Route path="/elite" element={<ElitePage />} />
+      <Route path="/*" element={<TcnLayout />} />
+    </Routes>
   );
 }
