@@ -3,6 +3,7 @@ import { Routes, Route, Link } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import SpotlightCard from './components/SpotlightCard.jsx';
+import ElitePage from './components/ElitePage.jsx';
 import { ACTIVITIES, MEMBERSHIP_TIERS, PAGES } from './data/pages.js';
 
 function ActivityStack() {
@@ -125,27 +126,6 @@ function MembershipPage() {
         <p className="lo-lead">{PAGES.membership.lead}</p>
       </section>
       <TiersGrid />
-    </>
-  );
-}
-
-function ElitePage() {
-  const page = PAGES.elite;
-  return (
-    <>
-      <section className="lo-hero lo-hero--compact">
-        <p className="lo-kicker">{page.eyebrow}</p>
-        <h1 className="lo-display">{page.title}</h1>
-        <p className="lo-lead">{page.lead}</p>
-      </section>
-      <section className="tcn-grid" aria-label="Elite overview">
-        {page.cards.map((card) => (
-          <SpotlightCard key={card.title}>
-            <h3>{card.title}</h3>
-            <p>{card.body}</p>
-          </SpotlightCard>
-        ))}
-      </section>
     </>
   );
 }

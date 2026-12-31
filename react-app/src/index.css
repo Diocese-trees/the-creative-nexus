@@ -458,3 +458,186 @@ a {
     font-size: 0.82rem;
   }
 }
+
+/* ---- ELITE Brand Kit 2026 (scoped, flat, no gradients/shadows) -------- */
+.el-shell {
+  background: #f6f4ef;
+  color: #111318;
+  border: 1px solid rgba(17, 19, 24, 0.14);
+  border-radius: 6px;
+  padding: 2.5rem 2rem;
+}
+
+.el-hero {
+  text-align: center;
+  padding: 1.5rem 1rem 2rem;
+  border-bottom: 1px solid rgba(17, 19, 24, 0.14);
+}
+
+.el-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1e4e5f;
+}
+
+.el-eyebrow--gold {
+  color: #c89b3c;
+}
+
+.el-eyebrow--light {
+  color: rgba(246, 244, 239, 0.86);
+}
+
+.el-wordmark {
+  margin: 0 auto 0.75rem;
+  max-width: 340px;
+}
+
+.el-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.el-sub {
+  margin: 0 0 1.5rem;
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+.el-hero__actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.el-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.3rem;
+  border: 1px solid #111318;
+  background: transparent;
+  color: #111318;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.el-btn--teal {
+  background: #1e4e5f;
+  border-color: #1e4e5f;
+  color: #f6f4ef;
+}
+
+.el-btn--gold {
+  background: #c89b3c;
+  border-color: #c89b3c;
+  color: #111318;
+  margin-top: 1rem;
+}
+
+.el-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(17, 19, 24, 0.14);
+}
+
+.el-tab {
+  background: transparent;
+  border: 1px solid rgba(17, 19, 24, 0.2);
+  color: #4a5568;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.el-tab.is-active {
+  background: #1e4e5f;
+  border-color: #1e4e5f;
+  color: #f6f4ef;
+}
+
+.el-panel {
+  margin-top: 1.5rem;
+}
+
+.el-surface {
+  background: #ffffff;
+  border: 1px solid rgba(17, 19, 24, 0.14);
+  padding: 2rem;
+}
+
+.el-surface--obsidian {
+  background: #111318;
+  border-color: #111318;
+}
+
+.el-surface--teal {
+  background: #1e4e5f;
+  border-color: #1e4e5f;
+}
+
+.el-h2 {
+  margin: 0 0 0.75rem;
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-weight: 600;
+  color: #111318;
+}
+
+.el-h2--light {
+  color: #f6f4ef;
+}
+
+.el-p {
+  margin: 0;
+  max-width: 62ch;
+  color: #4a5568;
+  line-height: 1.65;
+}
+
+.el-p--light {
+  color: rgba(246, 244, 239, 0.88);
+}
+
+.el-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.el-card {
+  border: 1px solid rgba(17, 19, 24, 0.14);
+  padding: 1.25rem;
+  background: #f6f4ef;
+}
+
+.el-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: 1.35rem;
+  color: #1e4e5f;
+}
+
+.el-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #4a5568;
+}
