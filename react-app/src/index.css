@@ -426,20 +426,55 @@ a {
 
 .tcn-footer {
   border-top: 1px solid var(--tcn-border);
-  padding: 1.5rem 2rem;
+  padding: 2rem 2rem 1.75rem;
   text-align: center;
   font-size: 0.85rem;
   color: var(--tcn-muted);
   background: var(--tcn-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
 }
 
-.tcn-footer p {
+.tcn-footer__elite {
+  max-width: 520px;
+  padding: 1.1rem 1.6rem;
+  border: 1px solid rgba(17, 19, 24, 0.16);
+  background: #f6f4ef;
+  border-radius: 10px;
+}
+
+.tcn-footer__kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1e4e5f;
+}
+
+.tcn-footer__desc {
   margin: 0 0 0.5rem;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.tcn-footer__elite-link {
+  font-weight: 800;
+  color: #111318;
+  border-bottom: 2px solid #c89b3c;
+  padding-bottom: 1px;
+}
+
+.tcn-footer__copy {
+  margin: 0;
   font-weight: 600;
 }
 
 .tcn-footer__links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1.25rem;
   font-weight: 700;

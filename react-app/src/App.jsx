@@ -4,7 +4,7 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import SpotlightCard from './components/SpotlightCard.jsx';
 import ElitePage from './components/ElitePage.jsx';
-import { ACTIVITIES, MEMBERSHIP_TIERS, PAGES } from './data/pages.js';
+import { ACTIVITIES, CURRENT_EVENT, MEMBERSHIP_TIERS, PAGES } from './data/pages.js';
 
 function ActivityStack() {
   return (
@@ -101,6 +101,26 @@ function HomePage() {
   );
 }
 
+function SectionPage({ page }) {
+  return (
+    <>
+      <section className="lo-hero lo-hero--compact">
+        <p className="lo-kicker">{page.eyebrow}</p>
+        <h1 className="lo-display">{page.title}</h1>
+        <p className="lo-lead">{page.lead}</p>
+      </section>
+      <section className="tcn-grid" aria-label={page.title}>
+        {page.cards.map((card) => (
+          <SpotlightCard key={card.title}>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </SpotlightCard>
+        ))}
+      </section>
+    </>
+  );
+}
+
 function EventsPage() {
   return (
     <>
@@ -117,16 +137,62 @@ function EventsPage() {
   );
 }
 
-function MembershipPage() {
+/* Unlisted event-only signup & promo page (not linked in nav or footer).
+   Update CURRENT_EVENT in src/data/pages.js for each new event. */
+function UnlistedEventPage() {
+  const [done, setDone] = useState(false);
+  const [name, setName] = useState('');
+  const [contact, setContact] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    setDone(true);
+  };
+
   return (
-    <>
-      <section className="lo-hero lo-hero--compact">
-        <p className="lo-kicker">{PAGES.membership.eyebrow}</p>
-        <h1 className="lo-display">{PAGES.membership.title}</h1>
-        <p className="lo-lead">{PAGES.membership.lead}</p>
-      </section>
-      <TiersGrid />
-    </>
+    <section className="lo-section lo-apply">
+      <p className="lo-kicker">{CURRENT_EVENT.eyebrow}</p>
+      <h1 className="lo-display">{CURRENT_EVENT.title}</h1>
+      <p className="lo-lead">{CURRENT_EVENT.summary}</p>
+      <div className="lo-venue" style={{ marginTop: '1.5rem', marginBottom: '1.5rem', textAlign: 'left' }}>
+        <div className="lo-venue__grid">
+          <div className="lo-venue__item">
+            <span className="lo-venue__label">Date</span>
+            <p className="lo-venue__value">{CURRENT_EVENT.date} ({CURRENT_EVENT.day})</p>
+          </div>
+          <div className="lo-venue__item">
+            <span className="lo-venue__label">Time</span>
+            <p className="lo-venue__value">{CURRENT_EVENT.time}</p>
+          </div>
+          <div className="lo-venue__item">
+            <span className="lo-venue__label">Venue</span>
+            <p className="lo-venue__value">{CURRENT_EVENT.venue}</p>
+          </div>
+        </div>
+      </div>
+
+      {done ? (
+        <div className="lo-confirm">
+          <h2>Seat reserved, {name}.</h2>
+          <p>{CURRENT_EVENT.promo}</p>
+        </div>
+      ) : (
+        <form className="lo-form" onSubmit={handleSubmit}>
+          <label>
+            Full name
+            <input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" />
+          </label>
+          <label>
+            Email or Instagram handle
+            <input type="text" required value={contact} onChange={(e) => setContact(e.target.value)} placeholder="@handle or email" />
+          </label>
+          <button type="submit" className="tcn-btn tcn-btn--primary">
+            Reserve Seat
+          </button>
+        </form>
+      )}
+    </section>
   );
 }
 
@@ -165,22 +231,11 @@ function ApplyPage() {
         <form className="lo-form" onSubmit={handleSubmit}>
           <label>
             Full name
-            <input
-              type="text"
-              required
-              placeholder="Your name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
+            <input type="text" required placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
           </label>
           <label>
             City
-            <input
-              type="text"
-              required
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-            />
+            <input type="text" required value={city} onChange={(e) => setCity(e.target.value)} />
           </label>
           <label>
             Tier
@@ -208,10 +263,14 @@ export default function App() {
       <main className="tcn-main">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/value" element={<SectionPage page={PAGES.value} />} />
           <Route path="/events" element={<EventsPage />} />
-          <Route path="/membership" element={<MembershipPage />} />
+          <Route path="/members" element={<SectionPage page={PAGES.members} />} />
+          <Route path="/partners" element={<SectionPage page={PAGES.partners} />} />
+          <Route path="/about" element={<SectionPage page={PAGES.about} />} />
           <Route path="/elite" element={<ElitePage />} />
           <Route path="/apply" element={<ApplyPage />} />
+          <Route path="/event-live" element={<UnlistedEventPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

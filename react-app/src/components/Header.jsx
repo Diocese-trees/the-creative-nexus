@@ -2,9 +2,11 @@ import { NavLink } from 'react-router-dom';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
+  { to: '/value', label: 'Value' },
   { to: '/events', label: 'Events' },
-  { to: '/membership', label: 'Membership' },
-  { to: '/elite', label: 'Elite' },
+  { to: '/members', label: 'Members' },
+  { to: '/partners', label: 'Partners' },
+  { to: '/about', label: 'About' },
 ];
 
 export default function Header() {
