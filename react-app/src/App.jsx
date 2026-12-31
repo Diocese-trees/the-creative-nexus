@@ -7,9 +7,9 @@ import { ACTIVITIES, MEMBERSHIP_TIERS, PAGES } from './data/pages.js';
 
 function ActivityStack() {
   return (
-    <section className="lo-section" aria-label="Linked Out Activities">
-      <p className="lo-kicker">LINKED OUT</p>
-      <h2 className="lo-heading">ACTIVITIES</h2>
+    <section className="lo-section" aria-label="Inside a TCN Session">
+      <p className="lo-kicker">POWERED BY TCN · LINKED OUT</p>
+      <h2 className="lo-heading">WHAT HAPPENS IN THE ROOM</h2>
       <div className="lo-stack">
         {ACTIVITIES.map((item, idx) => (
           <div
@@ -28,7 +28,8 @@ function ActivityStack() {
 function SessionCard() {
   const { meta } = PAGES.events;
   return (
-    <section className="lo-venue" aria-label="Karachi Session Details">
+    <section className="lo-venue" aria-label="Next TCN Gathering">
+      <p className="lo-kicker">NEXT GATHERING · LINKED OUT</p>
       <div className="lo-venue__grid">
         {meta.map((m) => (
           <div key={m.label} className="lo-venue__item">
@@ -43,7 +44,7 @@ function SessionCard() {
 
 function TiersGrid() {
   return (
-    <section className="lo-section" aria-label="Membership Tiers">
+    <section className="lo-section" aria-label="TCN Membership Tiers">
       <p className="lo-kicker">THE CREATIVE NEXUS</p>
       <h2 className="lo-heading">MEMBERSHIP</h2>
       <div className="tcn-grid">
@@ -70,31 +71,31 @@ function HomePage() {
   return (
     <>
       <section className="lo-hero">
-        <div className="lo-ghost" aria-hidden="true">LINKED OUT</div>
-        <p className="lo-kicker">THE CREATIVE NEXUS PRESENTS</p>
+        <div className="lo-ghost" aria-hidden="true">TCN</div>
+        <p className="lo-kicker">KARACHI, PAKISTAN · EST. FOR BUILDERS</p>
         <h1 className="lo-display">
-          <span>LINKED</span> OUT
+          <span>THE CREATIVE</span> NEXUS
         </h1>
         <p className="lo-lead">
-          Pakistan&apos;s offline-first creative membership community. Real rooms in Karachi. Zero noise.
+          Where creativity is possible. A governed membership community for builders, strategists, and creators across Pakistan.
         </p>
         <div className="lo-date-pill">
-          <strong>28 NOV. 2026</strong>
-          <span>SATURDAY</span>
+          <strong>LINKED OUT · 28 NOV. 2026</strong>
+          <span>FLAGSHIP TCN SESSION</span>
         </div>
         <div className="tcn-actions">
           <Link className="tcn-btn tcn-btn--primary" to="/apply">
-            Apply to Join
+            Join TCN
           </Link>
           <Link className="tcn-btn" to="/events">
-            See Details
+            See Linked Out
           </Link>
         </div>
       </section>
 
+      <TiersGrid />
       <ActivityStack />
       <SessionCard />
-      <TiersGrid />
     </>
   );
 }
@@ -167,7 +168,7 @@ function ApplyPage() {
       <h1 className="lo-display">
         <span>JOIN</span> TCN
       </h1>
-      <p className="lo-lead">Drop your details. We review every request personally.</p>
+      <p className="lo-lead">Drop your details. We read every request ourselves.</p>
 
       {submitted ? (
         <div className="lo-confirm">
@@ -175,7 +176,7 @@ function ApplyPage() {
           <p>
             Tier: <strong>{tier}</strong> · City: <strong>{city}</strong>.
           </p>
-          <p>DM <strong>LINKED OUT</strong> on Instagram to fast-track your seat.</p>
+          <p>Mention <strong>Linked Out</strong> when you DM TCN on Instagram.</p>
           <button type="button" className="tcn-btn" onClick={() => setSubmitted(false)}>
             Submit another
           </button>
