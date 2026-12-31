@@ -139,23 +139,11 @@ function HomePage() {
   return (
     <>
       <section className="lo-hero">
-        <div className="lo-ghost" aria-hidden="true">TCN</div>
-        <p className="lo-kicker">The Synapse is activated at Creative Nexus</p>
+        <p className="lo-kicker">Introducing The Creative Nexus</p>
         <h1 className="lo-display">
-          <span>Support Circles</span> Reborn.
+          <span>You don&apos;t need to worry about</span> networking.
         </h1>
-        <p className="lo-lead">
-          Say Goodbye to Gatekeepers. Stay Connected to be Promoted.
-        </p>
-        <HeroArt />
-        <div className="tcn-actions">
-          <Link className="tcn-btn tcn-btn--primary" to="/apply">
-            Apply for Membership
-          </Link>
-          <Link className="tcn-btn" to="/who-we-are">
-            Who we are
-          </Link>
-        </div>
+        <p className="lo-lead">We are your network.</p>
       </section>
 
       <section className="lo-section" aria-label="Our Belief">
