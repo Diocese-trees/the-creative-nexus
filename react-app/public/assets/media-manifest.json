@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "updated": "2026-12-01",
+  "note": "Slot registry. An entry appears here only when the file exists in assets/media and the alt text is written. Items with status pending are placeholders and render as empty frames. Build entries with media-studio.html, or by hand.",
+  "items": {
+    "gallery-01": { "status": "pending", "type": "image", "tags": ["events"], "slot": "4:5", "caption": "Session room, wide" },
+    "gallery-02": { "status": "pending", "type": "image", "tags": ["events"], "slot": "4:5", "caption": "Critique in progress" },
+    "gallery-03": { "status": "pending", "type": "image", "tags": ["events"], "slot": "4:5", "caption": "Work on the wall" },
+    "gallery-04": { "status": "pending", "type": "image", "tags": ["community"], "slot": "4:5", "caption": "Member portrait" },
+    "gallery-05": { "status": "pending", "type": "image", "tags": ["community"], "slot": "4:5", "caption": "Member portrait" },
+    "gallery-06": { "status": "pending", "type": "image", "tags": ["community"], "slot": "4:5", "caption": "Member portrait" },
+    "gallery-07": { "status": "pending", "type": "image", "tags": ["elite"], "slot": "4:5", "caption": "ELITE cohort" },
+    "gallery-08": { "status": "pending", "type": "image", "tags": ["elite"], "slot": "4:5", "caption": "ELITE session" },
+    "gallery-09": { "status": "pending", "type": "image", "tags": ["partners"], "slot": "4:5", "caption": "Partner room" },
+    "gallery-10": { "status": "pending", "type": "image", "tags": ["partners"], "slot": "16:9", "caption": "Partner event, wide" },
+    "gallery-11": { "status": "pending", "type": "image", "tags": ["events"], "slot": "16:9", "caption": "Room before doors" },
+    "gallery-12": { "status": "pending", "type": "video", "tags": ["events"], "slot": "16:9", "caption": "Two minutes from the last session" },
+    "hero-01": { "status": "pending", "type": "image", "tags": ["events"], "slot": "16:9", "caption": "Home hero" },
+    "event-01": { "status": "pending", "type": "image", "tags": ["events"], "slot": "4:5", "caption": "Studio Session" },
+    "event-02": { "status": "pending", "type": "image", "tags": ["events"], "slot": "4:5", "caption": "Build Clinic" },
+    "event-03": { "status": "pending", "type": "image", "tags": ["events"], "slot": "4:5", "caption": "Showcase" },
+    "about-01": { "status": "pending", "type": "image", "tags": ["community"], "slot": "4:5", "caption": "The core XI, photographed" },
+    "about-02": { "status": "pending", "type": "image", "tags": ["community"], "slot": "4:5", "caption": "Working session" }
+  }
+}

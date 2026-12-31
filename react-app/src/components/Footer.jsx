@@ -22,9 +22,9 @@ export default function Footer() {
         <p className="tcn-footer__desc">
           ELITE operates as a separate club taking action through its values and a methodic approach.
         </p>
-        <Link className="tcn-footer__elite-link" to="/elite">
+        <a className="tcn-footer__elite-link" href={`${import.meta.env.BASE_URL}elite.html`}>
           Open ELITE →
-        </Link>
+        </a>
       </div>
       <p className="tcn-footer__copy">The Creative Nexus · Karachi, Pakistan</p>
     </footer>
