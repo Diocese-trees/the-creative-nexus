@@ -4,6 +4,7 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import SpotlightCard from './components/SpotlightCard.jsx';
 import ElitePage from './components/ElitePage.jsx';
+import FacesPage from './components/FacesPage.jsx';
 import {
   ALL_PILLARS,
   APPLY_TRACKS,
@@ -360,7 +361,7 @@ function TcnLayout() {
           <Route path="/" element={<HomePage />} />
           <Route path="/who-we-are" element={<ContentRoute slug="who-we-are" />} />
           <Route path="/why-community" element={<ContentRoute slug="why-community" />} />
-          <Route path="/faces" element={<ContentRoute slug="faces" />} />
+          <Route path="/faces" element={<FacesPage />} />
           <Route path="/partners/organizations" element={<ContentRoute slug="partners/organizations" isPartner />} />
           <Route path="/partners/businesses" element={<ContentRoute slug="partners/businesses" isPartner />} />
           <Route path="/partners/startups" element={<ContentRoute slug="partners/startups" isPartner />} />
