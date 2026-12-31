@@ -1,22 +1,55 @@
-export const ACTIVITIES = [
-  'Welcome & Introduction',
-  'Creative Activities',
-  'Content Creation',
-  'Meeting New People',
-  'LinkedOut Networking',
-  'Board Games',
-];
-
 export const CURRENT_EVENT = {
   eyebrow: 'TCN Private Event Drop',
-  title: 'Linked Out',
+  title: 'TCN Open Session',
   date: '28 November 2026',
   day: 'Saturday',
   time: '11:00 AM - 4:00 PM',
   venue: 'Espress Co., Gulshan-e-Iqbal, Block 3, KDA Scheme 24, Karachi',
   summary: 'An offline creative session hosted by The Creative Nexus. Limited seats.',
-  promo: 'DM Linked Out to TCN on Instagram after reserving your spot.',
+  promo: 'DM TCN on Instagram after reserving your spot.',
 };
+
+export const FLOW_STEPS = [
+  { step: '01', label: 'IDEA', desc: 'Bring a raw concept' },
+  { step: '02', label: 'ROOM', desc: 'Meet in Karachi' },
+  { step: '03', label: 'CRAFT', desc: 'Build with peers' },
+  { step: '04', label: 'CREDIT', desc: 'Document attribution' },
+  { step: '05', label: 'IMPACT', desc: 'Ship to the world' },
+];
+
+export const WHAT_WE_DO = [
+  'Creative Sprints',
+  'Brand Systems',
+  'Content Creation',
+  'Open Critiques',
+  'Member Networking',
+  'Community Sessions',
+];
+
+export const SHOWREEL_ROWS = [
+  [
+    { title: 'Session 01', tag: 'Karachi', href: 'https://www.instagram.com/tcncreativenexus/' },
+    { title: 'Brand Lab', tag: 'Identity', href: 'https://www.linkedin.com/showcase/tcnthecreativenexus/' },
+    { title: 'Critique Table', tag: 'Review', href: 'https://www.instagram.com/tcncreativenexus/' },
+  ],
+  [
+    { title: 'Build Sprint', tag: 'Code', href: 'https://github.com/Diocese-trees/the-creative-nexus' },
+    { title: 'Story Frame', tag: 'Media', href: 'https://www.instagram.com/tcncreativenexus/' },
+    { title: 'Partner Desk', tag: 'Collab', href: 'https://www.linkedin.com/showcase/tcnthecreativenexus/' },
+  ],
+  [
+    { title: 'Open Room', tag: 'Community', href: 'https://www.instagram.com/tcncreativenexus/' },
+    { title: 'Archive Drop', tag: 'Docs', href: 'https://github.com/Diocese-trees/the-creative-nexus' },
+    { title: 'Showcase Night', tag: 'Live', href: 'https://www.instagram.com/tcncreativenexus/' },
+  ],
+];
+
+export const LANDING_FAQ = [
+  { q: 'Who is TCN for?', a: 'Builders, designers, writers, strategists, and operators in Pakistan who ship real work.' },
+  { q: 'How do I join?', a: 'Submit your name, city, and track on the Apply page. Every request is reviewed personally.' },
+  { q: 'Do I need to be in Karachi?', a: 'Karachi hosts our flagship rooms, but members and collaborators join from across Pakistan.' },
+  { q: 'What makes TCN different?', a: 'Clear governance, real offline rooms, and documented credit for every contributor.' },
+];
 
 export const TCN_PAGES = {
   'who-we-are': {
@@ -86,7 +119,7 @@ export const TCN_PAGES = {
     ],
     cards: [
       { title: 'Studio Commissions', body: 'Branding, content, and product execution with clear attribution.' },
-      { title: 'Venue Partners', body: 'Spaces in Karachi hosting TCN sessions like Linked Out.' },
+      { title: 'Venue Partners', body: 'Spaces in Karachi hosting TCN sessions.' },
       { title: 'Sponsorships', body: 'Direct backing for rooms, media, and member tooling.' },
     ],
   },
@@ -113,7 +146,7 @@ export const TCN_PAGES = {
     ],
     cards: [
       { title: '01 · Apply', body: 'Share your name, city, and work on the Apply page.' },
-      { title: '02 · Show up', body: 'Attend a session like Linked Out in Karachi.' },
+      { title: '02 · Show up', body: 'Attend a TCN session in Karachi.' },
       { title: '03 · Contribute', body: 'Earn standing through craft and consistency.' },
     ],
   },
@@ -122,11 +155,11 @@ export const TCN_PAGES = {
     title: 'What is planned?',
     lead: 'Upcoming sessions, media releases, and community builds.',
     media: [
-      { type: 'image', label: 'Linked Out · 28 Nov. 2026', caption: 'Espress Co., Gulshan-e-Iqbal, Karachi' },
+      { type: 'image', label: 'Karachi Open Session', caption: '28 Nov. 2026 · Gulshan-e-Iqbal' },
       { type: 'video', label: 'Season Teaser', caption: 'Teaser video slot' },
     ],
     cards: [
-      { title: 'Linked Out', body: '28 November 2026 · 11:00 AM - 4:00 PM · Karachi.' },
+      { title: 'Open Session', body: '28 November 2026 · 11:00 AM - 4:00 PM · Karachi.' },
       { title: 'Critique Rooms', body: 'Recurring peer reviews for design, copy, and web.' },
       { title: 'Media Drops', body: 'Short documentaries and session reels.' },
     ],
