@@ -723,6 +723,8 @@
       align-items: center;
       justify-content: center;
       margin-left: auto;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
     }
     .menubar__nav {
       position: fixed;
