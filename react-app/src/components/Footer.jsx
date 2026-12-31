@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 export default function Footer() {
   return (
     <footer className="tcn-footer">
-      <p>© 2026 The Creative Nexus (TCN) · Governed builder network anchored in Karachi, Pakistan.</p>
+      <p>The Creative Nexus · Karachi, Pakistan</p>
       <div className="tcn-footer__links">
-        <Link to="/privacy">Privacy</Link>
-        <span>·</span>
-        <Link to="/terms">Terms</Link>
+        <Link to="/events">Events</Link>
+        <Link to="/membership">Membership</Link>
+        <Link to="/elite">Elite</Link>
+        <Link to="/apply">Join</Link>
       </div>
     </footer>
   );
